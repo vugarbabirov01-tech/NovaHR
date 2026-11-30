@@ -251,6 +251,10 @@ export function validateImportRows(
     }
 
     const severity = highestSeverity(messages)
+    const defaulted = new Set(messages.filter((m) => m.code.endsWith("_DEFAULTED")).map((m) => m.field))
+    const providedFields = columnMapping.flatMap(({ excelColumn, field }) =>
+      field !== "ignore" && String(row.cells[excelColumn] ?? "").trim() !== "" && !defaulted.has(field) ? [field] : []
+    )
     const willSkipAsDuplicate = Boolean(existingEmployee) && settings.existingEmployeeStrategy === "skip"
 
     results.push({
@@ -258,6 +262,7 @@ export function validateImportRows(
       raw: row.cells,
       mapped: wizardData,
       messages,
+      providedFields,
       severity,
       willImport: severity !== "error",
       willSkipAsDuplicate,

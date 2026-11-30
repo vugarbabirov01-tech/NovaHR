@@ -1,5 +1,6 @@
 import { wizardDataToProfile, type WizardMasterData } from "@/lib/employee-wizard-mapper"
 import { protectExperience, startWithoutExperience } from "@/lib/experience/work-experience"
+import { applyImportUpdate } from "@/lib/employee-import/apply-import-update"
 import type { EmployeeWizardData } from "@/types/employee-wizard"
 import type { EmployeeProfile } from "@/types/employee-profile"
 import type { ImportRow, ImportRowResult, ImportSettings, ImportSummary } from "@/lib/employee-import/types"
@@ -25,8 +26,9 @@ export interface ImportServiceDependencies {
  * against the live directory at write time (not just the Preview-time
  * snapshot). A FIN that already exists is Skip or Update per `settings`
  * (§14) rather than always skipped — on update, the existing record's own
- * id/employeeNumber are kept (an import never reassigns either), and its
- * payroll is kept or replaced per `settings.salaryStrategy` (§13). Rows
+ * id/employeeNumber are kept (an import never reassigns either), only the
+ * fields the file supplied are written (see applyImportUpdate), and salary
+ * follows `settings.salaryStrategy` (§13). Rows
  * blocked by a validation error are never attempted.
  *
  * Rows are written one at a time, not in parallel — the dependencies now
@@ -61,14 +63,11 @@ export async function importRows(
         { ...row.mapped, employeeNumber: existing.employment.employeeNumber } as EmployeeWizardData,
         masterData
       )
-      const keepSalary = settings.salaryStrategy === "keepExisting" && existing.payroll.baseSalary > 0
-      const profile: EmployeeProfile = protectExperience(existing, {
-        ...incoming,
-        id: existing.id,
-        // A blank or unmapped group column keeps the current group.
-        employment: { ...incoming.employment, groupId: incoming.employment.groupId ?? existing.employment.groupId },
-        payroll: keepSalary ? existing.payroll : incoming.payroll,
-      })
+      // Only what the file supplied is written over the current record.
+      const profile: EmployeeProfile = protectExperience(
+        existing,
+        applyImportUpdate(existing, incoming, row.mapped, row.providedFields, masterData, settings)
+      )
       await deps.updateEmployeeProfile(existing.id, profile)
       results.push({
         ...row,

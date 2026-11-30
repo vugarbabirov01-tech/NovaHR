@@ -45,7 +45,8 @@ const inGroupA = wizardDataToProfile(
 /** Runs the import's update path for an employee who is in group "a". */
 async function update(groupId: string): Promise<EmployeeProfile> {
   let saved: EmployeeProfile | undefined
-  const row = { severity: "info", messages: [], mapped: { ...defaultWizardData, finCode: "TEST001", groupId } }
+  const providedFields = groupId ? ["group"] : []
+  const row = { severity: "info", messages: [], providedFields, mapped: { ...defaultWizardData, finCode: "TEST001", groupId } }
   await importRows([row as unknown as ImportRow], masterData, { ...defaultImportSettings, existingEmployeeStrategy: "update" }, {
     isFinTaken: async () => true,
     getEmployeeByFin: async () => inGroupA,

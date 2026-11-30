@@ -100,6 +100,9 @@ export interface ImportRow {
   raw: Record<string, unknown>
   mapped: Partial<EmployeeWizardData>
   messages: ImportRowMessage[]
+  /** The fields this row's file actually supplied (mapped, non-empty and not
+   * replaced by a default). An update of an existing employee writes only these. */
+  providedFields: ImportableField[]
   severity: ImportSeverity
   willImport: boolean
   willSkipAsDuplicate: boolean

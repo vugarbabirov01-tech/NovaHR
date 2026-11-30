@@ -101,6 +101,7 @@ describe("an employee's group", () => {
     const row = {
       severity: "info",
       messages: [],
+      providedFields: [],
       mapped: { ...defaultWizardData, employeeNumber: "", finCode: "TEST001" },
     } as unknown as ImportRow
     await importRows(
