@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { applyEditableFields, extractEditableFields } from "@/lib/employee-edit-diff"
 import { filtersToSearchParams, searchParamsToFilters } from "@/lib/employee-filters-url"
-import { isGroupNameTaken, matchesGroupFilter } from "@/lib/employee-groups"
+import { countGroupHeadcounts, isGroupNameTaken, matchesGroupFilter } from "@/lib/employee-groups"
 import { importRows } from "@/lib/employee-import/import-service"
 import type { ImportRow, ImportSettings } from "@/lib/employee-import/types"
 import { profileToWizardData, wizardDataToProfile, type WizardMasterData } from "@/lib/employee-wizard-mapper"
@@ -42,6 +42,29 @@ describe("isGroupNameTaken", () => {
   it("lets a group keep its own name when edited", () => {
     expect(isGroupNameTaken("Şəhər Parkları", groups, "a")).toBe(false)
     expect(isGroupNameTaken("Şəhər Parkları", groups, "b")).toBe(true)
+  })
+})
+
+describe("countGroupHeadcounts", () => {
+  const person = (groupId?: string, employmentStatus = "active") => ({ employmentStatus, employment: { groupId } })
+  const list = [
+    { id: "a", name: "A", active: true },
+    { id: "b", name: "B", active: true },
+    { id: "old", name: "Old", active: false },
+  ]
+
+  it("counts active employees and keeps empty active groups", () => {
+    expect(countGroupHeadcounts([person("a"), person("a", "terminated")], list)).toEqual([
+      { id: "a", name: "A", employees: 1 },
+      { id: "b", name: "B", employees: 0 },
+    ])
+  })
+
+  it("shows a used archived group and puts those without a group last", () => {
+    expect(countGroupHeadcounts([person("old"), person(), person("deleted")], list).slice(2)).toEqual([
+      { id: "old", name: "Old", employees: 1 },
+      { employees: 2 },
+    ])
   })
 })
 

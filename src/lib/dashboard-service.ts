@@ -1,4 +1,6 @@
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
+import { countGroupHeadcounts, type GroupHeadcount } from "@/lib/employee-groups"
 import { findAllLeaveRequests } from "@/repositories/leave-request-repository"
 import { findAllLeaveTypes } from "@/repositories/leave-type-repository"
 import { findActiveLeaveByEmployee } from "@/lib/leave/leave-active-status"
@@ -51,6 +53,12 @@ export async function getDashboardKpis(): Promise<DashboardKpis> {
   }).length
 
   return { totalEmployees, activeEmployees, onLeave, newHires }
+}
+
+/** "Qruplar üzrə Əməkdaş Sayı" — see countGroupHeadcounts. */
+export async function getGroupHeadcounts(): Promise<GroupHeadcount[]> {
+  const [employees, groups] = await Promise.all([findAllEmployees(), findAllEmployeeGroups()])
+  return countGroupHeadcounts(employees, groups)
 }
 
 export interface DepartmentHeadcount {

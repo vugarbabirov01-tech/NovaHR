@@ -139,6 +139,11 @@
     "onBusinessTrip": "On Business Trip"
   },
   "Dashboard": {
+    "groupHeadcount": {
+      "title": "Employees by Group",
+      "description": "Active employees. Choose a group to see the list.",
+      "withoutGroup": "No group"
+    },
     "title": "Dashboard",
     "description": "Welcome back. Here's what's happening across your organization.",
     "workLocationHeadcount": {

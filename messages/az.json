@@ -139,6 +139,11 @@
     "onBusinessTrip": "Ezamiyyətdə"
   },
   "Dashboard": {
+    "groupHeadcount": {
+      "title": "Qruplar üzrə Əməkdaş Sayı",
+      "description": "Aktiv əməkdaşlar. Siyahını görmək üçün qrupu seçin.",
+      "withoutGroup": "Qrupsuz"
+    },
     "title": "İdarə paneli",
     "description": "Xoş gəlmisiniz. Təşkilatınızda baş verənlər budur.",
     "workLocationHeadcount": {

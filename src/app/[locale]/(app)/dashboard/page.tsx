@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { PageTitle } from "@/components/common/page-title"
 import { KpiSection } from "@/components/dashboard/kpi-section"
+import { GroupHeadcountCard } from "@/components/dashboard/group-headcount-card"
 import { HeadcountTrendChart } from "@/components/dashboard/headcount-trend-chart"
 import { DepartmentChart } from "@/components/dashboard/department-chart"
 import { WorkLocationHeadcountTable } from "@/components/dashboard/work-location-headcount-table"
@@ -15,8 +16,12 @@ import { findAllEmployees } from "@/repositories/employee-repository"
 import { toListItem } from "@/types/employee-profile"
 import { resolveWorkStatus, type WorkStatus } from "@/lib/employee-work-status"
 import { loadWorkStatusContext } from "@/lib/employee-work-status-loader"
-import { getDepartmentHeadcounts, getHeadcountTrend, getWorkLocationHeadcounts } from "@/lib/dashboard-service"
-
+import {
+  getDepartmentHeadcounts,
+  getGroupHeadcounts,
+  getHeadcountTrend,
+  getWorkLocationHeadcounts,
+} from "@/lib/dashboard-service"
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -50,10 +55,11 @@ export default async function DashboardPage({ params }: Props) {
     recentEmployeesWorkStatus[employee.id] = resolveWorkStatus(employee.id, workStatusContext)
   }
 
-  const [departmentHeadcounts, headcountTrend, workLocationHeadcounts] = await Promise.all([
+  const [departmentHeadcounts, headcountTrend, workLocationHeadcounts, groupHeadcounts] = await Promise.all([
     getDepartmentHeadcounts(),
     getHeadcountTrend(),
     getWorkLocationHeadcounts(),
+    getGroupHeadcounts(),
   ])
 
   return (
@@ -61,6 +67,8 @@ export default async function DashboardPage({ params }: Props) {
       <PageTitle title={t("title")} description={t("description")} />
 
       <KpiSection />
+
+      <GroupHeadcountCard data={groupHeadcounts} />
 
       <WorkLocationHeadcountTable data={workLocationHeadcounts} />
 

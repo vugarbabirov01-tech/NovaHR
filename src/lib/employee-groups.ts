@@ -17,6 +17,36 @@ export function isGroupNameTaken(
   return groups.some((group) => group.id !== excludeId && normalizeGroupName(group.name) === wanted)
 }
 
+export interface GroupHeadcount {
+  /** Undefined for the employees who belong to no group. */
+  id?: string
+  name?: string
+  employees: number
+}
+
+/**
+ * Active employees per group, in the groups' own order. An archived group is
+ * listed only while someone is still in it; those without a group come last.
+ */
+export function countGroupHeadcounts(
+  employees: readonly { employmentStatus: string; employment: { groupId?: string } }[],
+  groups: readonly { id: string; name: string; active: boolean }[]
+): GroupHeadcount[] {
+  const active = employees.filter((employee) => employee.employmentStatus === "active")
+  const result: GroupHeadcount[] = groups
+    .map((group) => ({
+      id: group.id,
+      name: group.name,
+      active: group.active,
+      employees: active.filter((employee) => employee.employment.groupId === group.id).length,
+    }))
+    .filter((group) => group.active || group.employees > 0)
+    .map(({ id, name, employees }) => ({ id, name, employees }))
+  const grouped = new Set(groups.map((group) => group.id))
+  const without = active.filter((employee) => !grouped.has(employee.employment.groupId ?? "")).length
+  return without > 0 ? [...result, { employees: without }] : result
+}
+
 /** The Employees list's group filter: every group, no group at all, or one group id. */
 export function matchesGroupFilter(groupId: string | undefined, filter: string): boolean {
   if (filter === ALL_VALUE) return true

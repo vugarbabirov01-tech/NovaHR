@@ -139,6 +139,11 @@
     "onBusinessTrip": "В командировке"
   },
   "Dashboard": {
+    "groupHeadcount": {
+      "title": "Сотрудники по группам",
+      "description": "Активные сотрудники. Выберите группу, чтобы увидеть список.",
+      "withoutGroup": "Без группы"
+    },
     "title": "Панель управления",
     "description": "С возвращением. Вот что происходит в вашей организации.",
     "workLocationHeadcount": {
