@@ -8,7 +8,9 @@ import {
   type PayrollPeriod,
 } from "@/repositories/payroll-repository"
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findGeneralHolidaysBetween } from "@/repositories/holiday-repository"
 import { computeGrossAmount, computeNetAmount } from "@/lib/payroll/payroll-calculations"
+import { isHiredByEndOfMonth, prorateSalary } from "@/lib/payroll/proration"
 import { DEFAULT_TENANT_ID } from "@/lib/payroll/constants"
 
 function monthBounds(year: number, month: number): { startDate: Date; endDate: Date } {
@@ -27,9 +29,10 @@ export interface PayrollPeriodWithRecords {
 
 /**
  * Finds this month's PayrollPeriod or creates it (status DRAFT), then makes
- * sure every currently-ACTIVE employee has a PayrollEmployeeRecord in it —
- * snapshotting Employee.payroll.baseSalary/currency at THIS moment for
- * whoever doesn't have one yet. An employee who already has a record is
+ * sure every currently-ACTIVE employee hired by the end of the month has a
+ * PayrollEmployeeRecord in it — snapshotting Employee.payroll.baseSalary
+ * (prorated for a mid-month hire) and currency at THIS moment for whoever
+ * doesn't have one yet. An employee who already has a record is
  * never touched here, on a first visit or the hundredth: that's what keeps
  * a past period's baseSalary frozen even after the employee's real salary
  * later changes, and it's also what lets someone hired mid-cycle be picked
@@ -54,20 +57,33 @@ export async function ensurePayrollPeriod(year: number, month: number): Promise<
     const employeeIdsWithRecords = new Set(existingRecords.map((record) => record.employeeId))
 
     const employees = await findAllEmployees(tx)
+    const holidays = new Set(
+      (await findGeneralHolidaysBetween(period.startDate, period.endDate, tx)).map((holiday) =>
+        holiday.date.toISOString().slice(0, 10)
+      )
+    )
     // Once a period leaves DRAFT its employee list is frozen.
     const missingRows = employees
       .filter(
         (employee) =>
-          period!.status === "DRAFT" && employee.employmentStatus === "active" && !employeeIdsWithRecords.has(employee.id)
+          period!.status === "DRAFT" &&
+          employee.employmentStatus === "active" &&
+          !employeeIdsWithRecords.has(employee.id) &&
+          isHiredByEndOfMonth(employee.employment.hireDate, year, month)
       )
       .map((employee) => {
-        const baseSalary = employee.payroll.baseSalary
+        const monthlySalary = employee.payroll.baseSalary
+        const share = prorateSalary(monthlySalary, employee.employment.hireDate, year, month, holidays)
+        const baseSalary = share.amount
         const grossAmount = computeGrossAmount(baseSalary, 0)
         const netAmount = computeNetAmount(grossAmount, 0)
         return {
           payrollPeriodId: period!.id,
           employeeId: employee.id,
           baseSalary,
+          monthlySalary,
+          workingDays: share.workingDays,
+          paidDays: share.paidDays,
           currency: employee.payroll.currency,
           additions: 0,
           deductions: 0,

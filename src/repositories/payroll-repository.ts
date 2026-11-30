@@ -78,6 +78,9 @@ export interface CreatePayrollEmployeeRecordInput {
   payrollPeriodId: string
   employeeId: string
   baseSalary: number
+  monthlySalary: number
+  workingDays: number
+  paidDays: number
   currency: string
   additions: number
   deductions: number

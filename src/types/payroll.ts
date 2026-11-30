@@ -22,9 +22,13 @@ export interface PayrollEmployeeRow {
   workLocation: string
   position: string
   photoUrl?: string
+  /** Payable for the month: already the share of a part-worked month. */
   baseSalary: number
+  /** Set only for a part-worked month, together with the full monthly salary. */
+  partMonth?: { paidDays: number; workingDays: number; monthlySalary: number }
   /** Gross per ƏMAS from the employee profile (display only, current value
-   * — not part of the period snapshot). Undefined when ƏMAS had none. */
+   * — not part of the period snapshot), prorated like baseSalary. Undefined
+   * when ƏMAS had none. */
   grossSalary?: number
   currency: string
   additions: number

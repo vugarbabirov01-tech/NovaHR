@@ -489,6 +489,10 @@
     }
   },
   "Payroll": {
+    "partMonth": "Part month: {paid} / {total} working days",
+    "detailWorkingDays": "Working days (paid / in month)",
+    "detailMonthlySalary": "Full monthly salary",
+    "columnPaidDays": "Part month (working days)",
     "workflow": {
       "back": "Step back",
       "cancel": "Cancel",

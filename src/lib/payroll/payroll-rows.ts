@@ -1,4 +1,5 @@
 import { getFullLegalName } from "@/lib/employees"
+import { roundMoney } from "@/lib/payroll/proration"
 import type { PayrollEmployeeRecord } from "@/repositories/payroll-repository"
 import type { EmployeeProfile } from "@/types/employee-profile"
 import type { PayrollAdjustmentView, PayrollEmployeeRow, PayrollPeriodStatus } from "@/types/payroll"
@@ -32,6 +33,12 @@ export function buildPayrollRows(
     .map((record): PayrollEmployeeRow | null => {
       const employee = employeesById.get(record.employeeId)
       if (!employee) return null
+      const { paidDays, workingDays, monthlySalary } = record
+      const partMonth =
+        paidDays != null && workingDays && monthlySalary != null && paidDays < workingDays
+          ? { paidDays, workingDays, monthlySalary }
+          : undefined
+      const gross = employee.payroll.grossSalary
       return {
         id: record.id,
         employeeId: employee.id,
@@ -44,7 +51,9 @@ export function buildPayrollRows(
         position: employee.employment.position,
         photoUrl: employee.personal.photoUrl,
         baseSalary: record.baseSalary,
-        grossSalary: employee.payroll.grossSalary,
+        grossSalary:
+          gross !== undefined && partMonth ? roundMoney((gross * partMonth.paidDays) / partMonth.workingDays) : gross,
+        partMonth,
         currency: record.currency,
         additions: record.additions,
         deductions: record.deductions,

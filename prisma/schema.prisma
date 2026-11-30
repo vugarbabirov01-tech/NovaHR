@@ -1002,7 +1002,14 @@ model PayrollEmployeeRecord {
   payrollPeriod   PayrollPeriod @relation(fields: [payrollPeriodId], references: [id])
   employeeId      String
 
+  /// What is payable for this month: the monthly salary, or its share when the
+  /// employee joined part-way through (see src/lib/payroll/proration.ts).
   baseSalary  Float
+  /// The full monthly salary and the working days behind that share. Null on
+  /// rows created before proration, which are always full months.
+  monthlySalary Float?
+  workingDays   Int?
+  paidDays      Int?
   currency    String
   additions   Float @default(0)
   deductions  Float @default(0)

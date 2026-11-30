@@ -147,6 +147,14 @@ export function PayrollClient({ rows, year, month, locale, editable }: PayrollCl
             <span className="truncate text-xs text-muted-foreground">
               {[row.original.position, row.original.workLocation].filter(Boolean).join(" · ")}
             </span>
+            {row.original.partMonth ? (
+              <span className="text-xs font-medium text-amber-700 tabular-nums dark:text-amber-400">
+                {t("partMonth", {
+                  paid: row.original.partMonth.paidDays,
+                  total: row.original.partMonth.workingDays,
+                })}
+              </span>
+            ) : null}
           </div>
         </div>
       ),

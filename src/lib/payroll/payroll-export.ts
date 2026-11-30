@@ -29,6 +29,7 @@ export async function buildPayrollExportFile(
     t("columnCompany"),
     t("columnWorkLocation"),
     t("columnPosition"),
+    t("columnPaidDays"),
     t("columnGross"),
     t("columnNet"),
     t("columnAdditions"),
@@ -43,6 +44,7 @@ export async function buildPayrollExportFile(
     row.company,
     row.workLocation,
     row.position,
+    row.partMonth ? `${row.partMonth.paidDays} / ${row.partMonth.workingDays}` : "",
     row.grossSalary ?? null,
     row.baseSalary,
     row.additions,
@@ -58,6 +60,7 @@ export async function buildPayrollExportFile(
     "",
     "",
     "",
+    "",
     sum((r) => r.grossSalary ?? 0),
     sum((r) => r.baseSalary),
     sum((r) => r.additions),
@@ -67,7 +70,7 @@ export async function buildPayrollExportFile(
   ])
 
   const sheet = XLSX.utils.aoa_to_sheet([header, ...body])
-  sheet["!cols"] = [{ wch: 34 }, { wch: 10 }, { wch: 26 }, { wch: 26 }, { wch: 24 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 14 }, { wch: 14 }]
+  sheet["!cols"] = [{ wch: 34 }, { wch: 10 }, { wch: 26 }, { wch: 26 }, { wch: 24 }, { wch: 12 }, { wch: 14 }, { wch: 14 }, { wch: 12 }, { wch: 12 }, { wch: 14 }, { wch: 14 }]
   sheet["!freeze"] = { xSplit: 0, ySplit: 1 }
 
   const workbook = XLSX.utils.book_new()

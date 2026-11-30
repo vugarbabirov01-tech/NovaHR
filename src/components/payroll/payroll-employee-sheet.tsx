@@ -112,6 +112,15 @@ export function PayrollEmployeeSheet({ row, editable, onOpenChange }: PayrollEmp
               <Separator />
 
               <div className="flex flex-col divide-y divide-border">
+                {row.partMonth ? (
+                  <>
+                    <Line
+                      label={t("detailWorkingDays")}
+                      value={`${row.partMonth.paidDays} / ${row.partMonth.workingDays}`}
+                    />
+                    <Line label={t("detailMonthlySalary")} value={formatAzn(row.partMonth.monthlySalary)} />
+                  </>
+                ) : null}
                 <Line
                   label={t("columnGross")}
                   value={row.grossSalary !== undefined ? formatAzn(row.grossSalary) : "—"}

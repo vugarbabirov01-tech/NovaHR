@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma"
+import { prisma, type PrismaClientOrTransaction } from "@/lib/prisma"
 import type { HolidayModel } from "@/generated/prisma/models"
 
 export type { HolidayModel as Holiday }
@@ -30,6 +30,17 @@ export function findHolidaysBetween(start: Date, end: Date): Promise<HolidayMode
 
 export function findHolidayById(id: string): Promise<HolidayModel | null> {
   return prisma.holiday.findUnique({ where: { id } })
+}
+
+/** Holidays that apply to every company and branch — what payroll counts. */
+export function findGeneralHolidaysBetween(
+  start: Date,
+  end: Date,
+  client: PrismaClientOrTransaction = prisma
+): Promise<HolidayModel[]> {
+  return client.holiday.findMany({
+    where: { active: true, companyId: null, branchId: null, date: { gte: start, lte: end } },
+  })
 }
 
 export function createHoliday(input: HolidayInput): Promise<HolidayModel> {

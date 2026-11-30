@@ -489,6 +489,10 @@
     }
   },
   "Payroll": {
+    "partMonth": "Неполный месяц: {paid} / {total} раб. дней",
+    "detailWorkingDays": "Рабочие дни (оплачено / в месяце)",
+    "detailMonthlySalary": "Полный оклад за месяц",
+    "columnPaidDays": "Неполный месяц (раб. дни)",
     "workflow": {
       "back": "Вернуть",
       "cancel": "Отмена",

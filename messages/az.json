@@ -489,6 +489,10 @@
     }
   },
   "Payroll": {
+    "partMonth": "Natamam ay: {paid} / {total} iş günü",
+    "detailWorkingDays": "İş günü (ödənilən / ayda)",
+    "detailMonthlySalary": "Tam aylıq maaş",
+    "columnPaidDays": "Natamam ay (iş günü)",
     "workflow": {
       "back": "Geri qaytar",
       "cancel": "Ləğv et",
