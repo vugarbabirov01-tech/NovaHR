@@ -4,8 +4,9 @@ import { findAllLeaveTypes } from "@/repositories/leave-type-repository"
 import { findActiveLeaveByEmployee } from "@/lib/leave/leave-active-status"
 import { normalizeLeaveAmount } from "@/lib/leave/normalize-leave-amount"
 import { getFullName } from "@/lib/employees"
+import { upcomingMilestone } from "@/lib/dashboard/anniversaries"
 import type { EmployeeProfile } from "@/types/employee-profile"
-import type { ActivityItem, UpcomingBirthday } from "@/types/employee"
+import type { ActivityItem, UpcomingAnniversary, UpcomingBirthday } from "@/types/employee"
 
 export interface DashboardKpis {
   totalEmployees: number
@@ -200,7 +201,7 @@ function daysUntilNextOccurrence(dateOfBirth: string, today: Date): { date: Date
  * first; [] when nobody's birthday falls in the window, so the widget's
  * existing EmptyState is what renders rather than a fabricated name.
  */
-export async function getUpcomingBirthdays(withinDays = 14): Promise<UpcomingBirthday[]> {
+export async function getUpcomingBirthdays(withinDays = 7): Promise<UpcomingBirthday[]> {
   const employees = await findAllEmployees()
   const today = new Date()
 
@@ -220,6 +221,32 @@ export async function getUpcomingBirthdays(withinDays = 14): Promise<UpcomingBir
     department: employee.employment.department,
     date: date.toISOString(),
   }))
+}
+
+/**
+ * Active employees reaching a 5, 10, 15... year milestone at the company within
+ * the window (see upcomingMilestone), nearest first.
+ */
+export async function getUpcomingAnniversaries(): Promise<UpcomingAnniversary[]> {
+  const employees = await findAllEmployees()
+  const today = new Date()
+
+  return employees
+    .filter((employee) => employee.employmentStatus === "active")
+    .flatMap((employee) => {
+      const milestone = upcomingMilestone(employee.employment, today)
+      if (!milestone) return []
+      return [
+        {
+          id: employee.id,
+          name: getFullName(employee.personal),
+          avatarUrl: employee.personal.photoUrl,
+          department: employee.employment.department,
+          ...milestone,
+        },
+      ]
+    })
+    .sort((a, b) => a.daysUntil - b.daysUntil || b.years - a.years)
 }
 
 /**

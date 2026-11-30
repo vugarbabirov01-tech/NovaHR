@@ -212,11 +212,19 @@
     "emptyTitle": "No records found",
     "emptyDescription": "There is no data to display yet."
   },
+  "UpcomingAnniversaries": {
+    "title": "Upcoming Work Anniversaries",
+    "description": "Next 60 days",
+    "years": "{years} years",
+    "daysLeft": "{days, plural, =0 {Today} one {# day left} other {# days left}}",
+    "emptyTitle": "No upcoming anniversaries",
+    "emptyDescription": "Employees reaching 5, 10, 15 or 20 years in the next 60 days will show up here."
+  },
   "UpcomingBirthdays": {
     "title": "Upcoming Birthdays",
-    "description": "Next 2 weeks",
+    "description": "Next 7 days",
     "emptyTitle": "No upcoming birthdays",
-    "emptyDescription": "Birthdays for the next two weeks will show up here."
+    "emptyDescription": "Birthdays for the next week will show up here."
   },
   "RecentActivities": {
     "title": "Recent Activities",

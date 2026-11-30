@@ -25,9 +25,9 @@ export async function UpcomingBirthdays() {
   const t = await getTranslations("UpcomingBirthdays")
   const format = await getFormatter()
   // Real personal.dateOfBirth for every active employee, within the next
-  // 14 days — see getUpcomingBirthdays' own doc comment. Never the old
+  // 7 days — see getUpcomingBirthdays' own doc comment. Never the old
   // static 4-person src/data/employees.ts array.
-  const upcomingBirthdays = await getUpcomingBirthdays(14)
+  const upcomingBirthdays = await getUpcomingBirthdays(7)
 
   return (
     <Card>
@@ -62,7 +62,7 @@ export async function UpcomingBirthdays() {
                 </div>
                 <span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
                   {format.dateTime(new Date(person.date), {
-                    month: "short",
+                    month: "long",
                     day: "numeric",
                   })}
                 </span>

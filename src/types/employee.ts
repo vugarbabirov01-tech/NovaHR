@@ -6,6 +6,16 @@ export interface UpcomingBirthday {
   date: string
 }
 
+export interface UpcomingAnniversary {
+  id: string
+  name: string
+  avatarUrl?: string
+  department: string
+  years: number
+  date: string
+  daysUntil: number
+}
+
 interface ActivityBase {
   id: string
   actor: string

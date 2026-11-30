@@ -212,11 +212,19 @@
     "emptyTitle": "Qeyd tapılmadı",
     "emptyDescription": "Hələ göstəriləcək məlumat yoxdur."
   },
+  "UpcomingAnniversaries": {
+    "title": "Yaxınlaşan Staj Yubileyləri",
+    "description": "Növbəti 60 gün",
+    "years": "{years} il",
+    "daysLeft": "{days, plural, =0 {Bu gün} other {# gün qalıb}}",
+    "emptyTitle": "Yaxınlaşan yubiley yoxdur",
+    "emptyDescription": "Növbəti 60 gündə 5, 10, 15 və ya 20 ili tamam olan əməkdaşlar burada görünəcək."
+  },
   "UpcomingBirthdays": {
     "title": "Yaxınlaşan Ad Günləri",
-    "description": "Növbəti 2 həftə",
+    "description": "Növbəti 1 həftə",
     "emptyTitle": "Yaxınlaşan ad günü yoxdur",
-    "emptyDescription": "Növbəti iki həftənin ad günləri burada görünəcək."
+    "emptyDescription": "Növbəti bir həftənin ad günləri burada görünəcək."
   },
   "RecentActivities": {
     "title": "Son Fəaliyyətlər",

@@ -8,6 +8,7 @@ import { DepartmentChart } from "@/components/dashboard/department-chart"
 import { WorkLocationHeadcountTable } from "@/components/dashboard/work-location-headcount-table"
 import { RecentEmployees } from "@/components/dashboard/recent-employees"
 import { UpcomingBirthdays } from "@/components/dashboard/upcoming-birthdays"
+import { UpcomingAnniversaries } from "@/components/dashboard/upcoming-anniversaries"
 import { RecentActivities } from "@/components/dashboard/recent-activities"
 import { QuickActions } from "@/components/dashboard/quick-actions"
 import { findAllEmployees } from "@/repositories/employee-repository"
@@ -64,24 +65,24 @@ export default async function DashboardPage({ params }: Props) {
       <WorkLocationHeadcountTable data={workLocationHeadcounts} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+        <div className="flex min-w-0 flex-col xl:col-span-2 *:flex-1">
           <HeadcountTrendChart data={headcountTrend} />
         </div>
         <DepartmentChart data={departmentHeadcounts} />
       </div>
 
+      {/* Two independent columns, so a long list on one side leaves no hole on
+          the other; the last card of each stretches to a common bottom edge. */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+        <div className="flex min-w-0 flex-col gap-4 xl:col-span-2 *:last:flex-1">
           <RecentEmployees employees={recentEmployees} workStatusByEmployeeId={recentEmployeesWorkStatus} />
-        </div>
-        <UpcomingBirthdays />
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <div className="xl:col-span-2">
           <RecentActivities />
         </div>
-        <QuickActions />
+        <div className="flex min-w-0 flex-col gap-4 *:last:flex-1">
+          <UpcomingBirthdays />
+          <UpcomingAnniversaries />
+          <QuickActions />
+        </div>
       </div>
     </div>
   )
