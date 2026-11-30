@@ -12,6 +12,7 @@ import {
 import type { PayrollPeriodStatus } from "@/types/payroll"
 import { findPayrollEmployeeRecords, findPayrollPeriod } from "@/repositories/payroll-repository"
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 
 export type PayrollMutationResult = { success: true } | { success: false; code: string }
 
@@ -52,12 +53,14 @@ export type PayrollExportResult =
  * Exports one period to Excel. Read-only: unlike the payroll page it never
  * creates a period or records. `employeeIds` limits the export to the rows
  * currently shown (the page's filters); omit it for the whole period.
+ * `groupId` is the page's group choice, used to name the file.
  */
 export async function exportPayrollAction(
   year: number,
   month: number,
   locale: string,
-  employeeIds?: string[]
+  employeeIds?: string[],
+  groupId?: string
 ): Promise<PayrollExportResult> {
   if (!Number.isInteger(year) || year < 2000 || year > 2100 || !Number.isInteger(month) || month < 1 || month > 12) {
     return { success: false, error: "Invalid period." }
@@ -65,13 +68,20 @@ export async function exportPayrollAction(
   try {
     const period = await findPayrollPeriod(DEFAULT_TENANT_ID, year, month)
     if (!period) return { success: false, error: "Period not found." }
-    const [records, employees] = await Promise.all([findPayrollEmployeeRecords(period.id), findAllEmployees()])
+    const [records, employees, groups] = await Promise.all([
+      findPayrollEmployeeRecords(period.id),
+      findAllEmployees(),
+      findAllEmployeeGroups(),
+    ])
     const allowed = employeeIds && employeeIds.length > 0 ? new Set(employeeIds) : null
     const rows = buildPayrollRows(
       allowed ? records.filter((record) => allowed.has(record.employeeId)) : records,
-      employees
+      employees,
+      [],
+      new Map(groups.map((group) => [group.id, group]))
     )
-    return { success: true, data: await buildPayrollExportFile(rows, year, month, locale) }
+    const groupName = groups.find((group) => group.id === groupId)?.name
+    return { success: true, data: await buildPayrollExportFile(rows, year, month, locale, groupName) }
   } catch {
     return { success: false, error: "Could not export payroll." }
   }

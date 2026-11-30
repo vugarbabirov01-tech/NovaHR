@@ -13,7 +13,8 @@ import type { PayrollAdjustmentView, PayrollEmployeeRow, PayrollPeriodStatus } f
 export function buildPayrollRows(
   records: PayrollEmployeeRecord[],
   employees: EmployeeProfile[],
-  adjustments: Array<{ id: string; recordId: string; kind: string; category: string; amount: number; note: string }> = []
+  adjustments: Array<{ id: string; recordId: string; kind: string; category: string; amount: number; note: string }> = [],
+  groupsById: ReadonlyMap<string, { name: string }> = new Map()
 ): PayrollEmployeeRow[] {
   const employeesById = new Map(employees.map((employee) => [employee.id, employee]))
   const adjustmentsByRecord = new Map<string, PayrollAdjustmentView[]>()
@@ -54,6 +55,8 @@ export function buildPayrollRows(
         grossSalary:
           gross !== undefined && partMonth ? roundMoney((gross * partMonth.paidDays) / partMonth.workingDays) : gross,
         partMonth,
+        groupId: record.groupId ?? undefined,
+        groupName: record.groupId ? groupsById.get(record.groupId)?.name : undefined,
         currency: record.currency,
         additions: record.additions,
         deductions: record.deductions,

@@ -7,17 +7,21 @@ import { KpiCard } from "@/components/common/kpi-card"
 import { PayrollPeriodSwitcher } from "@/components/payroll/payroll-period-switcher"
 import { PayrollClient } from "@/components/payroll/payroll-client"
 import { PayrollPeriodActions } from "@/components/payroll/payroll-period-actions"
+import { PayrollGroupSelect } from "@/components/payroll/payroll-group-select"
 import { findAdjustmentsByRecordIds } from "@/repositories/payroll-repository"
 import { isPeriodEditable } from "@/lib/payroll/payroll-workflow"
 import type { PayrollPeriodStatus } from "@/types/payroll"
 import { ensurePayrollPeriod } from "@/lib/payroll/payroll-period-service"
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { buildPayrollRows } from "@/lib/payroll/payroll-rows"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
+import { matchesGroupFilter } from "@/lib/employee-groups"
+import { ALL_VALUE } from "@/types/employee-filters"
 import { formatAzn } from "@/lib/salary-import/apply-salary-update"
 
 type Props = {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ year?: string; month?: string }>
+  searchParams: Promise<{ year?: string; month?: string; group?: string }>
 }
 
 // Payroll figures change with every visit while a period is still open
@@ -61,18 +65,27 @@ export default async function PayrollPage({ params, searchParams }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
 
-  const { year, month } = parsePeriod(await searchParams)
+  const query = await searchParams
+  const { year, month } = parsePeriod(query)
+  const group = query.group ?? ALL_VALUE
 
   const t = await getTranslations("Pages.payroll")
   const tPayroll = await getTranslations("Payroll")
 
-  const [{ period, records }, employees] = await Promise.all([
+  const [{ period, records }, employees, groups] = await Promise.all([
     ensurePayrollPeriod(year, month),
     findAllEmployees(),
+    findAllEmployeeGroups(),
   ])
 
   const adjustments = await findAdjustmentsByRecordIds(records.map((record) => record.id))
-  const rows = buildPayrollRows(records, employees, adjustments)
+  const allRows = buildPayrollRows(records, employees, adjustments, new Map(groups.map((g) => [g.id, g])))
+  // The chosen group narrows everything below: totals, table and export.
+  const rows = allRows.filter((row) => matchesGroupFilter(row.groupId, group))
+  const countByGroup = (id: string | undefined) => allRows.filter((row) => row.groupId === id).length
+  const groupOptions = groups
+    .map((g) => ({ id: g.id, name: g.name, count: countByGroup(g.id), active: g.active }))
+    .filter((g) => g.active || g.count > 0 || g.id === group)
 
   const totalGross = rows.reduce((sum, row) => sum + (row.grossSalary ?? 0), 0)
   const missingGross = rows.filter((row) => row.grossSalary === undefined).length
@@ -85,13 +98,26 @@ export default async function PayrollPage({ params, searchParams }: Props) {
       <PageTitle title={t("title")} description={t("description")} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <PayrollPeriodSwitcher
-          year={period.year}
-          month={period.month}
-          rangeLabel={formatRangeLabel(period.startDate, period.endDate)}
-        />
+        <div className="flex flex-wrap items-center gap-3">
+          <PayrollPeriodSwitcher
+            year={period.year}
+            month={period.month}
+            rangeLabel={formatRangeLabel(period.startDate, period.endDate)}
+            group={group}
+          />
+          <PayrollGroupSelect
+            year={period.year}
+            month={period.month}
+            value={group}
+            groups={groupOptions}
+            totalCount={allRows.length}
+            withoutGroupCount={countByGroup(undefined)}
+          />
+        </div>
         <PayrollPeriodActions periodId={period.id} status={period.status as PayrollPeriodStatus} />
       </div>
+
+      {group !== ALL_VALUE ? <p className="text-sm text-muted-foreground">{tPayroll("groupStatusNote")}</p> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label={tPayroll("kpiEmployeeCount")} value={String(rows.length)} icon={Users} />
@@ -115,6 +141,7 @@ export default async function PayrollPage({ params, searchParams }: Props) {
         month={period.month}
         locale={locale}
         editable={isPeriodEditable(period.status as PayrollPeriodStatus)}
+        group={group}
       />
     </div>
   )

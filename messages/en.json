@@ -489,6 +489,14 @@
     }
   },
   "Payroll": {
+    "allGroups": "All Groups",
+    "noGroup": "No group",
+    "groupFilter": "Group",
+    "groupStatusNote": "Showing one group. The calculation and approval status applies to the whole month.",
+    "columnGroup": "Group",
+    "withoutGroup": "No group",
+    "summarySheet": "By group",
+    "summaryTotal": "Total",
     "partMonth": "Part month: {paid} / {total} working days",
     "detailWorkingDays": "Working days (paid / in month)",
     "detailMonthlySalary": "Full monthly salary",

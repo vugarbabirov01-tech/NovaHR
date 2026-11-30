@@ -41,6 +41,8 @@ interface PayrollClientProps {
   locale: string
   /** False once the period is approved: adjustments are read-only. */
   editable: boolean
+  /** The page's group choice (ALL_VALUE for the whole month); `rows` already follow it. */
+  group: string
 }
 
 function downloadBase64Xlsx(base64: string, fileName: string) {
@@ -56,7 +58,7 @@ function downloadBase64Xlsx(base64: string, fileName: string) {
   URL.revokeObjectURL(url)
 }
 
-export function PayrollClient({ rows, year, month, locale, editable }: PayrollClientProps) {
+export function PayrollClient({ rows, year, month, locale, editable, group }: PayrollClientProps) {
   const t = useTranslations("Payroll")
   const tStatus = useTranslations("Payroll.status")
 
@@ -121,7 +123,8 @@ export function PayrollClient({ rows, year, month, locale, editable }: PayrollCl
         year,
         month,
         locale,
-        filtered.map((row) => row.employeeId)
+        filtered.map((row) => row.employeeId),
+        group
       )
       if (result.success) downloadBase64Xlsx(result.data.base64, result.data.fileName)
       else toast.error(t("exportError"))
@@ -145,7 +148,9 @@ export function PayrollClient({ rows, year, month, locale, editable }: PayrollCl
           <div className="flex min-w-0 flex-col">
             <span className="truncate font-medium text-foreground">{row.original.fullName}</span>
             <span className="truncate text-xs text-muted-foreground">
-              {[row.original.position, row.original.workLocation].filter(Boolean).join(" · ")}
+              {[row.original.position, row.original.workLocation, group === ALL_VALUE ? row.original.groupName : undefined]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
             {row.original.partMonth ? (
               <span className="text-xs font-medium text-amber-700 tabular-nums dark:text-amber-400">

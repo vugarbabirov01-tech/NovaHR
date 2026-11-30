@@ -1010,6 +1010,9 @@ model PayrollEmployeeRecord {
   monthlySalary Float?
   workingDays   Int?
   paidDays      Int?
+  /// The employee's EmployeeGroup when the row was created, so moving someone
+  /// to another group later does not change past periods.
+  groupId       String?
   currency    String
   additions   Float @default(0)
   deductions  Float @default(0)

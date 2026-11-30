@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { payrollHref } from "@/lib/payroll/payroll-href"
 import {
   Select,
   SelectContent,
@@ -23,15 +24,13 @@ interface PayrollPeriodSwitcherProps {
    * formatLongDate's own doc comment in src/lib/utils.ts for why month
    * names specifically are the unreliable part). */
   rangeLabel: string
+  /** Kept when moving between months. */
+  group: string
 }
 
 const YEAR_RANGE = 5
 
-function pad2(value: number): string {
-  return String(value).padStart(2, "0")
-}
-
-export function PayrollPeriodSwitcher({ year, month, rangeLabel }: PayrollPeriodSwitcherProps) {
+export function PayrollPeriodSwitcher({ year, month, rangeLabel, group }: PayrollPeriodSwitcherProps) {
   const t = useTranslations("Payroll")
   const tCommon = useTranslations("Common")
   const months = tCommon.raw("months") as string[]
@@ -41,7 +40,7 @@ export function PayrollPeriodSwitcher({ year, month, rangeLabel }: PayrollPeriod
   const [pendingMonth, setPendingMonth] = useState(month)
 
   function goTo(nextYear: number, nextMonth: number) {
-    router.push(`/payroll?year=${nextYear}&month=${pad2(nextMonth)}`)
+    router.push(payrollHref(nextYear, nextMonth, group))
   }
 
   function goToOffset(delta: number) {

@@ -26,6 +26,9 @@ export interface PayrollEmployeeRow {
   baseSalary: number
   /** Set only for a part-worked month, together with the full monthly salary. */
   partMonth?: { paidDays: number; workingDays: number; monthlySalary: number }
+  /** The group recorded on the period's row, and its current name. */
+  groupId?: string
+  groupName?: string
   /** Gross per ƏMAS from the employee profile (display only, current value
    * — not part of the period snapshot), prorated like baseSalary. Undefined
    * when ƏMAS had none. */

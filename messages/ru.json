@@ -489,6 +489,14 @@
     }
   },
   "Payroll": {
+    "allGroups": "Все группы",
+    "noGroup": "Без группы",
+    "groupFilter": "Группа",
+    "groupStatusNote": "Показана одна группа. Статус расчёта и утверждения относится ко всему месяцу.",
+    "columnGroup": "Группа",
+    "withoutGroup": "Без группы",
+    "summarySheet": "По группам",
+    "summaryTotal": "Итого",
     "partMonth": "Неполный месяц: {paid} / {total} раб. дней",
     "detailWorkingDays": "Рабочие дни (оплачено / в месяце)",
     "detailMonthlySalary": "Полный оклад за месяц",

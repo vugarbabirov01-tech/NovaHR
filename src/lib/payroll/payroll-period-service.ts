@@ -84,6 +84,7 @@ export async function ensurePayrollPeriod(year: number, month: number): Promise<
           monthlySalary,
           workingDays: share.workingDays,
           paidDays: share.paidDays,
+          groupId: employee.employment.groupId ?? null,
           currency: employee.payroll.currency,
           additions: 0,
           deductions: 0,

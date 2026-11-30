@@ -489,6 +489,14 @@
     }
   },
   "Payroll": {
+    "allGroups": "Bütün Qruplar",
+    "noGroup": "Qrupsuz",
+    "groupFilter": "Qrup",
+    "groupStatusNote": "Seçilmiş qrup göstərilir. Hesablama və təsdiq statusu bütün aya aiddir.",
+    "columnGroup": "Qrup",
+    "withoutGroup": "Qrupsuz",
+    "summarySheet": "Qruplar üzrə",
+    "summaryTotal": "Cəmi",
     "partMonth": "Natamam ay: {paid} / {total} iş günü",
     "detailWorkingDays": "İş günü (ödənilən / ayda)",
     "detailMonthlySalary": "Tam aylıq maaş",
