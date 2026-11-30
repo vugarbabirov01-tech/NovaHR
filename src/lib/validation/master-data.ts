@@ -13,6 +13,8 @@ export const companyInputSchema = z.object({ name, code, description })
 export const gradeInputSchema = z.object({ name, code, description })
 export const employmentTypeInputSchema = z.object({ name, code, description })
 
+export const employeeGroupInputSchema = z.object({ name, description })
+
 export const branchInputSchema = z.object({
   name,
   code,

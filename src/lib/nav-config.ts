@@ -18,6 +18,7 @@ import {
   Laptop,
   BarChart3,
   Settings,
+  Boxes,
 } from "lucide-react"
 
 import type { NavItem } from "@/types/navigation"
@@ -32,6 +33,7 @@ export const mainNav: NavItem[] = [
     icon: ShieldCheck,
     children: [
       { titleKey: "companies", href: "/companies", icon: Landmark },
+      { titleKey: "employeeGroups", href: "/employee-groups", icon: Boxes },
       { titleKey: "branches", href: "/branches", icon: MapPin },
       { titleKey: "departments", href: "/departments", icon: Building2 },
       { titleKey: "positions", href: "/positions", icon: Briefcase },

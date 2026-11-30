@@ -25,6 +25,7 @@
     }
   },
   "Navigation": {
+    "employeeGroups": "Groups",
     "dashboard": "Dashboard",
     "employees": "Employees",
     "organization": "Organization",
@@ -710,6 +711,29 @@
       "fieldDescription": "Description",
       "emptyTitle": "No companies found",
       "emptyDescription": "Try a different search, or add a new company."
+    },
+    "employeeGroups": {
+      "title": "Employee Groups",
+      "description": "Split employees into groups by project or territory.",
+      "searchPlaceholder": "Search groups...",
+      "columnName": "Name",
+      "columnDescription": "Description",
+      "columnEmployeeCount": "Active employees",
+      "columnStatus": "Status",
+      "columnActions": "Actions",
+      "addTitle": "Add Group",
+      "addDescription": "Create a new employee group.",
+      "editTitle": "Edit Group",
+      "editDescription": "Update this group.",
+      "fieldName": "Group Name",
+      "fieldDescription": "Description",
+      "duplicateName": "A group with this name already exists.",
+      "withoutGroup": "Active employees without a group: {count}.",
+      "deleteConfirmTitle": "Delete Group",
+      "deleteConfirmDescription": "Permanently delete the group \"{name}\"? This cannot be undone.",
+      "deleteBlocked": "\"{name}\" cannot be deleted: {employeeCount} employees still belong to it.",
+      "emptyTitle": "No groups found",
+      "emptyDescription": "Try a different search or add a group."
     },
     "branches": {
       "title": "Branches",

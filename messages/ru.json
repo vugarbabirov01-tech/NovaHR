@@ -25,6 +25,7 @@
     }
   },
   "Navigation": {
+    "employeeGroups": "Группы",
     "dashboard": "Панель управления",
     "employees": "Сотрудники",
     "organization": "Организация",
@@ -710,6 +711,29 @@
       "fieldDescription": "Описание",
       "emptyTitle": "Компании не найдены",
       "emptyDescription": "Попробуйте другой поиск или добавьте новую компанию."
+    },
+    "employeeGroups": {
+      "title": "Группы сотрудников",
+      "description": "Разделите сотрудников на группы по проекту или территории.",
+      "searchPlaceholder": "Поиск групп...",
+      "columnName": "Название",
+      "columnDescription": "Описание",
+      "columnEmployeeCount": "Активные сотрудники",
+      "columnStatus": "Статус",
+      "columnActions": "Действия",
+      "addTitle": "Добавить группу",
+      "addDescription": "Создайте новую группу сотрудников.",
+      "editTitle": "Редактировать группу",
+      "editDescription": "Обновите данные этой группы.",
+      "fieldName": "Название группы",
+      "fieldDescription": "Описание",
+      "duplicateName": "Группа с таким названием уже существует.",
+      "withoutGroup": "Активные сотрудники без группы: {count}.",
+      "deleteConfirmTitle": "Удалить группу",
+      "deleteConfirmDescription": "Удалить группу «{name}» навсегда? Это действие нельзя отменить.",
+      "deleteBlocked": "Группу «{name}» нельзя удалить: в ней ещё числятся сотрудники ({employeeCount}).",
+      "emptyTitle": "Группы не найдены",
+      "emptyDescription": "Измените запрос или добавьте группу."
     },
     "branches": {
       "title": "Филиалы",

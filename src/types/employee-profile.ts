@@ -173,6 +173,8 @@ export interface EmployeeEmployment {
    * EmployeeListItem.branchId's own doc comment for why this is a plain
    * string, not a live relation. */
   branchId?: string
+  /** EmployeeGroup.id, a plain string like branchId. */
+  groupId?: string
   company: string
   managerId?: string
   managerName?: string

@@ -87,6 +87,19 @@ model Position {
   @@map("positions")
 }
 
+/// A named set of employees (for example one service contract or territory).
+/// Employee.employment.groupId refers to it as a plain string, like branchId.
+model EmployeeGroup {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("employee_groups")
+}
+
 model Grade {
   id          String   @id @default(cuid())
   code        String   @unique

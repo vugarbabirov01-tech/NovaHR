@@ -25,6 +25,7 @@
     }
   },
   "Navigation": {
+    "employeeGroups": "Qruplar",
     "dashboard": "İdarə paneli",
     "employees": "Əməkdaşlar",
     "organization": "Təşkilat",
@@ -710,6 +711,29 @@
       "fieldDescription": "Təsvir",
       "emptyTitle": "Şirkət tapılmadı",
       "emptyDescription": "Fərqli axtarış edin və ya yeni şirkət əlavə edin."
+    },
+    "employeeGroups": {
+      "title": "Əməkdaş Qrupları",
+      "description": "Əməkdaşları layihə və ya ərazi üzrə qruplara bölün.",
+      "searchPlaceholder": "Qrup axtarın...",
+      "columnName": "Ad",
+      "columnDescription": "Təsvir",
+      "columnEmployeeCount": "Aktiv əməkdaş",
+      "columnStatus": "Status",
+      "columnActions": "Əməliyyatlar",
+      "addTitle": "Qrup Əlavə Et",
+      "addDescription": "Yeni əməkdaş qrupu yaradın.",
+      "editTitle": "Qrupu Redaktə Et",
+      "editDescription": "Bu qrupun məlumatlarını yeniləyin.",
+      "fieldName": "Qrupun Adı",
+      "fieldDescription": "Təsvir",
+      "duplicateName": "Bu adda qrup artıq var.",
+      "withoutGroup": "{count} aktiv əməkdaş heç bir qrupa aid deyil.",
+      "deleteConfirmTitle": "Qrupu Sil",
+      "deleteConfirmDescription": "\"{name}\" qrupunu həmişəlik silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.",
+      "deleteBlocked": "\"{name}\" qrupunu silmək mümkün deyil: {employeeCount} əməkdaş hələ bu qrupa aiddir.",
+      "emptyTitle": "Qrup tapılmadı",
+      "emptyDescription": "Fərqli axtarış edin və ya yeni qrup əlavə edin."
     },
     "branches": {
       "title": "Filiallar",
