@@ -95,6 +95,7 @@ interface EmployeeListTableProps {
 }
 
 const groupColumnIds: Record<Exclude<EmployeeGroupBy, "none">, string> = {
+  group: "groupName",
   workLocation: "workLocation",
   department: "department",
   manager: "managerName",
@@ -119,6 +120,7 @@ export function EmployeeListTable({
 
   const groupByLabels: Record<string, string> = {
     none: t("groupByNone"),
+    group: t("groupByGroup"),
     workLocation: t("groupByWorkLocation"),
     department: t("groupByDepartment"),
     manager: t("groupByManager"),
@@ -127,6 +129,7 @@ export function EmployeeListTable({
   const columnLabels: Record<string, string> = {
     name: t("columnFullName"),
     finCode: t("columnFin"),
+    groupName: t("columnGroup"),
     department: t("columnDepartment"),
     managerName: t("columnManager"),
     workLocation: t("columnWorkLocation"),
@@ -212,6 +215,11 @@ export function EmployeeListTable({
         cell: ({ row }) => (
           <span className="text-muted-foreground tabular-nums">{row.original.finCode}</span>
         ),
+      },
+      {
+        id: "groupName",
+        accessorFn: (row) => row.groupName ?? tList("noGroup"),
+        header: t("columnGroup"),
       },
       {
         accessorKey: "department",
@@ -327,7 +335,7 @@ export function EmployeeListTable({
         ),
       },
     ],
-    [t, tType, tCommon, tExperience, locale, activeSmartFilter, workStatusByEmployeeId, penaltyByEmployeeId, returnTo]
+    [t, tType, tCommon, tList, tExperience, locale, activeSmartFilter, workStatusByEmployeeId, penaltyByEmployeeId, returnTo]
   )
 
   const table = useReactTable({
@@ -422,6 +430,7 @@ export function EmployeeListTable({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">{t("groupByNone")}</SelectItem>
+                  <SelectItem value="group">{t("groupByGroup")}</SelectItem>
                   <SelectItem value="workLocation">{t("groupByWorkLocation")}</SelectItem>
                   <SelectItem value="department">{t("groupByDepartment")}</SelectItem>
                   <SelectItem value="manager">{t("groupByManager")}</SelectItem>

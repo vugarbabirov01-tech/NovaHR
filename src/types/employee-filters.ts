@@ -2,6 +2,8 @@ import type { EmploymentStatus } from "@/types/employee-profile"
 
 export interface EmployeeFilters {
   search: string
+  /** EmployeeGroup.id, NO_GROUP_VALUE, or ALL_VALUE. */
+  group: string
   company: string
   workLocation: string
   department: string
@@ -15,6 +17,9 @@ export interface EmployeeFilters {
 }
 
 export const ALL_VALUE = "all"
+
+/** Group filter value for employees who belong to no group. */
+export const NO_GROUP_VALUE = "none"
 
 /**
  * The status filter's own default sentinel — distinct from ALL_VALUE.
@@ -31,6 +36,7 @@ export const DEFAULT_VISIBLE_STATUSES: EmploymentStatus[] = ["active", "probatio
 
 export const defaultEmployeeFilters: EmployeeFilters = {
   search: "",
+  group: ALL_VALUE,
   company: ALL_VALUE,
   workLocation: ALL_VALUE,
   department: ALL_VALUE,
@@ -43,4 +49,4 @@ export const defaultEmployeeFilters: EmployeeFilters = {
 
 export type EmployeeView = "card" | "list"
 
-export type EmployeeGroupBy = "none" | "workLocation" | "department" | "manager"
+export type EmployeeGroupBy = "none" | "group" | "workLocation" | "department" | "manager"

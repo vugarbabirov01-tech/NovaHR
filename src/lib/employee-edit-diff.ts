@@ -26,6 +26,7 @@ export interface EmployeeEditableFields {
   position: string
   branch: string
   branchId?: string
+  groupId?: string
   company: string
   managerId?: string
   managerName?: string
@@ -54,6 +55,7 @@ export function extractEditableFields(profile: EmployeeProfile): EmployeeEditabl
     position: profile.employment.position,
     branch: profile.employment.branch,
     branchId: profile.employment.branchId,
+    groupId: profile.employment.groupId,
     company: profile.employment.company,
     managerId: profile.employment.managerId,
     managerName: profile.employment.managerName,
@@ -143,6 +145,7 @@ export function applyEditableFields(
       position: next.position,
       branch: next.branch,
       branchId: next.branchId,
+      groupId: next.groupId,
       company: next.company,
       managerId: next.managerId,
       managerName: next.managerName,

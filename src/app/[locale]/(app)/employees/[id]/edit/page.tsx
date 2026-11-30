@@ -61,6 +61,7 @@ export default async function EditEmployeePage({ params, searchParams }: Props) 
   const needsArchivedLookup = Boolean(
     (employment.department && !activeMasterData.departments.some((d) => d.name === employment.department)) ||
       (employment.position && !activeMasterData.positions.some((p) => p.title === employment.position)) ||
+      (employment.groupId && !activeMasterData.groups?.some((g) => g.id === employment.groupId)) ||
       (employment.company && !activeMasterData.companies.some((c) => c.name === employment.company)) ||
       (employment.workSchedule && !activeMasterData.workSchedules.some((s) => s.label === employment.workSchedule))
   )

@@ -17,6 +17,7 @@ import {
  */
 const PARAM_KEYS: Record<keyof EmployeeFilters, string> = {
   search: "search",
+  group: "group",
   company: "company",
   workLocation: "workLocation",
   department: "department",
@@ -54,6 +55,7 @@ export function searchParamsToFilters(searchParams: URLSearchParams): EmployeeFi
   const status = searchParams.get(PARAM_KEYS.employmentStatus)
   return {
     search: searchParams.get(PARAM_KEYS.search) ?? defaultEmployeeFilters.search,
+    group: searchParams.get(PARAM_KEYS.group) ?? defaultEmployeeFilters.group,
     company: searchParams.get(PARAM_KEYS.company) ?? defaultEmployeeFilters.company,
     workLocation: searchParams.get(PARAM_KEYS.workLocation) ?? defaultEmployeeFilters.workLocation,
     department: searchParams.get(PARAM_KEYS.department) ?? defaultEmployeeFilters.department,

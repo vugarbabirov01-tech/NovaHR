@@ -93,13 +93,13 @@ export function EmployeeFiltersPanel({
     return Array.from(byId, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name))
   }, [employees])
 
-  // employmentStatus is owned by the primary Status filter and smartFilter
+  // group and employmentStatus are owned by the primary selects and smartFilter
   // by the Smart Filters panel, not this popover — excluded from both the
   // count and "Clear filters" below.
   const activeCount = (
     Object.entries(filters) as [keyof EmployeeFilters, string][]
   ).filter(
-    ([key, value]) => key !== "search" && key !== "employmentStatus" && key !== "smartFilter" && value !== ALL_VALUE
+    ([key, value]) => !["search", "group", "employmentStatus", "smartFilter"].includes(key) && value !== ALL_VALUE
   ).length
 
   function set<K extends keyof EmployeeFilters>(key: K, value: string | null) {
@@ -111,6 +111,7 @@ export function EmployeeFiltersPanel({
     onChange({
       ...defaultEmployeeFilters,
       search: filters.search,
+      group: filters.group,
       employmentStatus: filters.employmentStatus,
       smartFilter: filters.smartFilter,
     })

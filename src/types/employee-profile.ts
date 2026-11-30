@@ -115,6 +115,9 @@ export interface EmployeeListItem {
    * since Employee has no @relation to Branch in schema.prisma either. */
   branchId?: string
   workLocation: string
+  /** EmployeeGroup.id, and its current name when it resolves. */
+  groupId?: string
+  groupName?: string
   managerId?: string
   managerName?: string
   employmentType: EmploymentType
@@ -551,7 +554,8 @@ export interface EmployeeProfile {
  * per employee. */
 export function toListItem(
   profile: EmployeeProfile,
-  branchesById?: Map<string, { name: string }>
+  branchesById?: Map<string, { name: string }>,
+  groupsById?: Map<string, { name: string }>
 ): EmployeeListItem {
   const resolvedBranchName = profile.employment.branchId
     ? branchesById?.get(profile.employment.branchId)?.name
@@ -572,6 +576,8 @@ export function toListItem(
     position: profile.employment.position,
     branch: profile.employment.branch,
     branchId: profile.employment.branchId,
+    groupId: profile.employment.groupId,
+    groupName: profile.employment.groupId ? groupsById?.get(profile.employment.groupId)?.name : undefined,
     workLocation: resolvedBranchName ?? profile.employment.workLocation,
     managerId: profile.employment.managerId,
     managerName: profile.employment.managerName,

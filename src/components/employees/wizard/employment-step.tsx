@@ -76,7 +76,7 @@ export function EmploymentStep({
   // The Quick Create modals below are the one exception: they call the
   // exact same Server Actions Administration uses, then append the result
   // to this snapshot so the Select updates without a page refresh.
-  const { departments, positions, companies, branches, workSchedules, managers } = masterData
+  const { departments, positions, companies, branches, workSchedules, managers, groups = [] } = masterData
 
   const availablePositions = positions.filter((position) => position.departmentId === data.departmentId)
   // Scoped the same way Position is scoped under Department — a branch
@@ -321,6 +321,18 @@ export function EmploymentStep({
               disabled={!data.companyId}
             />
           </div>
+        </Field>
+
+        <Field label={t("group")} htmlFor="groupId">
+          <SearchableSelect
+            id="groupId"
+            value={data.groupId}
+            onValueChange={(groupId) => onChange({ groupId })}
+            options={[{ value: "", label: t("noGroup") }, ...groups.map((g) => ({ value: g.id, label: g.name }))]}
+            placeholder={tCommon("selectPlaceholder")}
+            searchPlaceholder={tCommon("searchPlaceholder")}
+            emptyText={tCommon("noResults")}
+          />
         </Field>
 
         <Field label={t("workLocationType")} htmlFor="workLocationType" required error={errors.workLocationType}>

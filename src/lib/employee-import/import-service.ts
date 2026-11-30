@@ -65,6 +65,8 @@ export async function importRows(
       const profile: EmployeeProfile = protectExperience(existing, {
         ...incoming,
         id: existing.id,
+        // The import file has no group column, so an update keeps the current group.
+        employment: { ...incoming.employment, groupId: existing.employment.groupId },
         payroll: keepSalary ? existing.payroll : incoming.payroll,
       })
       await deps.updateEmployeeProfile(existing.id, profile)

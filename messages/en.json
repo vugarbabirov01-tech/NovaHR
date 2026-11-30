@@ -882,6 +882,9 @@
   },
   "Employees": {
     "list": {
+      "groupFilter": "Group",
+      "allGroups": "All Groups",
+      "noGroup": "No group",
       "title": "Employees",
       "description": "Manage your entire workforce directory in one place.",
       "searchPlaceholder": "Search by name, FIN, email, phone...",
@@ -1000,6 +1003,8 @@
       "terminateEmployment": "Terminate Employment"
     },
     "table": {
+      "columnGroup": "Group",
+      "groupByGroup": "Group",
       "columnGrossSalary": "Gross Salary",
       "columnPhoto": "Photo",
       "columnFin": "FIN",
@@ -1066,6 +1071,8 @@
         "currentEmployeeBadge": "Current employee"
       },
       "employment": {
+        "group": "Group",
+        "noGroup": "No group",
         "employeeNumber": "Employee Number",
         "employeeNumberHint": "Leave empty to generate automatically (EMP-000001, EMP-000002, ...).",
         "employeeNumberLockedHint": "System-generated — this is the employee's permanent reference number and cannot be changed after creation.",

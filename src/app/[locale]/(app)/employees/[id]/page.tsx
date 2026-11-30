@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ProfileView } from "@/components/employees/profile/profile-view"
 import { findAllEmployees, findEmployeeById } from "@/repositories/employee-repository"
 import { findAllBranches } from "@/repositories/branch-repository"
+import { findEmployeeGroupById } from "@/repositories/employee-group-repository"
 import { getFullName, toBranchesById } from "@/lib/employees"
 import { resolveWorkStatus } from "@/lib/employee-work-status"
 import { loadWorkStatusContext } from "@/lib/employee-work-status-loader"
@@ -60,6 +61,8 @@ export default async function EmployeeProfilePage({ params, searchParams }: Prop
     ? branchesById.get(employee.employment.branchId)?.name ?? employee.employment.workLocation
     : employee.employment.workLocation
 
+  const group = employee.employment.groupId ? await findEmployeeGroupById(employee.employment.groupId) : null
+
   const disciplinaryActions = await listDisciplinaryActions(employee.id)
   const leaveEntitlement = summarizeEntitlement(resolveAnnualLeaveEntitlement(employee))
 
@@ -73,6 +76,7 @@ export default async function EmployeeProfilePage({ params, searchParams }: Prop
       penalty={activePenalty(disciplinaryActions, new Date().toISOString().slice(0, 10))}
       managerChain={managerChain}
       resolvedWorkLocation={resolvedWorkLocation}
+      groupName={group?.name}
       leaveEntitlement={leaveEntitlement}
       disciplinaryActions={disciplinaryActions}
     />

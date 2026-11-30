@@ -882,6 +882,9 @@
   },
   "Employees": {
     "list": {
+      "groupFilter": "Группа",
+      "allGroups": "Все группы",
+      "noGroup": "Без группы",
       "title": "Сотрудники",
       "description": "Управляйте всем каталогом сотрудников в одном месте.",
       "searchPlaceholder": "Поиск по имени, ФИН, email, телефону...",
@@ -1000,6 +1003,8 @@
       "terminateEmployment": "Уволить сотрудника"
     },
     "table": {
+      "columnGroup": "Группа",
+      "groupByGroup": "Группа",
       "columnGrossSalary": "Брутто-зарплата",
       "columnPhoto": "Фото",
       "columnFin": "ФИН",
@@ -1066,6 +1071,8 @@
         "currentEmployeeBadge": "Текущий сотрудник"
       },
       "employment": {
+        "group": "Группа",
+        "noGroup": "Без группы",
         "employeeNumber": "Номер сотрудника",
         "employeeNumberHint": "Оставьте пустым для автоматической генерации (EMP-000001, EMP-000002, ...).",
         "employeeNumberLockedHint": "Присваивается системой — это постоянный номер сотрудника, и он не может быть изменён после создания записи.",

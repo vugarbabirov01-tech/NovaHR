@@ -6,6 +6,7 @@ import { Mail, Phone } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { cn, formatLongDate } from "@/lib/utils"
 import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import {
   Tooltip,
@@ -79,7 +80,10 @@ export function EmployeeCard({ employee, workStatus, activeSmartFilter, returnTo
              * EmploymentStatus itself is untouched everywhere else
              * (filtering, reports, the Profile header) — this is the one
              * surface that only ever renders WorkStatus now. */}
-            <WorkStatusBadge status={workStatus} />
+            <span className="flex flex-wrap items-center gap-1.5">
+              <WorkStatusBadge status={workStatus} />
+              {employee.groupName ? <Badge variant="outline">{employee.groupName}</Badge> : null}
+            </span>
             <span className="flex items-center gap-2">
               <span className="text-xs text-muted-foreground tabular-nums">{employee.finCode}</span>
               <DisciplineNotice penalty={penalty} />

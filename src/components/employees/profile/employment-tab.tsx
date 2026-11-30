@@ -20,6 +20,7 @@ interface EmploymentTabProps {
    * employment.workLocation text when there's no linked branch — see
    * EmployeeProfileTabs' own doc comment. */
   resolvedWorkLocation: string
+  groupName?: string
 }
 
 const historyIcons: Record<EmploymentHistoryEventType, typeof Briefcase> = {
@@ -33,7 +34,7 @@ const historyIcons: Record<EmploymentHistoryEventType, typeof Briefcase> = {
   rehire: Briefcase,
 }
 
-export function EmploymentTab({ profile, resolvedWorkLocation }: EmploymentTabProps) {
+export function EmploymentTab({ profile, resolvedWorkLocation, groupName }: EmploymentTabProps) {
   const t = useTranslations("Employees.profile.employment")
   const tTabs = useTranslations("Employees.profile.tabs")
   const tType = useTranslations("EmploymentType")
@@ -70,6 +71,7 @@ export function EmploymentTab({ profile, resolvedWorkLocation }: EmploymentTabPr
               label={t("contractType")}
               value={tContract(contractTypeMessageKeys[employment.contractType])}
             />
+            <InfoField label={t("group")} value={groupName} />
             <InfoField label={t("department")} value={employment.department} />
             <InfoField label={t("position")} value={employment.position} />
             <InfoField label={t("grade")} value={employment.grade} />

@@ -882,6 +882,9 @@
   },
   "Employees": {
     "list": {
+      "groupFilter": "Qrup",
+      "allGroups": "Bütün Qruplar",
+      "noGroup": "Qrupsuz",
       "title": "Əməkdaşlar",
       "description": "Bütün iş qüvvənizin qeydiyyatını bir yerdə idarə edin.",
       "searchPlaceholder": "Ad, FİN, e-poçt, telefon üzrə axtarın...",
@@ -1000,6 +1003,8 @@
       "terminateEmployment": "İş Münasibətinə Xitam Ver"
     },
     "table": {
+      "columnGroup": "Qrup",
+      "groupByGroup": "Qrup",
       "columnGrossSalary": "Gross maaş",
       "columnPhoto": "Şəkil",
       "columnFin": "FİN",
@@ -1066,6 +1071,8 @@
         "currentEmployeeBadge": "Cari əməkdaş"
       },
       "employment": {
+        "group": "Qrup",
+        "noGroup": "Qrupsuz",
         "employeeNumber": "Əməkdaş Nömrəsi",
         "employeeNumberHint": "Avtomatik yaradılması üçün boş buraxın (EMP-000001, EMP-000002, ...).",
         "employeeNumberLockedHint": "Sistem tərəfindən yaradılıb — bu, əməkdaşın daimi istinad nömrəsidir və yaradıldıqdan sonra dəyişdirilə bilməz.",

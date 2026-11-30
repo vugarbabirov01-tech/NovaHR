@@ -18,6 +18,7 @@ export interface WizardMasterData {
   branches: { id: string; name: string; companyId: string }[]
   workSchedules: { id: string; label: string }[]
   managers: { id: string; name: string }[]
+  groups?: { id: string; name: string }[]
 }
 
 /**
@@ -73,6 +74,12 @@ export function includeEmployeesCurrentArchivedAssignments(
       profile.employment.workSchedule,
       (s) => s.label
     ),
+    groups: appendIfMissing(
+      activeMasterData.groups ?? [],
+      fullMasterData.groups ?? [],
+      profile.employment.groupId,
+      (g) => g.id
+    ),
   }
 }
 
@@ -126,6 +133,7 @@ export function wizardDataToProfile(data: EmployeeWizardData, masterData: Wizard
       grade: "",
       branch: branch?.name ?? "",
       branchId: branch?.id || undefined,
+      groupId: data.groupId || undefined,
       company: companyName,
       managerId: data.managerId || undefined,
       managerName: manager?.name || undefined,
@@ -292,6 +300,7 @@ export function profileToWizardData(
     positionId: position?.id ?? "",
     companyId: company?.id ?? "",
     branchId: branch?.id ?? "",
+    groupId: profile.employment.groupId ?? "",
     managerId: profile.employment.managerId ?? "",
     scheduleId: schedule ? schedule.id : profile.employment.workSchedule ? CUSTOM_WORK_SCHEDULE_ID : "",
     customWorkScheduleLabel: schedule ? "" : profile.employment.workSchedule,

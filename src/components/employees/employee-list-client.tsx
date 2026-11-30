@@ -43,7 +43,7 @@ import { ConfirmDeleteDialog } from "@/components/master-data/confirm-delete-dia
 import { toast } from "@/components/ui/toast"
 import { deleteEmployeesAction } from "@/app/[locale]/(app)/employees/actions"
 import { usePersistedState } from "@/hooks/use-persisted-state"
-import { getFullName, statusMessageKeys } from "@/lib/employees"
+import { countBy, getFullName, statusMessageKeys } from "@/lib/employees"
 import { computeSmartFilterMatches, getEmployeeSmartFilters } from "@/lib/employee-smart-filters"
 import {
   buildEmployeesReturnUrl,
@@ -51,12 +51,14 @@ import {
   searchParamsToFilters,
 } from "@/lib/employee-filters-url"
 import { HR_SETTINGS } from "@/lib/hr-settings"
+import { matchesGroupFilter } from "@/lib/employee-groups"
 import { cn } from "@/lib/utils"
 import type { WorkStatus } from "@/lib/employee-work-status"
 import {
   ALL_VALUE,
   DEFAULT_STATUS_FILTER,
   DEFAULT_VISIBLE_STATUSES,
+  NO_GROUP_VALUE,
   type EmployeeFilters,
   type EmployeeView,
 } from "@/types/employee-filters"
@@ -94,6 +96,8 @@ const ExportEmployeesDialog = dynamic(
 
 interface EmployeeListClientProps {
   employees: EmployeeListItem[]
+  /** Every employee group, archived ones included. */
+  groups: { id: string; name: string; active: boolean }[]
   /** Resolved once, server-side, by resolveWorkStatus (see
    * employees/page.tsx) — plain Record rather than a Map so it serializes
    * cleanly across the Server->Client boundary. Neither this component nor
@@ -103,7 +107,12 @@ interface EmployeeListClientProps {
   penaltyByEmployeeId: Record<string, ActivePenalty>
 }
 
-export function EmployeeListClient({ employees, workStatusByEmployeeId, penaltyByEmployeeId }: EmployeeListClientProps) {
+export function EmployeeListClient({
+  employees,
+  groups,
+  workStatusByEmployeeId,
+  penaltyByEmployeeId,
+}: EmployeeListClientProps) {
   const t = useTranslations("Employees.list")
   const tCommon = useTranslations("Common")
   const tStatus = useTranslations("Status")
@@ -215,7 +224,7 @@ export function EmployeeListClient({ employees, workStatusByEmployeeId, penaltyB
   // builds its options and counts from, so switching "Aktiv Əməkdaşlar" ↔
   // "Hamısı" updates every option's count accordingly, without each Advanced
   // Filter field collapsing every other field's options as it's chosen.
-  const statusFilteredEmployees = useMemo(() => {
+  const statusOnlyEmployees = useMemo(() => {
     return employees.filter((employee) => {
       if (selectedSmartFilterIds && !selectedSmartFilterIds.has(employee.id)) return false
       if (filters.employmentStatus === DEFAULT_STATUS_FILTER) {
@@ -230,11 +239,22 @@ export function EmployeeListClient({ employees, workStatusByEmployeeId, penaltyB
     })
   }, [employees, filters.employmentStatus, selectedSmartFilterIds])
 
+  const statusFilteredEmployees = useMemo(
+    () => statusOnlyEmployees.filter((employee) => matchesGroupFilter(employee.groupId, filters.group)),
+    [statusOnlyEmployees, filters.group]
+  )
+
+  // Archived groups stay selectable only while someone still belongs to them.
+  const groupCounts = useMemo(() => countBy(statusOnlyEmployees, (e) => e.groupId), [statusOnlyEmployees])
+  const groupOptions = groups.filter((group) => group.active || employees.some((e) => e.groupId === group.id))
+  const withoutGroupCount = statusOnlyEmployees.filter((e) => !e.groupId).length
+
   const filtered = useMemo(() => {
     const query = filters.search.trim().toLowerCase()
 
     return employees.filter((employee) => {
       if (selectedSmartFilterIds && !selectedSmartFilterIds.has(employee.id)) return false
+      if (!matchesGroupFilter(employee.groupId, filters.group)) return false
       if (query) {
         const haystack = [
           getFullName(employee),
@@ -282,6 +302,31 @@ export function EmployeeListClient({ employees, workStatusByEmployeeId, penaltyB
             value={filters.search}
             onChange={(event) => setFilters({ ...filters, search: event.target.value })}
           />
+          <Select
+            value={filters.group}
+            onValueChange={(v) => setFilters({ ...filters, group: v ?? ALL_VALUE })}
+          >
+            <SelectTrigger size="sm" className="w-52" aria-label={t("groupFilter")}>
+              <SelectValue>
+                {(value: string) => {
+                  if (value === ALL_VALUE) return t("allGroups")
+                  if (value === NO_GROUP_VALUE) return t("noGroup")
+                  return groups.find((group) => group.id === value)?.name ?? value
+                }}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={ALL_VALUE}>{t("allGroups")}</SelectItem>
+              {groupOptions.map((group) => (
+                <SelectItem key={group.id} value={group.id}>
+                  {group.name} ({groupCounts[group.id] ?? 0})
+                </SelectItem>
+              ))}
+              <SelectItem value={NO_GROUP_VALUE}>
+                {t("noGroup")} ({withoutGroupCount})
+              </SelectItem>
+            </SelectContent>
+          </Select>
           <Select
             value={filters.employmentStatus}
             onValueChange={(v) => setFilters({ ...filters, employmentStatus: v ?? DEFAULT_STATUS_FILTER })}

@@ -111,6 +111,7 @@ export function ReviewStep({ data, masterData, mode = "create" }: StepProps) {
               label={tEmployment("contractType")}
               value={data.contractType ? tContract(contractTypeMessageKeys[data.contractType]) : ""}
             />
+            <InfoField label={tEmployment("group")} value={masterData.groups?.find((g) => g.id === data.groupId)?.name} />
             <InfoField label={tEmployment("department")} value={department?.name} />
             <InfoField label={tEmployment("position")} value={position?.title} />
             <InfoField label={tEmployment("company")} value={company?.name} />

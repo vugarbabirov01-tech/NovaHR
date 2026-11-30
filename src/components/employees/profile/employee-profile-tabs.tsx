@@ -33,6 +33,8 @@ interface EmployeeProfileTabsProps {
    * in page.tsx since that's where the Branch list is fetched, and handed
    * straight through to EmploymentTab. */
   resolvedWorkLocation: string
+  /** Name of the employee's group, if any. */
+  groupName?: string
   /** Annual leave entitlement broken down by the leave engine (server-side). */
   leaveEntitlement: LeaveEntitlementSummary
   /** Disciplinary measures on record for this employee (newest first). */
@@ -60,7 +62,7 @@ function isTabKey(value: string | null): value is TabKey {
   return tabKeys.includes(value as TabKey)
 }
 
-export function EmployeeProfileTabs({ profile, managerChain, resolvedWorkLocation, leaveEntitlement, disciplinaryActions }: EmployeeProfileTabsProps) {
+export function EmployeeProfileTabs({ profile, managerChain, resolvedWorkLocation, groupName, leaveEntitlement, disciplinaryActions }: EmployeeProfileTabsProps) {
   const t = useTranslations("Employees.profile.tabs")
   const searchParams = useSearchParams()
   const requestedTab = searchParams.get("tab")
@@ -92,7 +94,7 @@ export function EmployeeProfileTabs({ profile, managerChain, resolvedWorkLocatio
         <OverviewTab profile={profile} managerChain={managerChain} />
       </TabsContent>
       <TabsContent value="employment">
-        <EmploymentTab profile={profile} resolvedWorkLocation={resolvedWorkLocation} />
+        <EmploymentTab profile={profile} resolvedWorkLocation={resolvedWorkLocation} groupName={groupName} />
       </TabsContent>
       <TabsContent value="personal">
         <PersonalTab profile={profile} />

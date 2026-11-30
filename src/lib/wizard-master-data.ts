@@ -4,6 +4,7 @@ import { findActiveDepartments, findAllDepartments } from "@/repositories/depart
 import { findActivePositions, findAllPositions } from "@/repositories/position-repository"
 import { findActiveCompanies, findAllCompanies } from "@/repositories/company-repository"
 import { findActiveBranches } from "@/repositories/branch-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import { findActiveWorkSchedules, findAllWorkSchedules } from "@/repositories/work-schedule-repository"
 import { getManagerOptions } from "@/data/manager-directory"
 import type { WizardMasterData } from "@/lib/employee-wizard-mapper"
@@ -32,13 +33,14 @@ import type { WizardMasterData } from "@/lib/employee-wizard-mapper"
 export const getWizardMasterData = cache(
   async (options?: { includeArchived?: boolean }): Promise<WizardMasterData> => {
     const includeArchived = options?.includeArchived ?? false
-    const [departments, positions, companies, branches, workSchedules, managers] = await Promise.all([
+    const [departments, positions, companies, branches, workSchedules, managers, groups] = await Promise.all([
       includeArchived ? findAllDepartments() : findActiveDepartments(),
       includeArchived ? findAllPositions() : findActivePositions(),
       includeArchived ? findAllCompanies() : findActiveCompanies(),
       findActiveBranches(),
       includeArchived ? findAllWorkSchedules() : findActiveWorkSchedules(),
       getManagerOptions(),
+      findAllEmployeeGroups(),
     ])
 
     return {
@@ -48,6 +50,7 @@ export const getWizardMasterData = cache(
       branches: branches.map((b) => ({ id: b.id, name: b.name, companyId: b.companyId })),
       workSchedules: workSchedules.map((s) => ({ id: s.id, label: s.label })),
       managers: managers.map((m) => ({ id: m.id, name: m.name })),
+      groups: groups.filter((g) => includeArchived || g.active).map((g) => ({ id: g.id, name: g.name })),
     }
   }
 )

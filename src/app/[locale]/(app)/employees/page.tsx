@@ -7,6 +7,7 @@ import { PageTitle } from "@/components/common/page-title"
 import { EmployeeListClient } from "@/components/employees/employee-list-client"
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { findAllBranches } from "@/repositories/branch-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import { toListItem } from "@/types/employee-profile"
 import { resolveWorkStatus, type WorkStatus } from "@/lib/employee-work-status"
 import { loadWorkStatusContext } from "@/lib/employee-work-status-loader"
@@ -30,9 +31,14 @@ export default async function EmployeesPage({ params }: Props) {
   setRequestLocale(locale)
 
   const t = await getTranslations("Employees.list")
-  const [employeeProfiles, branches] = await Promise.all([findAllEmployees(), findAllBranches()])
+  const [employeeProfiles, branches, groups] = await Promise.all([
+    findAllEmployees(),
+    findAllBranches(),
+    findAllEmployeeGroups(),
+  ])
   const branchesById = toBranchesById(branches)
-  const employees = employeeProfiles.map((profile) => toListItem(profile, branchesById))
+  const groupsById = new Map(groups.map((group) => [group.id, group]))
+  const employees = employeeProfiles.map((profile) => toListItem(profile, branchesById, groupsById))
 
   // One fetch for every employee's current work status, instead of one
   // per row — see loadWorkStatusContext's own doc comment. Plain Record,
@@ -57,6 +63,7 @@ export default async function EmployeesPage({ params }: Props) {
       >
         <EmployeeListClient
           employees={employees}
+          groups={groups.map(({ id, name, active }) => ({ id, name, active }))}
           workStatusByEmployeeId={workStatusByEmployeeId}
           penaltyByEmployeeId={penaltyByEmployeeId}
         />

@@ -53,6 +53,8 @@ export interface EmployeeWizardData {
   positionId: string
   companyId: string
   branchId: string
+  /** EmployeeGroup.id, or "" for no group. */
+  groupId: string
   managerId: string
   scheduleId: string
   customWorkScheduleLabel: string
@@ -138,6 +140,7 @@ export const defaultWizardData: EmployeeWizardData = {
   positionId: "",
   companyId: "",
   branchId: "",
+  groupId: "",
   managerId: "",
   scheduleId: "",
   customWorkScheduleLabel: "",
