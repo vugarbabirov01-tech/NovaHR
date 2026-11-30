@@ -2260,6 +2260,8 @@
       "groupedStatsValueColumn": "Значение"
     },
     "fields": {
+      "group": "Группа",
+      "payrollEmployeeGroup": "Группа",
       "fullName": "Фамилия Имя Отчество",
       "grossSalary": "Брутто-зарплата",
       "firstName": "Имя",

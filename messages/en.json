@@ -2260,6 +2260,8 @@
       "groupedStatsValueColumn": "Value"
     },
     "fields": {
+      "group": "Group",
+      "payrollEmployeeGroup": "Group",
       "fullName": "Full name (Last, First, Father's)",
       "grossSalary": "Gross Salary",
       "firstName": "First Name",

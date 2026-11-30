@@ -1,5 +1,6 @@
 import { findAllPayrollEmployeeRecordsWithPeriod } from "@/repositories/payroll-repository"
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import { getFullName } from "@/lib/employees"
 import { isDataSourceAvailable } from "@/types/reports"
 import type { ReportRow } from "@/types/reports"
@@ -15,7 +16,12 @@ import type { ReportRow } from "@/types/reports"
 export async function fetchPayrollReportRows(): Promise<ReportRow[]> {
   if (!isDataSourceAvailable("PAYROLL")) return []
 
-  const [records, employees] = await Promise.all([findAllPayrollEmployeeRecordsWithPeriod(), findAllEmployees()])
+  const [records, employees, groups] = await Promise.all([
+    findAllPayrollEmployeeRecordsWithPeriod(),
+    findAllEmployees(),
+    findAllEmployeeGroups(),
+  ])
+  const groupNames = new Map(groups.map((group) => [group.id, group.name]))
 
   const employeeContextById = new Map(
     employees.map((employee) => [
@@ -37,6 +43,8 @@ export async function fetchPayrollReportRows(): Promise<ReportRow[]> {
       payrollEmployeeName: context?.name ?? "",
       payrollEmployeeDepartment: context?.department ?? "",
       payrollEmployeeCompany: context?.company ?? "",
+      // The group recorded on that month's row, not the employee's current one.
+      payrollEmployeeGroup: groupNames.get(record.groupId ?? "") ?? "",
     }
   })
 }

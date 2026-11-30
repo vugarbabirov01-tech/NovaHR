@@ -6,6 +6,7 @@ import { mapRawRow } from "@/lib/employee-import/row-mapper"
 import {
   resolveCompany,
   resolveDepartment,
+  resolveGroup,
   resolveManager,
   resolvePosition,
   resolveWorkSchedule,
@@ -115,6 +116,17 @@ export function validateImportRows(
       })
     }
 
+    // Groups are never created from a file: a typo would silently split a group in two.
+    const group = mapped.group ? resolveGroup(mapped.group, masterData) : undefined
+    if (mapped.group && !group) {
+      messages.push({
+        code: "GROUP_NOT_FOUND",
+        severity: "error",
+        field: "group",
+        message: ImportValidationMessages.groupNotFound(mapped.group),
+      })
+    }
+
     const manager = mapped.manager ? resolveManager(mapped.manager, masterData) : undefined
     if (mapped.manager && !manager) {
       messages.push({
@@ -219,6 +231,7 @@ export function validateImportRows(
       departmentId: department?.id ?? "",
       positionId: position?.id ?? "",
       companyId: company?.id ?? "",
+      groupId: group?.id ?? "",
       managerId: manager?.id ?? "",
       scheduleId: workSchedule ? workSchedule.id : mapped.workSchedule ? CUSTOM_WORK_SCHEDULE_ID : "",
       customWorkScheduleLabel: workSchedule ? "" : (mapped.workSchedule ?? ""),

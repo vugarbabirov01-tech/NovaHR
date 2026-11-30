@@ -42,6 +42,7 @@ const VALIDATION_FIELD_LABELS: Record<ImportableField, string> = {
   department: "Şöbə",
   position: "Vəzifə",
   company: "Şirkət",
+  group: "Qrup",
   manager: "Rəhbər",
   workSchedule: "İş qrafiki",
   workLocationType: "İşin icra yeri",
@@ -99,6 +100,9 @@ export const ImportValidationMessages = {
     `Vəzifə "${value}" ${scopedToDepartment ? "seçilmiş şöbədə" : "sistemdə"} tapılmadı — avtomatik yaradılacaq.`,
 
   companyWillBeCreated: (value: string) => `Şirkət "${value}" sistemdə tapılmadı — avtomatik yaradılacaq.`,
+
+  groupNotFound: (value: string) =>
+    `Qrup "${value}" tapılmadı və ya arxivdədir — əvvəlcə İdarəetmə → Qruplar bölməsində yaradın.`,
 
   departmentDefaulted: (fallbackName: string) =>
     `Şöbə göstərilməyib — "${fallbackName}" şöbəsi üzrə qeydə alınacaq.`,

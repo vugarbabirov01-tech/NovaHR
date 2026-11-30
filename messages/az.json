@@ -2260,6 +2260,8 @@
       "groupedStatsValueColumn": "Dəyər"
     },
     "fields": {
+      "group": "Qrup",
+      "payrollEmployeeGroup": "Qrup",
       "fullName": "Soyad Ad Ata adı",
       "grossSalary": "Gross əmək haqqı",
       "firstName": "Ad",

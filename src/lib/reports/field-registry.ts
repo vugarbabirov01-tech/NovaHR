@@ -257,6 +257,7 @@ export const EMPLOYEE_REPORT_FIELDS: ReportFieldDefinition[] = [
     enumValues: ["on-site", "remote", "hybrid"],
   },
   { key: "workLocation", dataSource: "EMPLOYEES", category: "employment", type: "string", labelKey: "workLocation", groupable: true },
+  { key: "group", dataSource: "EMPLOYEES", category: "employment", type: "string", labelKey: "group", groupable: true },
   /** Gross salary per ƏMAS (display/report only; baseSalary holds the net
    * amount and stays out of reports). Added 2026-11-13 at the user's
    * explicit request, ahead of RBAC — see the header comment above. */

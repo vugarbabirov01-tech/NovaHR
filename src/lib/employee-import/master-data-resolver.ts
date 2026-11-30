@@ -34,6 +34,11 @@ export function resolveCompany(name: string, masterData: WizardMasterData) {
   return masterData.companies.find((c) => normalize(c.name) === normalized)
 }
 
+export function resolveGroup(name: string, masterData: WizardMasterData) {
+  const normalized = normalize(name)
+  return masterData.groups?.find((g) => normalize(g.name) === normalized)
+}
+
 export function resolveManager(name: string, masterData: WizardMasterData) {
   const normalized = normalize(name)
   return masterData.managers.find((m) => normalize(m.name) === normalized)

@@ -136,6 +136,7 @@ export async function runImportChunkAction(
     positions: new Set(masterData.positions.map((p) => p.id)),
     companies: new Set(masterData.companies.map((c) => c.id)),
     managers: new Set(masterData.managers.map((m) => m.id)),
+    groups: new Set(masterData.groups?.map((g) => g.id)),
   }
 
   function hasUnknownId(row: ImportRow): boolean {
@@ -144,6 +145,7 @@ export async function runImportChunkAction(
       (m.departmentId && !knownIds.departments.has(m.departmentId)) ||
         (m.positionId && !knownIds.positions.has(m.positionId)) ||
         (m.companyId && !knownIds.companies.has(m.companyId)) ||
+        (m.groupId && !knownIds.groups.has(m.groupId)) ||
         (m.managerId && !knownIds.managers.has(m.managerId))
     )
   }

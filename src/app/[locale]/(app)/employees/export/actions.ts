@@ -1,6 +1,7 @@
 "use server"
 
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import { profileToExportRow } from "@/lib/employee-export/profile-to-export-row"
 import { buildExportFile, type BuiltExportFile } from "@/lib/employee-export/build-export-file"
 import type { ExportFormat, ExportType } from "@/lib/employee-export/types"
@@ -17,8 +18,9 @@ export async function exportEmployeesAction(
   exportType: ExportType
 ): Promise<BuiltExportFile> {
   const idSet = new Set(ids)
-  const employees = await findAllEmployees()
+  const [employees, groups] = await Promise.all([findAllEmployees(), findAllEmployeeGroups()])
+  const groupNames = new Map(groups.map((group) => [group.id, group.name]))
   const profiles = employees.filter((employee) => idSet.has(employee.id))
-  const rows = profiles.map((profile) => profileToExportRow(profile, exportType))
+  const rows = profiles.map((profile) => profileToExportRow(profile, exportType, groupNames))
   return buildExportFile(rows, format, exportType)
 }

@@ -178,6 +178,7 @@ export interface MappedRow {
     department: string
     position: string
     company: string
+    group: string
     manager: string
     workSchedule: string
   }
@@ -191,7 +192,7 @@ export interface MappedRow {
  * message wherever the source text didn't already match the target shape
  * exactly (e.g. "male" from "Kişi", or a reformatted date).
  *
- * department/position/company/manager/workSchedule stay as plain text
+ * department/position/company/group/manager/workSchedule stay as plain text
  * here — resolving them to ids is row-validator's job, since that's where
  * master data is available.
  */
@@ -248,6 +249,7 @@ export function mapRawRow(row: RawImportRow, columnMapping: ColumnMapping[]): Ma
     department: text.department?.trim() || "",
     position: text.position ?? "",
     company: text.company ?? "",
+    group: text.group?.trim() ?? "",
     manager: text.manager ?? "",
     workSchedule: text.workSchedule ?? "",
     workLocationType: "",

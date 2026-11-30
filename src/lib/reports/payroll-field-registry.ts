@@ -45,6 +45,14 @@ export const PAYROLL_FIELDS: ReportFieldDefinition[] = [
     dataSource: "PAYROLL",
     groupable: true,
   },
+  {
+    key: "payrollEmployeeGroup",
+    category: "payroll",
+    type: "string",
+    labelKey: "payrollEmployeeGroup",
+    dataSource: "PAYROLL",
+    groupable: true,
+  },
 ]
 
 // Deliberately no `aggregations` anywhere in this file: payrollYear/

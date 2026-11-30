@@ -38,7 +38,11 @@ function formatWorkDuration(duration: { years: number; months: number; days: num
  * quickStats, leave, employment.history/grade and id are never touched, by
  * construction.
  */
-export function profileToExportRow(profile: EmployeeProfile, exportType: ExportType): ExportRow {
+export function profileToExportRow(
+  profile: EmployeeProfile,
+  exportType: ExportType,
+  groupNames: ReadonlyMap<string, string> = new Map()
+): ExportRow {
   const row: ExportRow = {
     firstName: profile.personal.firstName ?? "",
     lastName: profile.personal.lastName ?? "",
@@ -64,6 +68,7 @@ export function profileToExportRow(profile: EmployeeProfile, exportType: ExportT
     department: profile.employment.department ?? "",
     position: profile.employment.position ?? "",
     company: profile.employment.company ?? "",
+    group: groupNames.get(profile.employment.groupId ?? "") ?? "",
     manager: profile.employment.managerName ?? "",
     workSchedule: profile.employment.workSchedule ?? "",
     workLocationType: WORK_LOCATION_TYPE_VALUE_LABELS[profile.employment.workLocationType] ?? "",

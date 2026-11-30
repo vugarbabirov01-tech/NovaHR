@@ -1,6 +1,7 @@
 import { calculateAgeFromDateOfBirth, calculateServiceDuration, getFullLegalName } from "@/lib/employees"
 import { companyStart } from "@/lib/experience/work-experience"
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import type { EmployeeProfile } from "@/types/employee-profile"
 import type { ReportRow } from "@/types/reports"
 
@@ -14,7 +15,7 @@ import type { ReportRow } from "@/types/reports"
  * enumNamespace/enumKeyMap, so the same row works for every locale without
  * re-flattening.
  */
-function flattenEmployee(profile: EmployeeProfile): ReportRow {
+function flattenEmployee(profile: EmployeeProfile, groupNames: ReadonlyMap<string, string>): ReportRow {
   // Computed once and reused for all three tenure fields below — tenureYears
   // (whole years, unchanged, backward-compatible with existing saved
   // reports), tenureYearsDecimal (sub-year precision for filters/KPIs), and
@@ -59,12 +60,14 @@ function flattenEmployee(profile: EmployeeProfile): ReportRow {
     workSchedule: profile.employment.workSchedule ?? "",
     workLocationType: profile.employment.workLocationType ?? "",
     workLocation: profile.employment.workLocation ?? "",
+    group: groupNames.get(profile.employment.groupId ?? "") ?? "",
     grossSalary: profile.payroll.grossSalary ?? null,
   }
 }
 
 /** Always reads the live, real Employee table — never cached, never mocked. */
 export async function fetchEmployeeReportRows(): Promise<ReportRow[]> {
-  const profiles = await findAllEmployees()
-  return profiles.map(flattenEmployee)
+  const [profiles, groups] = await Promise.all([findAllEmployees(), findAllEmployeeGroups()])
+  const groupNames = new Map(groups.map((group) => [group.id, group.name]))
+  return profiles.map((profile) => flattenEmployee(profile, groupNames))
 }
