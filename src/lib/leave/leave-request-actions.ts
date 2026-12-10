@@ -78,7 +78,7 @@ export interface PreviewLeaveRequestResult {
  * leaveRequestInputSchema's shape (the same schema submit parses against) —
  * evaluateLeaveRequest itself never receives it, since the period doesn't
  * affect any date/balance calculation (see LeaveRequest.leavePeriodStartYear's
- * schema comment).
+ * schema comment). It is passed through only for Art. 137's split-rule warning.
  */
 export async function previewLeaveRequestAction(
   employeeId: string,
@@ -109,7 +109,11 @@ export async function previewLeaveRequestAction(
       parsed.data.leaveTypeId,
       new Date(parsed.data.startDate),
       parsed.data.numberOfDays,
-      { companyId: parsed.data.companyId, branchId: parsed.data.branchId }
+      {
+        companyId: parsed.data.companyId,
+        branchId: parsed.data.branchId,
+        leavePeriodStartYear: parsed.data.leavePeriodStartYear,
+      }
     )
     return { success: true, data: evaluation }
   } catch (error) {
@@ -186,7 +190,11 @@ export async function submitLeaveRequestAction(formData: FormData): Promise<Subm
       parsed.data.leaveTypeId,
       startDate,
       parsed.data.numberOfDays,
-      { companyId: parsed.data.companyId, branchId: parsed.data.branchId }
+      {
+        companyId: parsed.data.companyId,
+        branchId: parsed.data.branchId,
+        leavePeriodStartYear: parsed.data.leavePeriodStartYear,
+      }
     )
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : "Could not evaluate leave request." }

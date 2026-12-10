@@ -83,6 +83,20 @@ export function deleteLeaveRequestsByEmployees(
   return client.leaveRequest.deleteMany({ where: { employeeId: { in: employeeIds } } })
 }
 
+/** Day counts of an employee's APPROVED requests of one leave type in one
+ * leave period — the parts Art. 137's split rule looks at. */
+export async function findApprovedPartDays(filter: {
+  employeeId: string
+  leaveTypeId: string
+  leavePeriodStartYear: number
+}): Promise<number[]> {
+  const rows = await prisma.leaveRequest.findMany({
+    where: { status: "APPROVED", ...filter },
+    select: { requestedUnits: true },
+  })
+  return rows.map((row) => row.requestedUnits)
+}
+
 export interface UpcomingApprovedUnitsFilter {
   employeeId?: string
   leaveTypeId?: string

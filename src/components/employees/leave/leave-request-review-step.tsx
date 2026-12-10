@@ -123,7 +123,7 @@ export function LeaveRequestReviewStep({
   const tCommon = useTranslations("Common")
   const monthsShort = tCommon.raw("monthsShort") as string[]
   const currentYear = new Date().getFullYear()
-  const { returnToWork, eligibility, balance, balanceValidationMode, isBalanceSufficient } = evaluation
+  const { returnToWork, eligibility, splitRule, balance, balanceValidationMode, isBalanceSufficient } = evaluation
   // Forward-looking, not a stored figure — what balance.remaining will
   // become once this specific request (numberOfDays) is approved. Balance
   // itself is already scoped to this employee/leaveType/startDate (see
@@ -271,6 +271,13 @@ export function LeaveRequestReviewStep({
                 : undefined
             }
           />
+          {splitRule ? (
+            <ChecklistItem
+              ok={!splitRule.requiresWarning}
+              label={splitRule.requiresWarning ? t("splitWarningTitle") : t("validationSplitOk")}
+              detail={splitRule.requiresWarning ? t("splitWarning", { count: splitRule.minPartDays }) : undefined}
+            />
+          ) : null}
         </CardContent>
       </Card>
 

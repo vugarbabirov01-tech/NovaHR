@@ -8,6 +8,8 @@ import {
 import { computeLeaveBalance } from "@/lib/leave/leave-balance-service"
 import { findActiveLeavePoliciesByLeaveType } from "@/repositories/leave-policy-repository"
 import { findLeaveTypeById } from "@/repositories/leave-type-repository"
+import { findApprovedPartDays } from "@/repositories/leave-request-repository"
+import { evaluateLeaveSplitRule, type LeaveSplitRuleResult } from "@/lib/leave/leave-split-rule"
 import type { LeaveBalanceStatement } from "@/types/leave"
 
 /** Local calendar components, not `.toISOString()` — see the matching doc
@@ -44,6 +46,9 @@ async function resolveBalanceValidationMode(
 export interface LeaveRequestEvaluationContext {
   companyId?: string | null
   branchId?: string | null
+  /** The work year the request draws on; lets Art. 137's split rule see the
+   * other parts of the same period. */
+  leavePeriodStartYear?: number
 }
 
 export interface LeaveRequestEvaluation {
@@ -53,6 +58,8 @@ export interface LeaveRequestEvaluation {
   numberOfDays: number
   returnToWork: ReturnToWorkResult
   eligibility: LeaveEligibilityResult
+  /** Art. 137 — null when it does not apply (not annual leave, or no period). */
+  splitRule: LeaveSplitRuleResult | null
   balance: LeaveBalanceStatement
   balanceValidationMode: "BLOCK" | "WARN"
   isBalanceSufficient: boolean
@@ -99,6 +106,18 @@ export async function evaluateLeaveRequest(
     resolveBalanceValidationMode(leaveTypeId, context.companyId ?? null),
   ])
 
+  const splitRule =
+    leaveType.code === "ANNUAL" && context.leavePeriodStartYear !== undefined
+      ? evaluateLeaveSplitRule({
+          requestedDays: numberOfDays,
+          existingPartDays: await findApprovedPartDays({
+            employeeId,
+            leaveTypeId,
+            leavePeriodStartYear: context.leavePeriodStartYear,
+          }),
+        })
+      : null
+
   return {
     employeeId,
     leaveTypeId,
@@ -106,6 +125,7 @@ export async function evaluateLeaveRequest(
     numberOfDays,
     returnToWork,
     eligibility,
+    splitRule,
     balance,
     balanceValidationMode,
     isBalanceSufficient: balance.remaining >= numberOfDays,

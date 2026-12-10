@@ -1954,6 +1954,8 @@
         "startDateWarningNonWorking": "The selected start date is not a working day under this employee's schedule.",
         "eligibilityWarningTitle": "Eligibility warning",
         "eligibilityWarning": "This employee becomes eligible for annual leave on {date} ({count} {count, plural, =1 {day} other {days}} remaining). HR may still proceed.",
+        "splitWarningTitle": "Split warning",
+        "splitWarning": "To split annual leave, one part must be at least {count} days (Labour Code, Art. 137). This leave period has no such part yet. HR may still proceed.",
         "balance": "Leave Balance",
         "balanceRemaining": "{remaining} remaining before this request",
         "balanceSufficient": "Sufficient balance for this request.",
@@ -1978,7 +1980,8 @@
         "paymentNotCalculatedNote": "Will be calculated automatically once the Payroll module is active.",
         "validationSectionTitle": "Validation",
         "validationDatesValid": "Dates are valid.",
-        "validationEligible": "Employee is eligible for this leave type."
+        "validationEligible": "Employee is eligible for this leave type.",
+        "validationSplitOk": "The leave split meets the rule."
       }
     },
     "experienceReview": {

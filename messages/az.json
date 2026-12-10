@@ -1954,6 +1954,8 @@
         "startDateWarningNonWorking": "Seçilmiş başlanğıc tarixi bu əməkdaşın iş qrafikinə görə iş günü deyil.",
         "eligibilityWarningTitle": "Uyğunluq xəbərdarlığı",
         "eligibilityWarning": "Bu əməkdaş Əmək Məzuniyyətinə {date} tarixindən etibarən uyğun olur ({count} gün qalıb). HR yenə də davam edə bilər.",
+        "splitWarningTitle": "Bölünmə xəbərdarlığı",
+        "splitWarning": "Əmək Məzuniyyətinin bölünməsi üçün hissələrdən biri ən azı {count} gün olmalıdır (Məcəllə, 137-ci maddə). Bu iş ilində belə hissə hələ yoxdur. HR yenə də davam edə bilər.",
         "balance": "Məzuniyyət Qalığı",
         "balanceRemaining": "Bu tələbdən əvvəl {remaining} qalıb",
         "balanceSufficient": "Bu tələb üçün qalıq kifayətdir.",
@@ -1978,7 +1980,8 @@
         "paymentNotCalculatedNote": "Payroll modulu aktiv olduqda avtomatik hesablanacaq.",
         "validationSectionTitle": "Yoxlama",
         "validationDatesValid": "Tarixlər etibarlıdır.",
-        "validationEligible": "Əməkdaş bu məzuniyyət növünə uyğundur."
+        "validationEligible": "Əməkdaş bu məzuniyyət növünə uyğundur.",
+        "validationSplitOk": "Məzuniyyətin bölünməsi qaydaya uyğundur."
       }
     },
     "experienceReview": {

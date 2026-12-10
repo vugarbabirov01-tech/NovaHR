@@ -82,6 +82,10 @@ export const AZ_LABOUR_CODE_LEAVE_RULES = {
    * consistently corroborated rule in the research. */
   FIRST_YEAR_ELIGIBILITY_MONTHS: 6,
 
+  /** Art. 137.1 — leave may be split if one part is at least two calendar
+   * weeks. Confidence: high. */
+  MIN_LEAVE_PART_DAYS: 14,
+
   /** Art. 114.6 — a public holiday (or national mourning day — modeled
    * identically, see Holiday) inside a leave period is not counted toward
    * the requested days and is not paid, so the period's calendar span
