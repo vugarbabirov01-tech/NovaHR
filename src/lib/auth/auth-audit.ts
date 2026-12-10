@@ -22,6 +22,11 @@ export const AuthAuditAction = {
   PasswordChanged: "auth.password_changed",
   PermissionDenied: "auth.permission_denied",
   ReportExported: "reports.exported",
+  UserCreated: "user.created",
+  UserActivated: "user.activated",
+  UserDeactivated: "user.deactivated",
+  PasswordResetByAdmin: "user.password_reset_by_admin",
+  SessionsRevokedByAdmin: "user.sessions_revoked_by_admin",
 } as const
 export type AuthAuditActionName = (typeof AuthAuditAction)[keyof typeof AuthAuditAction]
 

@@ -57,6 +57,15 @@ export function markPasswordChanged(
   return client.user.update({ where: { id }, data: { passwordHash, mustChangePassword: false } })
 }
 
+export function findAllUsers(client: PrismaClientOrTransaction = prisma): Promise<UserModel[]> {
+  return client.user.findMany({ orderBy: [{ active: "desc" }, { fullName: "asc" }] })
+}
+
+/** Admin reset: a new temporary password the user must change at next login. */
+export function setTemporaryPassword(id: string, passwordHash: string, client: PrismaClientOrTransaction = prisma): Promise<UserModel> {
+  return client.user.update({ where: { id }, data: { passwordHash, mustChangePassword: true } })
+}
+
 export function markLoggedIn(id: string, client: PrismaClientOrTransaction = prisma): Promise<UserModel> {
   return client.user.update({ where: { id }, data: { lastLoginAt: new Date() } })
 }
