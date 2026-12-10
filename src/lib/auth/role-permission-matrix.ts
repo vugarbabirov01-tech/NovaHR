@@ -8,6 +8,7 @@ export type RoleKey =
   | "BRANCH_MANAGER"
   | "PAYROLL_SPECIALIST"
   | "AUDITOR"
+  | "TABELCI"
 
 export interface RoleDefinition {
   key: RoleKey
@@ -23,6 +24,7 @@ export const ROLE_DEFINITIONS: Record<RoleKey, RoleDefinition> = {
   BRANCH_MANAGER: { key: "BRANCH_MANAGER", name: "Branch Manager", description: "Read-mostly oversight of one or more branches." },
   PAYROLL_SPECIALIST: { key: "PAYROLL_SPECIALIST", name: "Finance / Payroll Specialist", description: "Payroll data and payroll-sourced reports only." },
   AUDITOR: { key: "AUDITOR", name: "Auditor", description: "Read-only across every module, plus the audit log itself." },
+  TABELCI: { key: "TABELCI", name: "Tabelçi", description: "Timekeeper — sees only the employees of the branch(es) (obyekt) assigned to them. BRANCH scope only, enforced in the service layer. No payroll, no reports." },
 }
 
 /**
@@ -120,4 +122,11 @@ export const ROLE_PERMISSIONS: Record<RoleKey, PermissionKey[]> = {
     // both stay outside the Auditor's default read-only mandate.
     // No *_EDIT/*_CREATE/*_DELETE anywhere — strictly read-only, by design.
   ],
+
+  // Added 2026-12 for the server deployment. Deliberately narrow: employee
+  // view, attendance and leave for ONE branch's employees (DECIDED
+  // 2026-12-10: the timekeeper must see leave too). No payroll, no
+  // reports/export, no organization chart. BRANCH scope is enforced in
+  // user-role-assignment-service.ts; the data filtering itself is Phase C.
+  TABELCI: ["EMPLOYEES_VIEW", "ATTENDANCE_VIEW", "LEAVE_VIEW"],
 }

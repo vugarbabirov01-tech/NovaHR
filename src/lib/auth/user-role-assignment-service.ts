@@ -44,6 +44,10 @@ async function validateScope(roleKey: RoleKey, scopeType: ScopeType, scopeId: st
     throw new RoleScopeViolationError("SUPER_ADMIN can only be assigned with GLOBAL scope.")
   }
 
+  if (roleKey === "TABELCI" && scopeType !== "BRANCH") {
+    throw new RoleScopeViolationError("TABELCI can only be assigned with BRANCH scope.")
+  }
+
   if (scopeType === "GLOBAL") {
     if (scopeId !== null) throw new InvalidScopeError("GLOBAL scope requires scopeId to be null.")
     return

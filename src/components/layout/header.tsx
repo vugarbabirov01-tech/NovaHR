@@ -5,16 +5,17 @@ import { Menu } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { GlobalSearch } from "@/components/layout/global-search"
-import { UserMenu } from "@/components/layout/user-menu"
+import { UserMenu, type CurrentUser } from "@/components/layout/user-menu"
 import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { NotificationBell } from "@/components/layout/notification-bell"
 
 interface HeaderProps {
   onOpenMobileNav: () => void
+  user: CurrentUser
 }
 
-export function Header({ onOpenMobileNav }: HeaderProps) {
+export function Header({ onOpenMobileNav, user }: HeaderProps) {
   const t = useTranslations("Header")
 
   return (
@@ -40,7 +41,7 @@ export function Header({ onOpenMobileNav }: HeaderProps) {
 
         <div className="mx-1 h-6 w-px bg-border" />
 
-        <UserMenu />
+        <UserMenu user={user} />
       </div>
     </header>
   )

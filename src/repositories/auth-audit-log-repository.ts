@@ -40,3 +40,18 @@ export function findAuthAuditLogEntriesForActor(
     orderBy: { timestamp: "desc" },
   })
 }
+
+/** Failed-login counters for the lockout rule in login-service.ts. */
+export function countAuthAuditEntries(
+  where: { action: string; targetId?: string; ipAddress?: string; since: Date },
+  client: PrismaClientOrTransaction = prisma
+): Promise<number> {
+  return client.authAuditLogEntry.count({
+    where: {
+      action: where.action,
+      timestamp: { gte: where.since },
+      ...(where.targetId ? { targetId: where.targetId } : {}),
+      ...(where.ipAddress ? { ipAddress: where.ipAddress } : {}),
+    },
+  })
+}

@@ -13,8 +13,34 @@
     "restore": "Bərpa Et",
     "delete": "Sil",
     "genericError": "Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.",
-    "monthsShort": ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avq", "sen", "okt", "noy", "dek"],
-    "months": ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"],
+    "monthsShort": [
+      "yan",
+      "fev",
+      "mar",
+      "apr",
+      "may",
+      "iyn",
+      "iyl",
+      "avq",
+      "sen",
+      "okt",
+      "noy",
+      "dek"
+    ],
+    "months": [
+      "Yanvar",
+      "Fevral",
+      "Mart",
+      "Aprel",
+      "May",
+      "İyun",
+      "İyul",
+      "Avqust",
+      "Sentyabr",
+      "Oktyabr",
+      "Noyabr",
+      "Dekabr"
+    ],
     "datePicker": {
       "placeholder": "Tarix seçin",
       "today": "Bu gün",
@@ -70,7 +96,8 @@
   "UserMenu": {
     "myProfile": "Mənim Profilim",
     "accountSettings": "Hesab Tənzimləmələri",
-    "logout": "Çıxış"
+    "logout": "Çıxış",
+    "changePassword": "Parolu dəyişin"
   },
   "Notifications": {
     "title": "Bildirişlər",
@@ -2341,6 +2368,32 @@
       "between": "Arasındadır",
       "isEmpty": "Boşdur",
       "isNotEmpty": "Boş deyil"
+    }
+  },
+  "Auth": {
+    "loginTitle": "Nova HRMS-ə giriş",
+    "loginSubtitle": "E-poçt və parolunuzu daxil edin.",
+    "email": "E-poçt",
+    "password": "Parol",
+    "signIn": "Daxil ol",
+    "changeTitle": "Parolu dəyişin",
+    "changeForced": "Müvəqqəti paroldan istifadə edirsiniz. Davam etmək üçün özünüzə yeni parol təyin edin.",
+    "changeVoluntary": "Cari parolunuzu və yeni parolu daxil edin. Digər cihazlardakı girişlər bağlanacaq.",
+    "currentPassword": "Cari parol",
+    "newPassword": "Yeni parol",
+    "confirmPassword": "Yeni parolun təkrarı",
+    "passwordHint": "Ən azı {min} simvol, ən azı bir hərf və bir rəqəm.",
+    "changeSubmit": "Parolu saxla",
+    "errors": {
+      "missing": "E-poçt və parolu daxil edin.",
+      "invalid": "E-poçt və ya parol yanlışdır.",
+      "locked": "Çox sayda uğursuz cəhd oldu. 15 dəqiqədən sonra yenidən cəhd edin.",
+      "mismatch": "Yeni parol və təkrarı eyni deyil.",
+      "wrongCurrent": "Cari parol yanlışdır.",
+      "tooShort": "Parol ən azı {min} simvol olmalıdır.",
+      "needsLetterAndDigit": "Parolda ən azı bir hərf və bir rəqəm olmalıdır.",
+      "sameAsOld": "Yeni parol cari paroldan fərqli olmalıdır.",
+      "containsEmail": "Parol e-poçt ünvanınızı ehtiva etməməlidir."
     }
   }
 }

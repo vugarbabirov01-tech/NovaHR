@@ -135,6 +135,20 @@ describe("user-role-assignment-service", () => {
     ).rejects.toBeInstanceOf(RoleScopeViolationError)
   })
 
+  it("rejects TABELCI assigned with GLOBAL or COMPANY scope, accepts it with BRANCH scope", async () => {
+    for (const [scopeType, scopeId] of [["GLOBAL", null], ["COMPANY", REAL_ACTIVE_COMPANY_ID]] as const) {
+      await expect(
+        createUserRoleAssignmentForRole({ userId: userA, roleKey: "TABELCI", scopeType, scopeId, assignedBy: "test" }, sandbox.client)
+      ).rejects.toBeInstanceOf(RoleScopeViolationError)
+    }
+    const ok = await createUserRoleAssignmentForRole(
+      { userId: userA, roleKey: "TABELCI", scopeType: "BRANCH", scopeId: REAL_ACTIVE_BRANCH_ID, assignedBy: "test" },
+      sandbox.client
+    )
+    expect(ok.scopeType).toBe("BRANCH")
+    await revokeUserRoleAssignment(ok.id, "test", sandbox.client)
+  })
+
   it("accepts SUPER_ADMIN assigned with GLOBAL scope", async () => {
     const result = await createUserRoleAssignmentForRole(
       { userId: userA, roleKey: "SUPER_ADMIN", scopeType: "GLOBAL", scopeId: null, assignedBy: "test" },

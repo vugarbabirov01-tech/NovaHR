@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 
+import { getSession } from "@/lib/auth/session"
 import { getDocumentById } from "@/lib/documents/document-service"
 import { documentStorageProvider } from "@/lib/integrations/document-storage-provider"
 
@@ -12,6 +13,10 @@ import { documentStorageProvider } from "@/lib/integrations/document-storage-pro
  * route is unaffected by whichever provider is active.
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  // API routes are outside the page middleware, so check the session here.
+  // (Per-branch scope checks for documents come in Phase C.)
+  if (!(await getSession())) return NextResponse.json({ error: "Unauthorized." }, { status: 401 })
+
   const { id } = await params
 
   const document = await getDocumentById(id)

@@ -55,4 +55,9 @@ describe("role-permission matrix", () => {
       .map(([roleKey]) => roleKey)
     expect(new Set(rolesWithAmounts)).toEqual(new Set(["SUPER_ADMIN", "PAYROLL_SPECIALIST"]))
   })
+
+  it("TABELCI is the narrowest role: view-only (employees, attendance, leave), no payroll/reports/organization", () => {
+    expect(new Set(ROLE_PERMISSIONS.TABELCI)).toEqual(new Set(["EMPLOYEES_VIEW", "ATTENDANCE_VIEW", "LEAVE_VIEW"]))
+    for (const permissionKey of ROLE_PERMISSIONS.TABELCI) expect(PERMISSIONS[permissionKey].action).toBe("VIEW")
+  })
 })

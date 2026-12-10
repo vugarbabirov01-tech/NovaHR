@@ -13,8 +13,34 @@
     "restore": "Restore",
     "delete": "Delete",
     "genericError": "Something went wrong. Please try again.",
-    "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
     "datePicker": {
       "placeholder": "Select date",
       "today": "Today",
@@ -70,7 +96,8 @@
   "UserMenu": {
     "myProfile": "My Profile",
     "accountSettings": "Account Settings",
-    "logout": "Log Out"
+    "logout": "Log Out",
+    "changePassword": "Change password"
   },
   "Notifications": {
     "title": "Notifications",
@@ -2341,6 +2368,32 @@
       "between": "Between",
       "isEmpty": "Is Empty",
       "isNotEmpty": "Is Not Empty"
+    }
+  },
+  "Auth": {
+    "loginTitle": "Sign in to Nova HRMS",
+    "loginSubtitle": "Enter your e-mail and password.",
+    "email": "E-mail",
+    "password": "Password",
+    "signIn": "Sign in",
+    "changeTitle": "Change your password",
+    "changeForced": "You are using a temporary password. Set a new one to continue.",
+    "changeVoluntary": "Enter your current and new password. Other signed-in devices will be signed out.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat new password",
+    "passwordHint": "At least {min} characters, with at least one letter and one digit.",
+    "changeSubmit": "Save password",
+    "errors": {
+      "missing": "Enter your e-mail and password.",
+      "invalid": "Incorrect e-mail or password.",
+      "locked": "Too many failed attempts. Try again in 15 minutes.",
+      "mismatch": "The new password and its repeat do not match.",
+      "wrongCurrent": "The current password is incorrect.",
+      "tooShort": "The password must be at least {min} characters.",
+      "needsLetterAndDigit": "The password needs at least one letter and one digit.",
+      "sameAsOld": "The new password must differ from the current one.",
+      "containsEmail": "The password must not contain your e-mail address."
     }
   }
 }

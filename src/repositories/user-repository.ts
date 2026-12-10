@@ -56,3 +56,7 @@ export function markPasswordChanged(
 ): Promise<UserModel> {
   return client.user.update({ where: { id }, data: { passwordHash, mustChangePassword: false } })
 }
+
+export function markLoggedIn(id: string, client: PrismaClientOrTransaction = prisma): Promise<UserModel> {
+  return client.user.update({ where: { id }, data: { lastLoginAt: new Date() } })
+}

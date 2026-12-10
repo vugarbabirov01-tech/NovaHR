@@ -94,3 +94,13 @@ export function revokeUserRoleAssignment(
     data: { revokedAt: new Date(), activeKey: null },
   })
 }
+
+/** Active assignments with the role's key/name — for showing a user's roles
+ * in the UI and (Phase C) resolving their permissions and scopes. */
+export function findActiveAssignmentsWithRoleForUser(userId: string, client: PrismaClientOrTransaction = prisma) {
+  return client.userRoleAssignment.findMany({
+    where: { userId, revokedAt: null },
+    include: { role: { select: { key: true, name: true } } },
+    orderBy: { assignedAt: "asc" },
+  })
+}
