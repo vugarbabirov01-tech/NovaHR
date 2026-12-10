@@ -1227,6 +1227,8 @@
           "judge": "Судья",
           "prosecutor": "Прокурор",
           "academicStaff": "Научно-педагогический работник",
+          "teacher": "Учитель",
+          "coachOrPreschoolStaff": "Тренер-преподаватель / работник дошкольного учреждения",
           "medicalStaff": "Медицинский работник"
         },
         "sectionWorkingConditions": "Условия труда",

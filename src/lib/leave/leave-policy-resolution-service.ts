@@ -135,6 +135,18 @@ export function resolveAnnualLeaveEntitlement(
       description: "Disabled employee (any group/cause/duration)",
     })
   }
+  const pedagogicalDays =
+    labourLaw.professionalCategory === "teacher" || labourLaw.professionalCategory === "coachOrPreschoolStaff"
+      ? AZ_LABOUR_CODE_LEAVE_RULES.PEDAGOGICAL_LEAVE_DAYS[labourLaw.professionalCategory]
+      : 0
+  if (pedagogicalDays > 0) {
+    special.push({
+      source: "statutory",
+      article: "Art. 118",
+      days: pedagogicalDays,
+      description: labourLaw.professionalCategory === "teacher" ? "Teaching staff" : "Coach-teacher / preschool staff",
+    })
+  }
   if (labourLaw.veteranStatus || labourLaw.stateDecorationName) {
     special.push({
       source: "statutory",
@@ -208,11 +220,18 @@ export function resolveAnnualLeaveEntitlement(
 
   // Art. 117 — added to the generic base only: 117.4 withholds it from
   // workers covered by Art. 118-121 (minors, disabled, special service).
-  if (!usesSpecialStatusBase && personal.gender === "female" && labourLaw.children.length > 0) {
+  // 117.1 names women; 117.2 extends it to fathers raising children alone
+  // and to anyone who adopted a child.
+  const entitledParent = personal.gender === "female" || labourLaw.isSingleParent || labourLaw.isAdoptiveParent
+  if (!usesSpecialStatusBase && entitledParent && labourLaw.children.length > 0) {
     const rule = AZ_LABOUR_CODE_LEAVE_RULES.WOMEN_WITH_CHILDREN
-    const under14Count = labourLaw.children.filter(
-      (child) => calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.childAgeThresholdYears
-    ).length
+    // 117.3: the right is kept to the end of the calendar year in which a
+    // child turns 14, so a child counts through that whole year.
+    const under14Count = labourLaw.children.filter((child) => {
+      if (calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.childAgeThresholdYears) return true
+      const birthYear = new Date(child.dateOfBirth).getFullYear()
+      return !Number.isNaN(birthYear) && birthYear + rule.childAgeThresholdYears >= asOfDate.getFullYear()
+    }).length
     const hasDisabledChildUnder18 = labourLaw.children.some(
       (child) => child.hasDisability && calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.disabledChildAgeThresholdYears
     )
@@ -303,15 +322,26 @@ export function resolveLeaveEligibility(
   const eligibilityDate = new Date(hireDate)
   eligibilityDate.setMonth(eligibilityDate.getMonth() + AZ_LABOUR_CODE_LEAVE_RULES.FIRST_YEAR_ELIGIBILITY_MONTHS)
 
-  if (isMinor) {
+  // Art. 131.4 exceptions the profile can express: under 18 (b), disabled
+  // workers (ə), a woman pregnant / on maternity leave (a). The other listed
+  // groups (military spouses, students, conscripts, substitutes) have no
+  // profile field yet, so HR still sees the warning for them.
+  const exception = isMinor
+    ? "Art. 119 (minor exception — the Art. 131 6-month wait does not apply)"
+    : profile.labourLaw.hasDisability
+      ? "Art. 131.4 (disabled employee — the 6-month wait does not apply)"
+      : profile.labourLaw.isPregnant
+        ? "Art. 131.4 (pregnancy and maternity — the 6-month wait does not apply)"
+        : null
+  if (exception) {
     return {
       isEligible: true,
       requiresWarning: false,
-      isMinorException: true,
+      isMinorException: isMinor,
       employmentDate: profile.employment.hireDate,
       eligibilityDate: toDateOnlyIso(eligibilityDate),
       remainingDays: 0,
-      ruleReference: "Art. 119 (minor exception — the Art. 131 6-month wait does not apply)",
+      ruleReference: exception,
     }
   }
 

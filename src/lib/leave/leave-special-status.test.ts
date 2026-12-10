@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { AZ_LABOUR_CODE_LEAVE_RULES } from "@/lib/leave/leave-labour-code-rules"
-import { resolveAnnualLeaveEntitlement } from "@/lib/leave/leave-policy-resolution-service"
+import { resolveAnnualLeaveEntitlement, resolveLeaveEligibility } from "@/lib/leave/leave-policy-resolution-service"
 import type { EmployeeProfile } from "@/types/employee-profile"
 
 const NOW = new Date("2026-11-26T00:00:00Z")
@@ -84,5 +84,49 @@ describe("Art. 117 — women with children", () => {
       )
     expect(withStatus({ hasDisability: true }).components.some((c) => c.article === "Art. 117")).toBe(false)
     expect(withStatus({ veteranStatus: "warVeteran" }).components.some((c) => c.article === "Art. 117")).toBe(false)
+  })
+})
+
+describe("Art. 117.2-117.3 — who qualifies and until when", () => {
+  const kids = (...dobs: string[]) => dobs.map((dateOfBirth, i) => ({ id: String(i), fullName: "x", dateOfBirth, hasDisability: false }))
+  const days = (gender: string, labourLaw: Partial<EmployeeProfile["labourLaw"]>, asOf = NOW) =>
+    resolveAnnualLeaveEntitlement(
+      { ...profile(labourLaw), personal: { gender, dateOfBirth: "1985-01-01" } } as unknown as EmployeeProfile,
+      asOf
+    ).components.find((c) => c.article === "Art. 117")?.days
+
+  it("keeps the right to the end of the calendar year in which a child turns 14", () => {
+    const children = kids("2012-03-01", "2020-01-01", "2021-01-01") // eldest turned 14 on 2026-03-01
+    expect(days("female", { children })).toBe(5)
+    expect(days("female", { children }, new Date("2027-01-02T00:00:00Z"))).toBe(2)
+  })
+
+  it("extends the right to a single father and to an adoptive parent, but not to other men", () => {
+    const children = kids("2020-01-01", "2021-01-01")
+    expect(days("male", { children })).toBeUndefined()
+    expect(days("male", { children, isSingleParent: true })).toBe(2)
+    expect(days("male", { children, isAdoptiveParent: true })).toBe(2)
+  })
+})
+
+describe("Art. 118 — pedagogical staff", () => {
+  it("gives a teacher 56 days and a coach or preschool worker 42, instead of the generic base", () => {
+    expect(resolve({ professionalCategory: "teacher" }).totalDays).toBe(56)
+    expect(resolve({ professionalCategory: "coachOrPreschoolStaff" }).totalDays).toBe(42)
+    expect(resolve({ professionalCategory: "teacher" }).components.map((c) => c.article)).toEqual(["Art. 118"])
+  })
+})
+
+describe("Art. 131 — first-year wait exceptions", () => {
+  const eligibility = (labourLaw: Partial<EmployeeProfile["labourLaw"]>) =>
+    resolveLeaveEligibility(
+      { ...profile(labourLaw), employment: { hireDate: "2026-10-01" } } as unknown as EmployeeProfile,
+      NOW
+    )
+
+  it("warns an ordinary new hire, but not a disabled or pregnant one", () => {
+    expect(eligibility({}).requiresWarning).toBe(true)
+    expect(eligibility({ hasDisability: true }).requiresWarning).toBe(false)
+    expect(eligibility({ isPregnant: true }).requiresWarning).toBe(false)
   })
 })

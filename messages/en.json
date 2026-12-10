@@ -1227,6 +1227,8 @@
           "judge": "Judge",
           "prosecutor": "Prosecutor",
           "academicStaff": "Academic / Teaching Staff",
+          "teacher": "Teacher",
+          "coachOrPreschoolStaff": "Coach-teacher / preschool staff",
           "medicalStaff": "Medical Staff"
         },
         "sectionWorkingConditions": "Working Conditions",

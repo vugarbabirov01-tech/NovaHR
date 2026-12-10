@@ -51,6 +51,15 @@ export const AZ_LABOUR_CODE_LEAVE_RULES = {
     disabledChildDays: 5,
   },
 
+  /** Art. 118 — pedagogical staff. 118.1: teachers (and the other roles in
+   * that part) get 56 days; 118.2: coach-teachers, preschool staff and the
+   * other roles in that part get 42. Covers the two professionalCategory
+   * values that identify them; the Code's full role lists are not modelled. */
+  PEDAGOGICAL_LEAVE_DAYS: {
+    teacher: 56,
+    coachOrPreschoolStaff: 42,
+  },
+
   /** Art. 119.1 — employees under 18. Confidence: high. */
   MINOR_LEAVE_DAYS: {
     under16: 42,
@@ -83,15 +92,12 @@ export const AZ_LABOUR_CODE_LEAVE_RULES = {
 } as const
 
 /**
- * Not implemented — documented gap, not a guess. Art. 118 (coaches and
- * teachers, 42 days) requires distinguishing "teacher/coach" from other
- * academic staff, and EmployeeLabourLaw.professionalCategory has no such
- * value (only civilServant/judge/prosecutor/academicStaff/medicalStaff).
- * Per "do not redesign" scope for this phase, academicStaff instead falls
- * through to EXTENDED_BASE_ANNUAL_LEAVE_DAYS (Art. 114.3, 30 days) in
- * resolveAnnualLeaveEntitlement, which understates the true Art. 118
- * entitlement for actual teachers/coaches. Flagged in the resolution
- * result's components (source: "gap"), not silently absorbed.
+ * Art. 118 is applied through the "teacher" and "coachOrPreschoolStaff"
+ * categories. The older generic "academicStaff" value cannot be told apart,
+ * so it still falls through to EXTENDED_BASE_ANNUAL_LEAVE_DAYS (Art. 114.3,
+ * 30 days) and is flagged in the result's components (source: "gap"), not
+ * silently absorbed. HR should reclassify such employees as teacher or
+ * coach/preschool staff.
  */
 export const TEACHER_COACH_LEAVE_GAP_NOTE =
-  "Art. 118 (teachers/coaches, 42 days) cannot be reliably detected — no data field distinguishes this from other academic staff. Falls through to the Art. 114.3 extended-base (30 days) instead of guessing."
+  "Art. 118 (teachers 56 days, coaches/preschool 42 days) cannot be applied to a generic academic-staff category. Set the category to Teacher or Coach/preschool staff. Falls through to the Art. 114.3 extended-base (30 days) instead of guessing."

@@ -52,6 +52,8 @@ export type ProfessionalCategory =
   | "judge"
   | "prosecutor"
   | "academicStaff"
+  | "teacher"
+  | "coachOrPreschoolStaff"
   | "medicalStaff"
 
 export type LanguageProficiency =

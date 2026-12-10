@@ -62,6 +62,8 @@ export const PROFESSIONAL_CATEGORY_LABELS: Record<ProfessionalCategory, string> 
   judge: "Hakim",
   prosecutor: "Prokuror",
   academicStaff: "Elmi-Pedaqoji İşçi",
+  teacher: "Müəllim",
+  coachOrPreschoolStaff: "Məşqçi-müəllim / məktəbəqədər işçi",
   medicalStaff: "Tibb İşçisi",
 }
 
