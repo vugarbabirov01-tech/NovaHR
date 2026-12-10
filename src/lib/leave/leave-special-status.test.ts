@@ -109,6 +109,29 @@ describe("Art. 117.2-117.3 — who qualifies and until when", () => {
   })
 })
 
+describe("Art. 136.2 — one longer addition, not both", () => {
+  // Hired in 2026, so only previous experience counts towards seniority.
+  const withPrior = (years: number, hazardous: boolean) =>
+    resolveAnnualLeaveEntitlement(
+      { ...profile({ hazardousWork: hazardous, previousWorkExperience: { years, months: 0, days: 0 } }), employment: { hireDate: "2026-06-01" } } as unknown as EmployeeProfile,
+      NOW
+    )
+  const articles = (e: ReturnType<typeof withPrior>) => e.components.map((c) => c.article)
+
+  it("adds the hazardous-work 6 days when it is longer than seniority", () => {
+    const e = withPrior(5, true) // seniority 2
+    expect(e.totalDays).toBe(21 + 6)
+    expect(articles(e)).not.toContain("Art. 116")
+  })
+
+  it("adds the seniority days when they are the longer, and never both", () => {
+    const e = withPrior(16, true) // seniority 6, hazardous 6
+    expect(e.components.filter((c) => c.article === "Art. 115" || c.article === "Art. 116")).toHaveLength(1)
+    expect(e.totalDays).toBe(21 + 6)
+    expect(withPrior(16, false).totalDays).toBe(21 + 6)
+  })
+})
+
 describe("Art. 118 — pedagogical staff", () => {
   it("gives a teacher 56 days and a coach or preschool worker 42, instead of the generic base", () => {
     expect(resolve({ professionalCategory: "teacher" }).totalDays).toBe(56)

@@ -100,9 +100,10 @@ const EXTENDED_BASE_PROFESSIONAL_CATEGORIES = new Set([
  * non-stacking rule: an employee qualifying for a special-status base
  * (minor, disabled, special-service) gets that figure INSTEAD OF the
  * generic base + hazardous-work/length-of-service additions, not on top of
- * them — those two categories are mutually exclusive per the legal
- * research. Art. 117 (women with children) and company/collective-
- * agreement additions remain additive regardless of which base applies.
+ * them. Of the hazardous-work (Art. 115) and length-of-service (Art. 116)
+ * additions only the longer is given (Art. 136.2). Art. 117 (children) is
+ * withheld from special-status workers; company/collective-agreement
+ * additions remain additive.
  */
 export function resolveAnnualLeaveEntitlement(
   profile: EmployeeProfile,
@@ -191,11 +192,13 @@ export function resolveAnnualLeaveEntitlement(
     }
   }
 
-  // Hazardous work and length-of-service additions only stack on the
-  // generic base — a special-status base already accounts for them.
+  // Hazardous work and length-of-service additions only apply on the
+  // generic base — a special-status base already accounts for them. Art.
+  // 136.2: when both are due, only the longer one is added to the base.
   if (!usesSpecialStatusBase) {
+    const additions: EntitlementComponent[] = []
     if (labourLaw.hazardousWork || labourLaw.undergroundWork) {
-      components.push({
+      additions.push({
         source: "statutory",
         article: "Art. 115",
         days: AZ_LABOUR_CODE_LEAVE_RULES.HAZARDOUS_WORK_MIN_DAYS,
@@ -209,12 +212,15 @@ export function resolveAnnualLeaveEntitlement(
       .reverse()
       .find((t) => totalService.years >= t.minYears)
     if (tier) {
-      components.push({
+      additions.push({
         source: "statutory",
         article: "Art. 116",
         days: tier.days,
         description: `${totalService.years} years combined service (current + prior employers)`,
       })
+    }
+    if (additions.length > 0) {
+      components.push(additions.reduce((best, next) => (next.days > best.days ? next : best)))
     }
   }
 
