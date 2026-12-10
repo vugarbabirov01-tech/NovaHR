@@ -64,14 +64,25 @@ describe("Art. 117 — women with children", () => {
     expect(art117(woman([{ dateOfBirth: "2010-01-01", hasDisability: false }]))).toBeUndefined()
   })
 
-  it("keeps 3 days for two children under 14 and 6 for three or more", () => {
+  it("gives 2 days for two children under 14 and 5 for three or more", () => {
     const kid = { dateOfBirth: "2020-01-01", hasDisability: false }
-    expect(art117(woman([kid, kid]))).toBe(3)
-    expect(art117(woman([kid, kid, kid]))).toBe(6)
+    expect(art117(woman([kid, kid]))).toBe(2)
+    expect(art117(woman([kid, kid, kid]))).toBe(5)
   })
 
-  it("does not stack: three children plus a disabled child gives the largest, 6", () => {
+  it("does not stack: three children plus a disabled child gives 5, not 10", () => {
     const kid = { dateOfBirth: "2020-01-01", hasDisability: false }
-    expect(art117(woman([kid, kid, { dateOfBirth: "2019-01-01", hasDisability: true }]))).toBe(6)
+    expect(art117(woman([kid, kid, { dateOfBirth: "2019-01-01", hasDisability: true }]))).toBe(5)
+  })
+
+  it("is withheld from a disabled or veteran woman (Art. 117.4)", () => {
+    const kid = { dateOfBirth: "2020-01-01", hasDisability: false }
+    const withStatus = (extra: object) =>
+      resolveAnnualLeaveEntitlement(
+        { ...profile({ ...extra, children: [kid, kid, kid].map((c, i) => ({ id: String(i), fullName: "x", ...c })) }), personal: { gender: "female", dateOfBirth: "1985-01-01" } } as unknown as EmployeeProfile,
+        NOW
+      )
+    expect(withStatus({ hasDisability: true }).components.some((c) => c.article === "Art. 117")).toBe(false)
+    expect(withStatus({ veteranStatus: "warVeteran" }).components.some((c) => c.article === "Art. 117")).toBe(false)
   })
 })

@@ -38,17 +38,16 @@ export const AZ_LABOUR_CODE_LEAVE_RULES = {
     { minYears: 15, maxYears: Number.POSITIVE_INFINITY, days: 6 },
   ],
 
-  /** Art. 117 — women with children. Additive on top of whichever base
-   * applies (not part of the non-stacking exclusion — see the service).
-   * Confidence: high. */
+  /** Art. 117.1 — women with children: 2 days for two children under 14,
+   * 5 days for three or more, or for a child with limited health
+   * capabilities. Added to the generic base only — Art. 117.4 withholds it
+   * from workers covered by Art. 118-121 (see the service). */
   WOMEN_WITH_CHILDREN: {
     childAgeThresholdYears: 14,
     /** A child with a disability counts until 18 (confirmed by HR 2026-12). */
     disabledChildAgeThresholdYears: 18,
-    twoChildrenUnder14Days: 3,
-    threeOrMoreUnder14Days: 6,
-    /** Own figure for a disabled child under 18 — 5 days, not the 6 given
-     * for three or more children. */
+    twoChildrenUnder14Days: 2,
+    threeOrMoreUnder14Days: 5,
     disabledChildDays: 5,
   },
 

@@ -206,8 +206,9 @@ export function resolveAnnualLeaveEntitlement(
     }
   }
 
-  // Art. 117 — additive regardless of base.
-  if (personal.gender === "female" && labourLaw.children.length > 0) {
+  // Art. 117 — added to the generic base only: 117.4 withholds it from
+  // workers covered by Art. 118-121 (minors, disabled, special service).
+  if (!usesSpecialStatusBase && personal.gender === "female" && labourLaw.children.length > 0) {
     const rule = AZ_LABOUR_CODE_LEAVE_RULES.WOMEN_WITH_CHILDREN
     const under14Count = labourLaw.children.filter(
       (child) => calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.childAgeThresholdYears
