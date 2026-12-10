@@ -45,3 +45,33 @@ describe("special-status base leave", () => {
     expect(resolve({}).components.length).toBeGreaterThan(1)
   })
 })
+
+describe("Art. 117 — women with children", () => {
+  const woman = (children: { dateOfBirth: string; hasDisability: boolean }[]) =>
+    resolveAnnualLeaveEntitlement(
+      { ...profile({ children: children.map((c, i) => ({ id: String(i), fullName: "x", ...c })) }), personal: { gender: "female", dateOfBirth: "1985-01-01" } } as unknown as EmployeeProfile,
+      NOW
+    )
+  const art117 = (e: ReturnType<typeof woman>) => e.components.find((c) => c.article === "Art. 117")?.days
+
+  it("gives 5 days for a disabled child under 18, including a 16-17 year old", () => {
+    expect(art117(woman([{ dateOfBirth: "2018-05-01", hasDisability: true }]))).toBe(5)
+    expect(art117(woman([{ dateOfBirth: "2009-06-01", hasDisability: true }]))).toBe(5) // 17
+  })
+
+  it("stops at 18, and ignores a non-disabled teenager", () => {
+    expect(art117(woman([{ dateOfBirth: "2008-01-01", hasDisability: true }]))).toBeUndefined() // 18
+    expect(art117(woman([{ dateOfBirth: "2010-01-01", hasDisability: false }]))).toBeUndefined()
+  })
+
+  it("keeps 3 days for two children under 14 and 6 for three or more", () => {
+    const kid = { dateOfBirth: "2020-01-01", hasDisability: false }
+    expect(art117(woman([kid, kid]))).toBe(3)
+    expect(art117(woman([kid, kid, kid]))).toBe(6)
+  })
+
+  it("does not stack: three children plus a disabled child gives the largest, 6", () => {
+    const kid = { dateOfBirth: "2020-01-01", hasDisability: false }
+    expect(art117(woman([kid, kid, { dateOfBirth: "2019-01-01", hasDisability: true }]))).toBe(6)
+  })
+})

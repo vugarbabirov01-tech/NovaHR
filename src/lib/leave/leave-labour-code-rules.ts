@@ -43,9 +43,13 @@ export const AZ_LABOUR_CODE_LEAVE_RULES = {
    * Confidence: high. */
   WOMEN_WITH_CHILDREN: {
     childAgeThresholdYears: 14,
-    disabledChildAgeThresholdYears: 16,
+    /** A child with a disability counts until 18 (confirmed by HR 2026-12). */
+    disabledChildAgeThresholdYears: 18,
     twoChildrenUnder14Days: 3,
-    threeOrMoreUnder14OrDisabledChildDays: 6,
+    threeOrMoreUnder14Days: 6,
+    /** Own figure for a disabled child under 18 — 5 days, not the 6 given
+     * for three or more children. */
+    disabledChildDays: 5,
   },
 
   /** Art. 119.1 — employees under 18. Confidence: high. */

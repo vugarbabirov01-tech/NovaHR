@@ -212,15 +212,23 @@ export function resolveAnnualLeaveEntitlement(
     const under14Count = labourLaw.children.filter(
       (child) => calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.childAgeThresholdYears
     ).length
-    const hasDisabledChildUnder16 = labourLaw.children.some(
+    const hasDisabledChildUnder18 = labourLaw.children.some(
       (child) => child.hasDisability && calculateAgeFromDateOfBirth(child.dateOfBirth, asOfDate) < rule.disabledChildAgeThresholdYears
     )
-    if (under14Count >= 3 || hasDisabledChildUnder16) {
+    // The cases do not stack: the single largest applicable figure is used.
+    if (under14Count >= 3) {
       components.push({
         source: "statutory",
         article: "Art. 117",
-        days: rule.threeOrMoreUnder14OrDisabledChildDays,
-        description: "3+ children under 14, or a disabled child under 16",
+        days: rule.threeOrMoreUnder14Days,
+        description: "3+ children under 14",
+      })
+    } else if (hasDisabledChildUnder18) {
+      components.push({
+        source: "statutory",
+        article: "Art. 117",
+        days: rule.disabledChildDays,
+        description: "A disabled child under 18",
       })
     } else if (under14Count >= 2) {
       components.push({
