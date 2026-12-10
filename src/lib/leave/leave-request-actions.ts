@@ -43,8 +43,7 @@ function revalidateLeaveSurfaces() {
 }
 
 /**
- * getLeaveRequestsForEmployeeAction/getLeaveRequestByIdAction are read-only,
- * unchanged since Phase 2. Leave only ever enters the system through an
+ * getLeaveRequestsForEmployeeAction is read-only. Leave only ever enters the system through an
  * authorized HR user, so submit below creates the request already
  * APPROVED — there's no PENDING_APPROVAL step for someone else to decide
  * on afterward. approveLeaveRequestAction/rejectLeaveRequestAction still
@@ -56,10 +55,6 @@ function revalidateLeaveSurfaces() {
 export async function getLeaveRequestsForEmployeeAction(employeeId: string): Promise<LeaveRequest[]> {
   await requireEmployeeAccess("LEAVE_VIEW", employeeId)
   return findLeaveRequestsByEmployee(employeeId)
-}
-
-export async function getLeaveRequestByIdAction(id: string): Promise<LeaveRequest | null> {
-  return requireLeaveRequestAccess("LEAVE_VIEW", id)
 }
 
 /** The HR-facing /leave dashboard's read — every request, every employee.

@@ -2,7 +2,7 @@
 
 import { requireAccess, requireEmployeeAccess } from "@/lib/auth/access"
 
-import { computeLeaveBalance, getEmployeeLeaveSummary } from "@/lib/leave/leave-balance-service"
+import { getEmployeeLeaveSummary } from "@/lib/leave/leave-balance-service"
 import { findActiveLeaveTypes, type LeaveType } from "@/repositories/leave-type-repository"
 import {
   findLeaveLedgerEntriesByEmployee,
@@ -23,17 +23,6 @@ export async function getEmployeeLeaveSummaryAction(
 ): Promise<LeaveBalanceStatement[]> {
   await requireEmployeeAccess("LEAVE_VIEW", employeeId)
   return getEmployeeLeaveSummary(employeeId, asOfDate ? new Date(asOfDate) : new Date())
-}
-
-/** Single-type variant, for a future consumer that only needs one balance
- * rather than the full per-employee summary. */
-export async function getLeaveBalanceForTypeAction(
-  employeeId: string,
-  leaveTypeId: string,
-  asOfDate?: string
-): Promise<LeaveBalanceStatement> {
-  await requireEmployeeAccess("LEAVE_VIEW", employeeId)
-  return computeLeaveBalance(employeeId, leaveTypeId, asOfDate ? new Date(asOfDate) : new Date())
 }
 
 /**

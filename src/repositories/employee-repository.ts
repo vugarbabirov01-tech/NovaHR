@@ -3,7 +3,7 @@ import type { EmployeeProfile } from "@/types/employee-profile"
 
 /**
  * The Employee module's real persistence — was purely in-memory
- * (src/data/employee-directory.ts, reset on every dev-server restart)
+ * (the old in-memory mock, reset on every dev-server restart)
  * until the `Employee` Prisma model. Every function here mirrors the old
  * in-memory module's names/shapes as closely as possible (getEmployeeById
  * -> findEmployeeById, addEmployeeProfile -> createEmployee, etc.) so

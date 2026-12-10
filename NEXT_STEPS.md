@@ -1,36 +1,25 @@
-# Növbəti addımlar (2026-11-05 sonu)
+# Növbəti addımlar (yenilənib 2026-12-10)
 
-## Push vəziyyəti
+## Hazır olanlar
 
-- Branch: `main`, remote: `origin` → `https://github.com/vugarbabirov01-tech/NovaHR.git`
-- Yerli `main` origin/main-dən **1 commit öndədir**: `7c7ba3d feat(auth): implement RBAC service layer and security tests`
-- Bu commit artıq edilib, amma **push edilməyib** — təsdiq gözləyir.
-- Working tree təmizdir, commit ediləcək yeni dəyişiklik yoxdur.
+- **Giriş və sessiya:** e-poçt + parol, 12 saatlıq sessiya, uğursuz cəhd kilidi, məcburi parol dəyişmə.
+- **İcazə yoxlaması:** bütün server əməliyyatlarında, səhifələrdə və `/api/documents`-də. Tabelçi yalnız öz obyektinin (Branch) işçilərini, məzuniyyətini və davamiyyətini görür; maaşı görmür.
+- **İstifadəçi idarəsi:** `/settings/users` (yalnız Super Admin) — yaratma, rol əlavə/götür, parol sıfırlama, məcburi çıxış, deaktiv.
+- Testlər: `DATABASE_URL` real bazaya yox, **surətinə** yönəldilməklə işlədilir.
 
-## Authentication Phase A — hazır olan
+## Deploydan əvvəl qalanlar
 
-- Sxem (8 cədvəl + `UserRoleAssignment.activeKey`) real `dev.db`-yə tətbiq edilib (backup `backups/dev.db.pre-activekey-migration.20261105-112003.bak`), sıfır data itkisi.
-- Service Layer: Permission Registry (23 icazə), Role-Permission Matrix (7 rol), User/Role/Permission/UserRoleAssignment repository+service, Auth Audit Log, Approval Engine-də tapılmış `isActiveKeyConflict` bug-fix — hamısı committed (`7c7ba3d`).
-- `prisma/seed-auth.ts` və `scripts/bootstrap-super-admin.ts` yazılıb, **icra edilməyib**.
-- Son iş: real `dev.db` üçün tam read-only seed preview təqdim edildi (7 rol, 23 icazə, 73 rol-icazə əlaqəsi) — DB-də sıfır dəyişiklik, kod dəyişməyib.
+1. `next build` hələ yoxlanmayıb (profil səhifəsində `generateStaticParams`).
+2. Hesabat/ixracda maaş qaydası (HR rollarında `PAYROLL_VIEW_AMOUNTS` yoxdur).
+3. Hosting seçimi (tək server + SQLite faylı ən sadədir).
+4. `.env.example`, təhlükəsizlik başlıqları (CSP, HSTS, X-Frame-Options).
+5. Avtomatik gündəlik ehtiyat nüsxə (baza + `storage/`).
+6. `dev.db` və `storage/` serverə GitHub ilə yox, təhlükəsiz kanalla köçürülür.
 
-## Açıq qərar (sizin cavabınız gözlənir)
+## Açıq məsələlər
 
-- `prisma/seed-auth.ts`-ə əsl `--dry-run` rejimi əlavə edilsin, yoxsa mövcud `--confirm-widening` məntiqi kifayətdir? (Hazırkı skript bayraqsız belə Role/Permission kataloq sətirlərini yazır — yalnız RolePermission qrantları qoruma altındadır.)
-
-## Təsdiqiniz olmadan edilməyəcək addımlar
-
-1. `prisma/seed-auth.ts`-in icrası (bayraqlı və ya bayraqsız)
-2. Bootstrap Super Admin yaradılması
-3. Authentication Mərhələ B (login/session aktivləşdirmə)
-4. Report Builder Mərhələ 3
-5. `git push`
-
-## Permission Matrix-də hələ açıq qalan maddələr
-
-- `HR_SPECIALIST`: `EMPLOYEES_DELETE` / `REPORTS_DELETE` — mübahisəli, qərar gözləyir
-- `COMPANY_MANAGER` / `BRANCH_MANAGER`: `LEAVE_CREATE` / `LEAVE_CANCEL` — mübahisəli, qərar gözləyir
-
-## Qeyd
-
-Bu gün heç bir yeni kod yazılmayıb, seed icra edilməyib, migration tətbiq edilməyib — yalnız mövcud `dev.db` üzərində read-only analiz aparılıb.
+- Menecer rolları (Branch/Company Manager) üçün İdarə paneli, Təşkilat, Hesabatlar süzgəci yoxdur — hələlik bu bölmələrə girə bilmirlər.
+- Audit jurnalı üçün baxış səhifəsi yoxdur (yazılır, oxunmur).
+- "HR"/"system" sabit aktor mətni olan 7 yer.
+- İstifadəçisiz qalmış Server Action-lar: Holiday, LeaveType, LeavePolicy CRUD (UI səhifəsi yoxdur).
+- Prisma-da təsdiq mühərriki cədvəlləri (`Approval*`) qalır; kod silindi, sxemin təmizlənməsi ayrıca miqrasiya və təsdiq tələb edir.

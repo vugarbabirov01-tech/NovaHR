@@ -34,7 +34,7 @@ import { withTestEmployee } from "@/lib/leave/leave-test-fixtures"
  * relying on it.)
  *
  * Each test runs against its own throwaway employee (withTestEmployee,
- * leave-test-fixtures.ts — cloned from src/data/employee-directory.ts's
+ * leave-test-fixtures.ts — cloned from src/lib/test-support/employee-directory.fixture.ts's
  * seed shapes, never a real HR record) and its own PENDING_APPROVAL
  * request, so pending/ledger totals start clean regardless of what other
  * tests or real data exist. Everything each test writes is torn down in

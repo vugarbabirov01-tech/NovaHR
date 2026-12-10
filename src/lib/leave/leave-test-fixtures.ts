@@ -1,4 +1,4 @@
-import { seedEmployeeDirectory } from "@/data/employee-directory"
+import { seedEmployeeDirectory } from "@/lib/test-support/employee-directory.fixture"
 import { createEmployee, deleteEmployees } from "@/repositories/employee-repository"
 import type { EmployeeProfile } from "@/types/employee-profile"
 
@@ -43,7 +43,7 @@ export function buildTestEmployeeProfile(templateId: string): EmployeeProfile {
   if (!template) {
     throw new Error(
       `leave-test-fixtures: no seedEmployeeDirectory entry for "${templateId}". ` +
-        "This helper only clones ids that exist in src/data/employee-directory.ts."
+        "This helper only clones ids that exist in src/lib/test-support/employee-directory.fixture.ts."
     )
   }
   const testId = `TEST-LV-${templateId}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
