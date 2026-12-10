@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import { profileToExportRow } from "@/lib/employee-export/profile-to-export-row"
@@ -17,6 +19,7 @@ export async function exportEmployeesAction(
   format: ExportFormat,
   exportType: ExportType
 ): Promise<BuiltExportFile> {
+  await requireAccess({ permission: "REPORTS_EXPORT", wholeOrganization: true })
   const idSet = new Set(ids)
   const [employees, groups] = await Promise.all([findAllEmployees(), findAllEmployeeGroups()])
   const groupNames = new Map(groups.map((group) => [group.id, group.name]))

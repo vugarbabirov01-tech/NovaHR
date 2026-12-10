@@ -1,5 +1,6 @@
 "use server"
 
+import { AccessDeniedError, requireAccess } from "@/lib/auth/access"
 import { runGlobalSearch } from "@/lib/global-search/global-search-service"
 import type { GlobalSearchResponse } from "@/types/global-search"
 
@@ -12,5 +13,12 @@ import type { GlobalSearchResponse } from "@/types/global-search"
  * avoids entirely.
  */
 export async function globalSearchAction(query: string): Promise<GlobalSearchResponse> {
-  return runGlobalSearch(query)
+  // Employee results are filtered to the user's branch scope in the service.
+  try {
+    const { scope } = await requireAccess({ permission: "EMPLOYEES_VIEW" })
+    return await runGlobalSearch(query, scope)
+  } catch (error) {
+    if (error instanceof AccessDeniedError) return { query, categories: [] }
+    throw error
+  }
 }

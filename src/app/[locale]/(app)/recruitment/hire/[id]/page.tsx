@@ -1,3 +1,5 @@
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HirePage({ params }: Props) {
   const { locale, id } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/recruitment"])
 
   let application: Awaited<ReturnType<typeof getHireContext>>
   try {

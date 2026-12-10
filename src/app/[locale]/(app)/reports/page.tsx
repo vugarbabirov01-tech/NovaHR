@@ -1,4 +1,6 @@
 ﻿import type { Metadata } from "next"
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import { Plus } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ReportsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/reports"])
 
   const t = await getTranslations("Reports.overview")
   const reports = await findAllReportDefinitions()

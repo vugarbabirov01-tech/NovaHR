@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess, requireEmployeeAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import { prisma } from "@/lib/prisma"
@@ -74,6 +76,7 @@ export interface UpdateEmployeeResult {
 export async function createEmployeeAction(
   profile: EmployeeProfile
 ): Promise<CreateEmployeeResult> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE" })
   try {
     if (await isFinTaken(profile.personal.finCode)) {
       return { success: false, error: "duplicate-fin" }
@@ -131,6 +134,7 @@ export async function createEmployeeAction(
  * round-trip to get the nested personal/labourLaw/payroll/documents data.
  */
 export async function getEmployeeProfileAction(id: string): Promise<EmployeeProfile | null> {
+  await requireEmployeeAccess("EMPLOYEES_VIEW", id)
   return findEmployeeById(id)
 }
 
@@ -142,6 +146,7 @@ export async function getEmployeeProfileAction(id: string): Promise<EmployeeProf
  * directly server-side since it needs it up front for its own render.
  */
 export async function getWizardMasterDataAction(): Promise<WizardMasterData> {
+  await requireAccess({ permission: "EMPLOYEES_VIEW" })
   return getWizardMasterData()
 }
 
@@ -161,6 +166,7 @@ export async function updateEmployeeAction(
   originalId: string,
   draftProfile: EmployeeProfile
 ): Promise<UpdateEmployeeResult> {
+  await requireEmployeeAccess("EMPLOYEES_EDIT", originalId)
   try {
     const existingProfile = await findEmployeeById(originalId)
     if (!existingProfile) {
@@ -230,6 +236,7 @@ export interface DeleteEmployeesResult {
  * in one atomic transaction.
  */
 export async function deleteEmployeesAction(ids: string[]): Promise<DeleteEmployeesResult> {
+  await requireAccess({ permission: "EMPLOYEES_DELETE" })
   const uniqueIds = Array.from(new Set(ids.filter(Boolean)))
   if (uniqueIds.length === 0) return { success: false, error: "not-found" }
 

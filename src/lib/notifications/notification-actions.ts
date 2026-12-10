@@ -1,5 +1,7 @@
 "use server"
 
+import { getSession } from "@/lib/auth/session"
+import { resolveScope } from "@/lib/auth/access"
 import {
   listNotifications,
   markAllNotificationsRead,
@@ -12,7 +14,18 @@ export interface NotificationsSnapshot {
   unread: number
 }
 
+/** Notifications describe employees organisation-wide (contract ends,
+ * birthdays, ...), so only users with organisation-wide employee access get
+ * them; a branch-scoped user (tabelçi) sees none. */
+async function canUseNotifications(): Promise<boolean> {
+  const session = await getSession()
+  if (!session) return false
+  const scope = await resolveScope(session, "EMPLOYEES_VIEW")
+  return scope.granted && scope.all
+}
+
 export async function getNotificationsAction(): Promise<NotificationsSnapshot> {
+  if (!(await canUseNotifications())) return { items: [], unread: 0 }
   try {
     return await listNotifications()
   } catch (error) {
@@ -22,6 +35,7 @@ export async function getNotificationsAction(): Promise<NotificationsSnapshot> {
 }
 
 export async function markNotificationReadAction(id: string): Promise<void> {
+  if (!(await canUseNotifications())) return
   try {
     await markNotificationRead(id)
   } catch (error) {
@@ -30,6 +44,7 @@ export async function markNotificationReadAction(id: string): Promise<void> {
 }
 
 export async function markAllNotificationsReadAction(): Promise<void> {
+  if (!(await canUseNotifications())) return
   try {
     await markAllNotificationsRead()
   } catch (error) {

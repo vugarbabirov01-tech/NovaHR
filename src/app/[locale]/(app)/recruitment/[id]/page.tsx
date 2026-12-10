@@ -1,3 +1,5 @@
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -41,6 +43,7 @@ function Detail({ label, value }: { label: string; value: string }) {
 export default async function VacancyPage({ params }: Props) {
   const { locale, id } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/recruitment"])
 
   const requisition = await getRequisitionDetail(id)
   if (!requisition) notFound()

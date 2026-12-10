@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { DEFAULT_TENANT_ID } from "@/lib/payroll/constants"
 import { buildPayrollExportFile, type BuiltPayrollExportFile } from "@/lib/payroll/payroll-export"
 import { buildPayrollRows } from "@/lib/payroll/payroll-rows"
@@ -30,6 +32,7 @@ const STATUSES: PayrollPeriodStatus[] = ["DRAFT", "CALCULATED", "APPROVED", "PAI
 
 /** Moves a period to the given status (one step forward, or back before payment). */
 export async function transitionPeriodAction(periodId: string, to: string): Promise<PayrollMutationResult> {
+  await requireAccess({ permission: "PAYROLL_EDIT", wholeOrganization: true })
   if (!STATUSES.includes(to as PayrollPeriodStatus)) return { success: false, code: "invalidTransition" }
   return runMutation(() => transitionPayrollPeriod(periodId, to as PayrollPeriodStatus))
 }
@@ -38,10 +41,12 @@ export async function addAdjustmentAction(
   recordId: string,
   input: { kind: string; category: string; amount: number; note?: string }
 ): Promise<PayrollMutationResult> {
+  await requireAccess({ permission: "PAYROLL_EDIT", wholeOrganization: true })
   return runMutation(() => addPayrollAdjustment(recordId, input))
 }
 
 export async function deleteAdjustmentAction(adjustmentId: string): Promise<PayrollMutationResult> {
+  await requireAccess({ permission: "PAYROLL_EDIT", wholeOrganization: true })
   return runMutation(() => deletePayrollAdjustment(adjustmentId))
 }
 
@@ -62,6 +67,7 @@ export async function exportPayrollAction(
   employeeIds?: string[],
   groupId?: string
 ): Promise<PayrollExportResult> {
+  await requireAccess({ permission: "PAYROLL_VIEW_AMOUNTS", wholeOrganization: true })
   if (!Number.isInteger(year) || year < 2000 || year > 2100 || !Number.isInteger(month) || month < 1 || month > 12) {
     return { success: false, error: "Invalid period." }
   }

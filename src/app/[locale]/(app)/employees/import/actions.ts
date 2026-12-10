@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -35,6 +37,7 @@ import type { ExistingEmployeeSummary } from "@/lib/employee-import/row-validato
 import type { WizardMasterData } from "@/lib/employee-wizard-mapper"
 
 export async function getImportMasterDataAction(): Promise<WizardMasterData> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   return getWizardMasterData()
 }
 
@@ -49,6 +52,7 @@ export async function getExistingEmployeeKeysAction(): Promise<{
   employeesByFin: Record<string, ExistingEmployeeSummary>
   employeeNumbers: string[]
 }> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   const employees = await findAllEmployees()
   const employeesByFin: Record<string, ExistingEmployeeSummary> = {}
   for (const employee of employees) {
@@ -79,6 +83,7 @@ export async function autoResolveMasterDataAction(
   rawRows: RawImportRow[],
   columnMapping: ColumnMapping[]
 ): Promise<{ masterData: WizardMasterData; created: ReferenceDataCreationSummary }> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   const masterData = await getWizardMasterData()
 
   const rowInputs = rawRows.map((row) => {
@@ -91,20 +96,24 @@ export async function autoResolveMasterDataAction(
 }
 
 export async function listImportDraftsAction(): Promise<ImportDraft[]> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   return listImportDrafts()
 }
 
 export async function getImportDraftAction(id: string): Promise<ImportDraft | null> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   return getImportDraft(id) ?? null
 }
 
 export async function saveImportDraftAction(draft: ImportDraft): Promise<{ success: boolean }> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   saveImportDraft(draft)
   revalidatePath("/[locale]/employees/import", "page")
   return { success: true }
 }
 
 export async function deleteImportDraftAction(id: string): Promise<{ success: boolean }> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   deleteImportDraft(id)
   revalidatePath("/[locale]/employees/import", "page")
   return { success: true }
@@ -130,6 +139,7 @@ export async function runImportChunkAction(
   rows: ImportRow[],
   settings: ImportSettings
 ): Promise<{ results: ImportRowResult[] }> {
+  await requireAccess({ permission: "EMPLOYEES_CREATE", wholeOrganization: true })
   const masterData = await getWizardMasterData()
   const knownIds = {
     departments: new Set(masterData.departments.map((d) => d.id)),

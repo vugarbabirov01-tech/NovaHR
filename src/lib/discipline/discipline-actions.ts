@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess, requireEmployeeAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -33,6 +35,7 @@ async function run(fn: () => Promise<void>): Promise<DisciplineActionResult> {
 
 /** Warning only, never blocks saving: the leave type if the employee was on approved leave that day. */
 export async function checkDisciplineDateAction(employeeId: string, date: string): Promise<string | null> {
+  await requireEmployeeAccess("EMPLOYEES_VIEW", employeeId)
   try {
     return await findLeaveOnDate(employeeId, date)
   } catch (error) {
@@ -42,13 +45,16 @@ export async function checkDisciplineDateAction(employeeId: string, date: string
 }
 
 export async function addDisciplinaryActionAction(employeeId: string, input: DisciplineInput) {
+  await requireEmployeeAccess("EMPLOYEES_EDIT", employeeId)
   return run(() => addDisciplinaryAction(employeeId, input))
 }
 
 export async function updateDisciplinaryActionAction(id: string, input: DisciplineInput) {
+  await requireAccess({ permission: "EMPLOYEES_EDIT" })
   return run(() => updateDisciplinaryAction(id, input))
 }
 
 export async function deleteDisciplinaryActionAction(id: string) {
+  await requireAccess({ permission: "EMPLOYEES_EDIT" })
   return run(() => deleteDisciplinaryAction(id))
 }

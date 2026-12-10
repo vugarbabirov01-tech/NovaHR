@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import type { Prisma } from "@/generated/prisma/client"
 import {
   submitForApproval,
@@ -35,6 +37,7 @@ import type { MasterDataActionResult } from "@/lib/actions/master-data-result"
  */
 
 export async function submitForApprovalAction(input: unknown): Promise<MasterDataActionResult<ApprovalInstance>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = submitForApprovalInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -83,19 +86,23 @@ async function decideAction(
   }
 }
 
-export function approveStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+export async function approveStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   return decideAction(input, "APPROVED")
 }
 
-export function rejectStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+export async function rejectStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   return decideAction(input, "REJECTED")
 }
 
-export function returnStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+export async function returnStepAction(input: unknown): Promise<MasterDataActionResult<ApprovalStepApprover>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   return decideAction(input, "RETURNED")
 }
 
 export async function cancelApprovalInstanceAction(input: unknown): Promise<MasterDataActionResult<ApprovalInstance>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = approvalInstanceActionInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -109,6 +116,7 @@ export async function cancelApprovalInstanceAction(input: unknown): Promise<Mast
 }
 
 export async function reopenApprovalInstanceAction(input: unknown): Promise<MasterDataActionResult<ApprovalInstance>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = approvalInstanceActionInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -125,6 +133,7 @@ export async function markApprovalViewedAction(
   stepApproverId: string,
   actorEmployeeId: string
 ): Promise<MasterDataActionResult<null>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(stepApproverId)
   const parsedActor = idSchema.safeParse(actorEmployeeId)
   if (!parsedId.success || !parsedActor.success) {
@@ -141,6 +150,7 @@ export async function markApprovalViewedAction(
 export async function getApprovalInstanceDetailAction(
   instanceId: string
 ): Promise<MasterDataActionResult<ApprovalInstanceDetail>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   const parsedId = idSchema.safeParse(instanceId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -155,6 +165,7 @@ export async function getApprovalHistoryAction(
   entityType: string,
   entityId: string
 ): Promise<MasterDataActionResult<ApprovalInstance[]>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   try {
     const data = await getApprovalHistory(entityType, entityId)
     return { success: true, data }
@@ -166,6 +177,7 @@ export async function getApprovalHistoryAction(
 export async function getApprovalActionsForInstanceAction(
   instanceId: string
 ): Promise<MasterDataActionResult<ApprovalAction[]>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   const parsedId = idSchema.safeParse(instanceId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -179,6 +191,7 @@ export async function getApprovalActionsForInstanceAction(
 export async function getPendingApprovalsForEmployeeAction(
   approverEmployeeId: string
 ): Promise<MasterDataActionResult<ApprovalStepApprover[]>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   const parsedId = idSchema.safeParse(approverEmployeeId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {

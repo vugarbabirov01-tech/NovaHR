@@ -7,14 +7,15 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { NavList } from "@/components/layout/nav-list"
-import { mainNav, footerNav } from "@/lib/nav-config"
+import { mainNav, footerNav, filterNav } from "@/lib/nav-config"
 
 interface SidebarProps {
   collapsed: boolean
   onToggle: () => void
+  allowedHrefs: string[]
 }
 
-export function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export function Sidebar({ collapsed, onToggle, allowedHrefs }: SidebarProps) {
   const t = useTranslations("Common")
   const tSidebar = useTranslations("Sidebar")
 
@@ -44,11 +45,11 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       </div>
 
       <div className="flex-1 overflow-y-auto py-2">
-        <NavList items={mainNav} collapsed={collapsed} />
+        <NavList items={filterNav(mainNav, allowedHrefs)} collapsed={collapsed} />
       </div>
 
       <div className="flex flex-col gap-2 border-t border-sidebar-border py-2">
-        <NavList items={footerNav} collapsed={collapsed} />
+        <NavList items={filterNav(footerNav, allowedHrefs)} collapsed={collapsed} />
         <div className={cn("px-2", collapsed && "flex justify-center px-0")}>
           <Button
             variant="ghost"

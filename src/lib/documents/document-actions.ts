@@ -1,5 +1,7 @@
 "use server"
 
+import { requireDocumentAccess } from "@/lib/auth/access"
+
 import { getDocumentsForEntity, uploadDocument } from "@/lib/documents/document-service"
 import type { Document } from "@/repositories/document-repository"
 
@@ -26,6 +28,7 @@ export async function uploadDocumentAction(formData: FormData): Promise<UploadDo
   if (!(file instanceof File)) return { success: false, error: "No file provided." }
   if (typeof entityType !== "string" || !entityType) return { success: false, error: "entityType is required." }
   if (typeof entityId !== "string" || !entityId) return { success: false, error: "entityId is required." }
+  await requireDocumentAccess(entityType, entityId, true)
   if (typeof uploadedBy !== "string" || !uploadedBy) return { success: false, error: "uploadedBy is required." }
 
   try {
@@ -51,5 +54,6 @@ export async function uploadDocumentAction(formData: FormData): Promise<UploadDo
 }
 
 export async function getDocumentsForEntityAction(entityType: string, entityId: string): Promise<Document[]> {
+  await requireDocumentAccess(entityType, entityId, false)
   return getDocumentsForEntity(entityType, entityId)
 }

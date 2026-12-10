@@ -1,3 +1,7 @@
+import { requirePageAccess } from "@/lib/auth/access"
+import { canSeeSalary, computeScope, filterEmployeesByScope } from "@/lib/auth/access-scope"
+import type { PermissionKey } from "@/lib/auth/permissions"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { Loader2 } from "lucide-react"
@@ -29,16 +33,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EmployeesPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  const { session, scope } = await requirePageAccess(locale, ROUTE_RULES["/employees"])
 
   const t = await getTranslations("Employees.list")
   const [employeeProfiles, branches, groups] = await Promise.all([
-    findAllEmployees(),
+    findAllEmployees().then((all) => filterEmployeesByScope(scope, all)),
     findAllBranches(),
     findAllEmployeeGroups(),
   ])
   const branchesById = toBranchesById(branches)
   const groupsById = new Map(groups.map((group) => [group.id, group]))
-  const employees = employeeProfiles.map((profile) => toListItem(profile, branchesById, groupsById))
+  const showSalary = canSeeSalary(session.roles)
+  const has = (permission: PermissionKey) => {
+    const s = computeScope(session.roles, permission)
+    return s.granted && s.all
+  }
+  const employees = employeeProfiles.map((profile) => {
+    const item = toListItem(profile, branchesById, groupsById)
+    return showSalary ? item : { ...item, baseSalary: 0, grossSalary: undefined }
+  })
 
   // One fetch for every employee's current work status, instead of one
   // per row — see loadWorkStatusContext's own doc comment. Plain Record,
@@ -66,6 +79,13 @@ export default async function EmployeesPage({ params }: Props) {
           groups={groups.map(({ id, name, active }) => ({ id, name, active }))}
           workStatusByEmployeeId={workStatusByEmployeeId}
           penaltyByEmployeeId={penaltyByEmployeeId}
+          capabilities={{
+            create: has("EMPLOYEES_CREATE"),
+            import: has("EMPLOYEES_CREATE"),
+            importSalaries: has("PAYROLL_EDIT"),
+            experienceReview: has("EMPLOYEES_EDIT"),
+            export: has("REPORTS_EXPORT"),
+          }}
         />
       </Suspense>
     </div>

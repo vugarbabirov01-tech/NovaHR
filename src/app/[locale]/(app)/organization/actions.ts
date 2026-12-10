@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess, requireEmployeeAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import { prisma } from "@/lib/prisma"
@@ -42,6 +44,7 @@ export async function updateEmployeeManagerAction(
   employeeId: string,
   newManagerId: string | null
 ): Promise<UpdateEmployeeManagerResult> {
+  await requireEmployeeAccess("ORGANIZATION_EDIT", employeeId)
   const profile = await findEmployeeById(employeeId)
   if (!profile) return { success: false, error: "not-found" }
 
@@ -101,6 +104,7 @@ export async function bulkAssignManagerAction(
   employeeIds: string[],
   newManagerId: string | null
 ): Promise<BulkAssignManagerResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const uniqueIds = Array.from(new Set(employeeIds.filter(Boolean)))
   if (uniqueIds.length === 0) return { success: false, error: "no-employees" }
 
@@ -176,6 +180,7 @@ export async function setTopExecutiveAction(
   employeeId: string,
   isTopExecutive: boolean
 ): Promise<SetTopExecutiveResult> {
+  await requireEmployeeAccess("ORGANIZATION_EDIT", employeeId)
   const profile = await findEmployeeById(employeeId)
   if (!profile) return { success: false, error: "not-found" }
 

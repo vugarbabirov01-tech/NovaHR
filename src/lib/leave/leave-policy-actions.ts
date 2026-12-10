@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -34,6 +36,7 @@ function toRepoInput(parsed: ReturnType<typeof leavePolicyInputSchema.parse>): L
 }
 
 export async function createLeavePolicyAction(input: unknown): Promise<MasterDataActionResult<LeavePolicy>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = leavePolicyInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -58,6 +61,7 @@ export async function updateLeavePolicyAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<LeavePolicy>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = leavePolicyInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -80,6 +84,7 @@ export async function updateLeavePolicyAction(
 }
 
 export async function archiveLeavePolicyAction(id: string): Promise<MasterDataActionResult<LeavePolicy>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let policy: LeavePolicy
@@ -99,6 +104,7 @@ export async function archiveLeavePolicyAction(id: string): Promise<MasterDataAc
 }
 
 export async function restoreLeavePolicyAction(id: string): Promise<MasterDataActionResult<LeavePolicy>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let policy: LeavePolicy

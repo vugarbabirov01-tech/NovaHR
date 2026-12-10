@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -30,6 +32,7 @@ function revalidateDepartments() {
 }
 
 export async function createDepartmentAction(input: unknown): Promise<MasterDataActionResult<Department>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = departmentInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -48,6 +51,7 @@ export async function updateDepartmentAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<Department>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = departmentInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -64,6 +68,7 @@ export async function updateDepartmentAction(
 }
 
 export async function archiveDepartmentAction(id: string): Promise<MasterDataActionResult<Department>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let department: Department
@@ -77,6 +82,7 @@ export async function archiveDepartmentAction(id: string): Promise<MasterDataAct
 }
 
 export async function restoreDepartmentAction(id: string): Promise<MasterDataActionResult<Department>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let department: Department
@@ -108,6 +114,7 @@ export interface DeleteDepartmentResult {
  * records pointing at a department that no longer exists.
  */
 export async function deleteDepartmentAction(id: string): Promise<DeleteDepartmentResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "not-found" }
 

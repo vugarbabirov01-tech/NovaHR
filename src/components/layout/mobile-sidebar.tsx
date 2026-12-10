@@ -11,14 +11,15 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { NavList } from "@/components/layout/nav-list"
-import { mainNav, footerNav } from "@/lib/nav-config"
+import { mainNav, footerNav, filterNav } from "@/lib/nav-config"
 
 interface MobileSidebarProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  allowedHrefs: string[]
 }
 
-export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
+export function MobileSidebar({ open, onOpenChange, allowedHrefs }: MobileSidebarProps) {
   const t = useTranslations("Common")
 
   return (
@@ -39,10 +40,10 @@ export function MobileSidebar({ open, onOpenChange }: MobileSidebarProps) {
           </Link>
         </SheetHeader>
         <div className="flex-1 overflow-y-auto py-2">
-          <NavList items={mainNav} onNavigate={() => onOpenChange(false)} />
+          <NavList items={filterNav(mainNav, allowedHrefs)} onNavigate={() => onOpenChange(false)} />
         </div>
         <div className="border-t border-border py-2">
-          <NavList items={footerNav} onNavigate={() => onOpenChange(false)} />
+          <NavList items={filterNav(footerNav, allowedHrefs)} onNavigate={() => onOpenChange(false)} />
         </div>
       </SheetContent>
     </Sheet>

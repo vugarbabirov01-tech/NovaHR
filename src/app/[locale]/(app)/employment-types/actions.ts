@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -26,6 +28,7 @@ function revalidateEmploymentTypes() {
 export async function createEmploymentTypeAction(
   input: unknown
 ): Promise<MasterDataActionResult<EmploymentType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = employmentTypeInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -44,6 +47,7 @@ export async function updateEmploymentTypeAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<EmploymentType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = employmentTypeInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -60,6 +64,7 @@ export async function updateEmploymentTypeAction(
 }
 
 export async function archiveEmploymentTypeAction(id: string): Promise<MasterDataActionResult<EmploymentType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let employmentType: EmploymentType
@@ -73,6 +78,7 @@ export async function archiveEmploymentTypeAction(id: string): Promise<MasterDat
 }
 
 export async function restoreEmploymentTypeAction(id: string): Promise<MasterDataActionResult<EmploymentType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let employmentType: EmploymentType

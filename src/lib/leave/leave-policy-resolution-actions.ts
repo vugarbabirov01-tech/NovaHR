@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import {
   calculateReturnToWork,
   isHoliday,
@@ -25,6 +27,7 @@ export async function resolveAnnualLeaveEntitlementAction(
   profile: EmployeeProfile,
   asOfDate?: string
 ): Promise<AnnualLeaveEntitlementResult> {
+  await requireAccess({ permission: "LEAVE_VIEW" })
   return resolveAnnualLeaveEntitlement(profile, asOfDate ? new Date(asOfDate) : new Date())
 }
 
@@ -32,14 +35,17 @@ export async function resolveLeaveEligibilityAction(
   profile: EmployeeProfile,
   asOfDate?: string
 ): Promise<LeaveEligibilityResult> {
+  await requireAccess({ permission: "LEAVE_VIEW" })
   return resolveLeaveEligibility(profile, asOfDate ? new Date(asOfDate) : new Date())
 }
 
 export async function isWorkingDayAction(date: string, context: WorkingDayContext): Promise<boolean> {
+  await requireAccess({ permission: "LEAVE_VIEW" })
   return isWorkingDay(new Date(date), context)
 }
 
 export async function isHolidayAction(date: string, context: WorkingDayContext): Promise<boolean> {
+  await requireAccess({ permission: "LEAVE_VIEW" })
   return isHoliday(new Date(date), context)
 }
 
@@ -48,5 +54,6 @@ export async function calculateReturnToWorkAction(
   numberOfDays: number,
   context: WorkingDayContext
 ): Promise<ReturnToWorkResult> {
+  await requireAccess({ permission: "LEAVE_VIEW" })
   return calculateReturnToWork(new Date(startDate), numberOfDays, context)
 }

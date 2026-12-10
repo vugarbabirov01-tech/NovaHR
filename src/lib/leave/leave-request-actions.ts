@@ -1,9 +1,15 @@
 "use server"
 
+import {
+  requireAccess,
+  requireEmployeeAccess,
+  requireLeaveRequestAccess,
+  scopeLeaveRequests,
+} from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
-  findLeaveRequestById,
   findLeaveRequestsByEmployee,
   findAllLeaveRequests,
   type LeaveRequest,
@@ -48,18 +54,20 @@ function revalidateLeaveSurfaces() {
  * very much still live: it's how HR retracts an already-approved leave.
  */
 export async function getLeaveRequestsForEmployeeAction(employeeId: string): Promise<LeaveRequest[]> {
+  await requireEmployeeAccess("LEAVE_VIEW", employeeId)
   return findLeaveRequestsByEmployee(employeeId)
 }
 
 export async function getLeaveRequestByIdAction(id: string): Promise<LeaveRequest | null> {
-  return findLeaveRequestById(id)
+  return requireLeaveRequestAccess("LEAVE_VIEW", id)
 }
 
 /** The HR-facing /leave dashboard's read — every request, every employee.
  * Same repository, same LeaveRequest shape as the employee-scoped action
  * above; only the query differs. */
 export async function getAllLeaveRequestsAction(): Promise<LeaveRequest[]> {
-  return findAllLeaveRequests()
+  const { scope } = await requireAccess({ permission: "LEAVE_VIEW" })
+  return scopeLeaveRequests(scope, await findAllLeaveRequests())
 }
 
 export interface PreviewLeaveRequestResult {
@@ -86,6 +94,7 @@ export async function previewLeaveRequestAction(
   companyId?: string | null,
   branchId?: string | null
 ): Promise<PreviewLeaveRequestResult> {
+  await requireEmployeeAccess("LEAVE_VIEW", employeeId)
   const parsed = leaveRequestInputSchema.safeParse({
     employeeId,
     leaveTypeId,
@@ -123,6 +132,7 @@ export async function getLeavePaymentSummaryAction(
   employeeId: string,
   leaveDays: number
 ): Promise<LeavePaymentSummary> {
+  await requireEmployeeAccess("LEAVE_VIEW", employeeId)
   return payrollProvider.getLeavePaymentSummary(employeeId, leaveDays)
 }
 
@@ -152,6 +162,9 @@ export interface SubmitLeaveRequestResult {
  * back an otherwise valid leave), and publishes LeaveRequestApproved.
  */
 export async function submitLeaveRequestAction(formData: FormData): Promise<SubmitLeaveRequestResult> {
+  const submittedEmployeeId = formData.get("employeeId")
+  if (typeof submittedEmployeeId !== "string") return { success: false, error: "Invalid input." }
+  await requireEmployeeAccess("LEAVE_CREATE", submittedEmployeeId)
   const rawNumberOfDays = formData.get("numberOfDays")
   const rawLeavePeriodStartYear = formData.get("leavePeriodStartYear")
   const parsed = leaveRequestInputSchema.safeParse({
@@ -272,6 +285,7 @@ export interface LeaveRequestDecisionActionResult {
  * deleted on the chance one surfaces again.
  */
 export async function approveLeaveRequestAction(leaveRequestId: string): Promise<LeaveRequestDecisionActionResult> {
+  await requireLeaveRequestAccess("LEAVE_CREATE", leaveRequestId)
   try {
     const { leaveRequest } = await approveLeaveRequest(leaveRequestId)
     await recordLeaveAudit({
@@ -300,6 +314,7 @@ export async function rejectLeaveRequestAction(
   leaveRequestId: string,
   reason?: string
 ): Promise<LeaveRequestDecisionActionResult> {
+  await requireLeaveRequestAccess("LEAVE_CREATE", leaveRequestId)
   try {
     const { leaveRequest } = await rejectLeaveRequest(leaveRequestId, reason)
     await recordLeaveAudit({
@@ -333,6 +348,7 @@ export async function cancelLeaveRequestAction(
   leaveRequestId: string,
   reason?: string
 ): Promise<LeaveRequestDecisionActionResult> {
+  await requireLeaveRequestAccess("LEAVE_CANCEL", leaveRequestId)
   try {
     const { leaveRequest } = await cancelLeaveRequest(leaveRequestId, reason)
     await eventBus.publish({

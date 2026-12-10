@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -24,6 +26,7 @@ function revalidateGrades() {
 }
 
 export async function createGradeAction(input: unknown): Promise<MasterDataActionResult<Grade>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = gradeInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -39,6 +42,7 @@ export async function createGradeAction(input: unknown): Promise<MasterDataActio
 }
 
 export async function updateGradeAction(id: string, input: unknown): Promise<MasterDataActionResult<Grade>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = gradeInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -55,6 +59,7 @@ export async function updateGradeAction(id: string, input: unknown): Promise<Mas
 }
 
 export async function archiveGradeAction(id: string): Promise<MasterDataActionResult<Grade>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let grade: Grade
@@ -68,6 +73,7 @@ export async function archiveGradeAction(id: string): Promise<MasterDataActionRe
 }
 
 export async function restoreGradeAction(id: string): Promise<MasterDataActionResult<Grade>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let grade: Grade

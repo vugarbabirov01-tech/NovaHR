@@ -2371,6 +2371,8 @@
     }
   },
   "Auth": {
+    "noAccessTitle": "You do not have access to this page",
+    "noAccessText": "Your account has not been granted access to this section. Contact your administrator if you need it.",
     "loginTitle": "Sign in to Nova HRMS",
     "loginSubtitle": "Enter your e-mail and password.",
     "email": "E-mail",

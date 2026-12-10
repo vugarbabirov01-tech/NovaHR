@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import { findEmployeeByFin, updateEmployee } from "@/repositories/employee-repository"
@@ -37,6 +39,7 @@ function findDuplicateFins(rows: SalaryImportInputRow[]): Set<string> {
 export async function previewSalaryImportAction(
   rows: SalaryImportInputRow[]
 ): Promise<SalaryImportPreviewResult> {
+  await requireAccess({ permission: "PAYROLL_EDIT", wholeOrganization: true })
   const duplicateFins = findDuplicateFins(rows)
   const previewRows: SalaryImportPreviewRow[] = []
 
@@ -122,6 +125,7 @@ function revalidateSalaryImport() {
  * reported as not-found here rather than silently skipped.
  */
 export async function commitSalaryImportAction(rows: SalaryImportInputRow[]): Promise<SalaryImportCommitResult> {
+  await requireAccess({ permission: "PAYROLL_EDIT", wholeOrganization: true })
   const duplicateFins = findDuplicateFins(rows)
   const failedRows: SalaryImportPreviewRow[] = []
   let updated = 0

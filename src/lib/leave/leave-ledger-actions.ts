@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import {
   createLeaveLedgerEntry as createLeaveLedgerEntryRepo,
   type LeaveLedgerEntry,
@@ -21,6 +23,7 @@ import type { MasterDataActionResult } from "@/lib/actions/master-data-result"
 export async function recordLeaveLedgerEntryAction(
   input: unknown
 ): Promise<MasterDataActionResult<LeaveLedgerEntry>> {
+  await requireAccess({ permission: "LEAVE_CREATE" })
   const parsed = leaveLedgerEntryInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }

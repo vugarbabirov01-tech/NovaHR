@@ -1,4 +1,6 @@
 ﻿import type { Metadata } from "next"
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import { TrendingUp } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PerformancePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/performance"])
 
   const t = await getTranslations("Pages.performance")
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 
+import { AccessDeniedError, requireDocumentAccess } from "@/lib/auth/access"
 import { getSession } from "@/lib/auth/session"
 import { getDocumentById } from "@/lib/documents/document-service"
 import { documentStorageProvider } from "@/lib/integrations/document-storage-provider"
@@ -22,6 +23,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const document = await getDocumentById(id)
   if (!document) {
     return NextResponse.json({ error: "Document not found." }, { status: 404 })
+  }
+
+  // Same answer for "not allowed" as for "does not exist".
+  try {
+    await requireDocumentAccess(document.entityType, document.entityId, false)
+  } catch (error) {
+    if (error instanceof AccessDeniedError) return NextResponse.json({ error: "Document not found." }, { status: 404 })
+    throw error
   }
 
   const data = await documentStorageProvider.retrieve(document.storageKey)

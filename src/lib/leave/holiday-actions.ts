@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -27,6 +29,7 @@ function toRepoInput(parsed: ReturnType<typeof holidayInputSchema.parse>): Holid
 }
 
 export async function createHolidayAction(input: unknown): Promise<MasterDataActionResult<Holiday>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = holidayInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -51,6 +54,7 @@ export async function updateHolidayAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<Holiday>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = holidayInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -73,6 +77,7 @@ export async function updateHolidayAction(
 }
 
 export async function archiveHolidayAction(id: string): Promise<MasterDataActionResult<Holiday>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let holiday: Holiday
@@ -92,6 +97,7 @@ export async function archiveHolidayAction(id: string): Promise<MasterDataAction
 }
 
 export async function restoreHolidayAction(id: string): Promise<MasterDataActionResult<Holiday>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let holiday: Holiday

@@ -5,6 +5,7 @@ import { findActiveDepartments } from "@/repositories/department-repository"
 import { findActivePositions } from "@/repositories/position-repository"
 import { getFullLegalName } from "@/lib/employees"
 import { normalizeSearchText, tokenize } from "@/lib/global-search/normalize"
+import { filterEmployeesByScope, type AccessScope } from "@/lib/auth/access-scope"
 import type { EmployeeProfile } from "@/types/employee-profile"
 import type {
   GlobalSearchCategoryResult,
@@ -154,11 +155,11 @@ function toCategoryResult(
  * call (no parallel data store) and filters in memory, exactly like every
  * one of those pages already does with its own full table.
  */
-export async function runGlobalSearch(query: string): Promise<GlobalSearchResponse> {
+export async function runGlobalSearch(query: string, scope: AccessScope): Promise<GlobalSearchResponse> {
   const tokens = tokenize(query)
   if (tokens.length === 0) return { query, categories: [] }
 
-  const [employees, companies, branches, departments, positions] = await Promise.all([
+  const [allEmployees, companies, branches, departments, positions] = await Promise.all([
     findAllEmployees(),
     findActiveCompanies(),
     findActiveBranches(),
@@ -166,12 +167,17 @@ export async function runGlobalSearch(query: string): Promise<GlobalSearchRespon
     findActivePositions(),
   ])
 
+  const employees = filterEmployeesByScope(scope, allEmployees)
+  // Master data (companies, branches, ...) is organisation structure, not
+  // personal data, but a branch-scoped user only needs their own branches.
+  const sees = (id: string) => scope.all || scope.branchIds.includes(id)
+
   const categories = [
     toCategoryResult("employees", searchEmployees(employees, tokens), `/employees?search=${encodeURIComponent(query)}`),
-    toCategoryResult("companies", searchCompanies(companies, tokens), "/companies"),
-    toCategoryResult("branches", searchBranches(branches, tokens), "/branches"),
-    toCategoryResult("departments", searchDepartments(departments, tokens), "/departments"),
-    toCategoryResult("positions", searchPositions(positions, tokens), "/positions"),
+    scope.all ? toCategoryResult("companies", searchCompanies(companies, tokens), "/companies") : null,
+    toCategoryResult("branches", searchBranches(branches.filter((b) => sees(b.id)), tokens), scope.all ? "/branches" : undefined),
+    scope.all ? toCategoryResult("departments", searchDepartments(departments, tokens), "/departments") : null,
+    scope.all ? toCategoryResult("positions", searchPositions(positions, tokens), "/positions") : null,
     // No "show all" — there's no page listing every distinct work location.
     toCategoryResult("workLocations", searchWorkLocations(employees, tokens)),
   ].filter((result): result is GlobalSearchCategoryResult => result !== null)

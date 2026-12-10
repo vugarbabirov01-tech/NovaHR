@@ -1,3 +1,6 @@
+import { requirePageAccess, resolveScope } from "@/lib/auth/access"
+import { filterEmployeesByScope } from "@/lib/auth/access-scope"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import type { Metadata } from "next"
 import { CalendarDays, CalendarMinus, CalendarPlus, CheckCircle2, Users } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -49,6 +52,8 @@ function initials(firstName: string, lastName: string): string {
 export default async function LeavePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  const { session, scope } = await requirePageAccess(locale, ROUTE_RULES["/leave"])
+  const canCreateLeave = (await resolveScope(session, "LEAVE_CREATE")).granted
 
   const t = await getTranslations("Pages.leave")
   const tDashboard = await getTranslations("Leave.dashboard")
@@ -102,7 +107,7 @@ export default async function LeavePage({ params }: Props) {
   // change (submission validation itself is unchanged). finCode (not
   // department) travels with each option — department is no longer a
   // search field or a displayed hint in the Employee step's picker.
-  const employeeOptions = (await findAllEmployees())
+  const employeeOptions = filterEmployeesByScope(scope, await findAllEmployees())
     .filter((employee) => employee.employmentStatus !== "terminated")
     .map((employee) => ({
       id: employee.id,
@@ -114,7 +119,7 @@ export default async function LeavePage({ params }: Props) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <PageTitle title={t("title")} description={t("description")} />
-        <NewLeaveRequestButton employeeOptions={employeeOptions} leaveTypes={leaveTypes} />
+        {canCreateLeave ? <NewLeaveRequestButton employeeOptions={employeeOptions} leaveTypes={leaveTypes} /> : null}
       </div>
 
       {/* Company-wide HR KPIs only — never an individual employee's

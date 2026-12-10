@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import { executeReport } from "@/lib/reports/report-execution-service"
@@ -34,6 +36,7 @@ function revalidateReports() {
 }
 
 export async function previewReportAction(input: unknown): Promise<MasterDataActionResult<ReportPreviewResult>> {
+  await requireAccess({ permission: "REPORTS_VIEW", wholeOrganization: true })
   const parsed = reportPreviewInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -57,6 +60,7 @@ export async function previewReportAction(input: unknown): Promise<MasterDataAct
 }
 
 export async function createReportAction(input: unknown): Promise<MasterDataActionResult<ReportDefinition>> {
+  await requireAccess({ permission: "REPORTS_CREATE", wholeOrganization: true })
   const parsed = reportDefinitionInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -85,6 +89,7 @@ export async function updateReportAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<ReportDefinition>> {
+  await requireAccess({ permission: "REPORTS_EDIT", wholeOrganization: true })
   const parsed = reportDefinitionInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -113,6 +118,7 @@ export async function updateReportAction(
 }
 
 export async function deleteReportAction(id: string): Promise<MasterDataActionResult<null>> {
+  await requireAccess({ permission: "REPORTS_DELETE", wholeOrganization: true })
   if (!id) return { success: false, error: "Invalid id." }
   try {
     await deleteReportDefinition(id)
@@ -128,6 +134,7 @@ export async function exportReportAction(
   locale: string,
   reportName: string
 ): Promise<MasterDataActionResult<BuiltReportExportFile>> {
+  await requireAccess({ permission: "REPORTS_EXPORT", wholeOrganization: true })
   const parsed = reportPreviewInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }

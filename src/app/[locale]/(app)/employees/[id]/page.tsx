@@ -3,7 +3,8 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { ProfileView } from "@/components/employees/profile/profile-view"
-import { findAllEmployees, findEmployeeById } from "@/repositories/employee-repository"
+import { findAllEmployees } from "@/repositories/employee-repository"
+import { findEmployeeInScope, loadEmployeeForPage, profileForViewer } from "@/lib/auth/access"
 import { findAllBranches } from "@/repositories/branch-repository"
 import { findEmployeeGroupById } from "@/repositories/employee-group-repository"
 import { getFullName, toBranchesById } from "@/lib/employees"
@@ -28,7 +29,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params
-  const employee = await findEmployeeById(id)
+  const employee = await findEmployeeInScope("EMPLOYEES_VIEW", id)
   const common = await getTranslations({ locale, namespace: "Common" })
 
   if (!employee) return { title: common("appName") }
@@ -41,8 +42,9 @@ export default async function EmployeeProfilePage({ params, searchParams }: Prop
   const { returnTo } = await searchParams
   setRequestLocale(locale)
 
-  const employee = await findEmployeeById(id)
-  if (!employee) notFound()
+  const { profile: scopedProfile, access } = await loadEmployeeForPage(locale, { permission: "EMPLOYEES_VIEW" }, id)
+  if (!scopedProfile) notFound()
+  const employee = profileForViewer(access.session, scopedProfile)
 
   const workStatusContext = await loadWorkStatusContext()
   const workStatus = resolveWorkStatus(employee.id, workStatusContext)

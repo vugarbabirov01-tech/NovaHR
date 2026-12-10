@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { PageTitle } from "@/components/common/page-title"
 import { TerminationPageContent } from "@/components/employees/termination/termination-page-content"
-import { findEmployeeById } from "@/repositories/employee-repository"
+import { loadEmployeeForPage } from "@/lib/auth/access"
 
 type Props = {
   params: Promise<{ locale: string; id: string }>
@@ -22,7 +22,7 @@ export default async function EmployeeTerminationPage({ params }: Props) {
   const { locale, id } = await params
   setRequestLocale(locale)
 
-  const profile = await findEmployeeById(id)
+  const { profile } = await loadEmployeeForPage(locale, { permission: "EMPLOYEES_EDIT" }, id)
   if (!profile) notFound()
 
   const t = await getTranslations("Employees.termination")

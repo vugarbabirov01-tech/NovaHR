@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -27,6 +29,7 @@ function revalidatePositions() {
 }
 
 export async function createPositionAction(input: unknown): Promise<MasterDataActionResult<Position>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = positionInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -42,6 +45,7 @@ export async function createPositionAction(input: unknown): Promise<MasterDataAc
 }
 
 export async function updatePositionAction(id: string, input: unknown): Promise<MasterDataActionResult<Position>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = positionInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -58,6 +62,7 @@ export async function updatePositionAction(id: string, input: unknown): Promise<
 }
 
 export async function archivePositionAction(id: string): Promise<MasterDataActionResult<Position>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let position: Position
@@ -71,6 +76,7 @@ export async function archivePositionAction(id: string): Promise<MasterDataActio
 }
 
 export async function restorePositionAction(id: string): Promise<MasterDataActionResult<Position>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let position: Position
@@ -98,6 +104,7 @@ export interface DeletePositionResult {
  * records pointing at a position that no longer exists.
  */
 export async function deletePositionAction(id: string): Promise<DeletePositionResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "not-found" }
 

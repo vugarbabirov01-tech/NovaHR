@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import {
   createWorkflowDefinitionWithDraftVersion,
   getWorkflowVersionDetail,
@@ -51,6 +53,7 @@ const createDefinitionSchema = approvalWorkflowDefinitionInputSchema.extend({
 export async function createWorkflowDefinitionAction(
   input: unknown
 ): Promise<MasterDataActionResult<WorkflowDefinitionWithVersion>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = createDefinitionSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -66,6 +69,7 @@ export async function createWorkflowDefinitionAction(
 export async function listWorkflowDefinitionsAction(
   entityType?: string
 ): Promise<MasterDataActionResult<ApprovalWorkflowDefinition[]>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   try {
     const data = entityType
       ? await findActiveWorkflowDefinitionsByEntityType(entityType)
@@ -81,6 +85,7 @@ export async function updateWorkflowDefinitionMetadataAction(
   input: unknown,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalWorkflowDefinition>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(definitionId)
   const parsed = approvalWorkflowDefinitionUpdateSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -97,6 +102,7 @@ export async function updateWorkflowDefinitionMetadataAction(
 export async function getWorkflowVersionDetailAction(
   versionId: string
 ): Promise<MasterDataActionResult<WorkflowVersionDetail>> {
+  await requireAccess({ permission: "ORGANIZATION_VIEW", wholeOrganization: true })
   const parsedId = idSchema.safeParse(versionId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -112,6 +118,7 @@ export async function replaceDraftStepsAction(
   steps: unknown,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalStepDefinition[]>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(versionId)
   const parsed = approvalStepDefinitionListSchema.safeParse(steps)
   if (!parsedId.success || !parsed.success) {
@@ -131,6 +138,7 @@ export async function createDraftStepAction(
   step: unknown,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalStepDefinition>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(versionId)
   const parsed = approvalStepDefinitionInputSchema.safeParse(step)
   if (!parsedId.success || !parsed.success) {
@@ -150,6 +158,7 @@ export async function updateDraftStepAction(
   step: unknown,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalStepDefinition>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedStepId = idSchema.safeParse(stepId)
   const parsedVersionId = idSchema.safeParse(versionId)
   const parsed = approvalStepDefinitionInputSchema.safeParse(step)
@@ -169,6 +178,7 @@ export async function deleteDraftStepAction(
   versionId: string,
   actor: string
 ): Promise<MasterDataActionResult<null>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedStepId = idSchema.safeParse(stepId)
   const parsedVersionId = idSchema.safeParse(versionId)
   if (!parsedStepId.success || !parsedVersionId.success) {
@@ -186,6 +196,7 @@ export async function updateWorkflowVersionCanvasMetadataAction(
   versionId: string,
   canvasMetadata: unknown
 ): Promise<MasterDataActionResult<null>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(versionId)
   const parsed = approvalWorkflowCanvasMetadataSchema.safeParse(canvasMetadata)
   if (!parsedId.success || !parsed.success) {
@@ -203,6 +214,7 @@ export async function publishWorkflowVersionAction(
   versionId: string,
   publishedBy: string
 ): Promise<MasterDataActionResult<WorkflowVersionDetail["version"]>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(versionId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -217,6 +229,7 @@ export async function cloneVersionAsNewDraftAction(
   sourceVersionId: string,
   createdBy: string
 ): Promise<MasterDataActionResult<WorkflowVersionDetail>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(sourceVersionId)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -231,6 +244,7 @@ export async function cloneWorkflowDefinitionAsTemplateAction(
   sourceDefinitionId: string,
   input: unknown
 ): Promise<MasterDataActionResult<WorkflowVersionDetail>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(sourceDefinitionId)
   const parsed = approvalWorkflowDefinitionCloneSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -253,6 +267,7 @@ export async function archiveWorkflowDefinitionAction(
   id: string,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalWorkflowDefinition>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {
@@ -267,6 +282,7 @@ export async function restoreWorkflowDefinitionAction(
   id: string,
   actor: string
 ): Promise<MasterDataActionResult<ApprovalWorkflowDefinition>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   try {

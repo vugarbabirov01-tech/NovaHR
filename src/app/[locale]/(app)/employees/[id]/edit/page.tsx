@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { PageTitle } from "@/components/common/page-title"
 import { EmployeeEditForm } from "@/components/employees/edit/employee-edit-form"
-import { findEmployeeById } from "@/repositories/employee-repository"
+import { loadEmployeeForPage } from "@/lib/auth/access"
 import { getWizardMasterData } from "@/lib/wizard-master-data"
 import { includeEmployeesCurrentArchivedAssignments, profileToWizardData } from "@/lib/employee-wizard-mapper"
 
@@ -43,7 +43,7 @@ export default async function EditEmployeePage({ params, searchParams }: Props) 
   // could supply (an open-redirect vector otherwise).
   const backHref = returnTo && returnTo.startsWith("/employees") ? returnTo : "/employees"
 
-  const [profileResult, activeMasterData] = await Promise.all([findEmployeeById(id), getWizardMasterData()])
+  const [profileResult, activeMasterData] = await Promise.all([loadEmployeeForPage(locale, { permission: "EMPLOYEES_EDIT" }, id).then((r) => r.profile), getWizardMasterData()])
   if (!profileResult) notFound()
   const profile = profileResult
 

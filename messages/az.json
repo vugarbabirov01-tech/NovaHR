@@ -2371,6 +2371,8 @@
     }
   },
   "Auth": {
+    "noAccessTitle": "Bu səhifəyə icazəniz yoxdur",
+    "noAccessText": "Hesabınıza bu bölmə üçün icazə verilməyib. Lazımdırsa, sistem inzibatçısına müraciət edin.",
     "loginTitle": "Nova HRMS-ə giriş",
     "loginSubtitle": "E-poçt və parolunuzu daxil edin.",
     "email": "E-poçt",

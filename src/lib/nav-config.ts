@@ -51,6 +51,16 @@ export const mainNav: NavItem[] = [
   { titleKey: "reports", href: "/reports", icon: BarChart3 },
 ]
 
+/** Keeps only the items (and group children) whose href the user may open. */
+export function filterNav(items: NavItem[], allowedHrefs: readonly string[]): NavItem[] {
+  const allowed = new Set(allowedHrefs)
+  return items.flatMap((item) => {
+    if (!item.children) return allowed.has(item.href) ? [item] : []
+    const children = item.children.filter((child) => allowed.has(child.href))
+    return children.length > 0 ? [{ ...item, href: children[0].href, children }] : []
+  })
+}
+
 export const footerNav: NavItem[] = [
   { titleKey: "settings", href: "/settings", icon: Settings },
 ]

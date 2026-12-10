@@ -105,6 +105,9 @@ interface EmployeeListClientProps {
   workStatusByEmployeeId: Record<string, WorkStatus>
   /** Employees with a disciplinary penalty in force today. */
   penaltyByEmployeeId: Record<string, ActivePenalty>
+  /** What the signed-in user may do; the server refuses the same actions
+   * regardless — this only keeps buttons they cannot use off the screen. */
+  capabilities: { create: boolean; import: boolean; importSalaries: boolean; experienceReview: boolean; export: boolean }
 }
 
 export function EmployeeListClient({
@@ -112,6 +115,7 @@ export function EmployeeListClient({
   groups,
   workStatusByEmployeeId,
   penaltyByEmployeeId,
+  capabilities,
 }: EmployeeListClientProps) {
   const t = useTranslations("Employees.list")
   const tCommon = useTranslations("Common")
@@ -363,18 +367,25 @@ export function EmployeeListClient({
         <div className="flex flex-wrap items-center gap-2">
           <ViewToggle value={view} onChange={handleViewChange} />
           <div className="mx-1 hidden h-6 w-px bg-border sm:block" />
-          <Link href="/employees/import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-            <Upload className="size-3.5" strokeWidth={1.75} />
-            {t("importEmployees")}
-          </Link>
-          <Link href="/employees/salary-import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-            <Banknote className="size-3.5" strokeWidth={1.75} />
-            {t("importSalaries")}
-          </Link>
-          <Link href="/employees/experience-review" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-            <ClipboardCheck className="size-3.5" strokeWidth={1.75} />
-            {t("experienceReview")}
-          </Link>
+          {capabilities.import ? (
+            <Link href="/employees/import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+              <Upload className="size-3.5" strokeWidth={1.75} />
+              {t("importEmployees")}
+            </Link>
+          ) : null}
+          {capabilities.importSalaries ? (
+            <Link href="/employees/salary-import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+              <Banknote className="size-3.5" strokeWidth={1.75} />
+              {t("importSalaries")}
+            </Link>
+          ) : null}
+          {capabilities.experienceReview ? (
+            <Link href="/employees/experience-review" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+              <ClipboardCheck className="size-3.5" strokeWidth={1.75} />
+              {t("experienceReview")}
+            </Link>
+          ) : null}
+          {capabilities.export ? (
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
               <Download className="size-3.5" strokeWidth={1.75} />
@@ -395,10 +406,13 @@ export function EmployeeListClient({
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Link href="/employees/new" className={cn(buttonVariants({ size: "sm" }))}>
-            <Plus className="size-3.5" strokeWidth={1.75} />
-            {t("addEmployee")}
-          </Link>
+          ) : null}
+          {capabilities.create ? (
+            <Link href="/employees/new" className={cn(buttonVariants({ size: "sm" }))}>
+              <Plus className="size-3.5" strokeWidth={1.75} />
+              {t("addEmployee")}
+            </Link>
+          ) : null}
         </div>
       </div>
 

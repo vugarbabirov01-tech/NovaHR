@@ -1,5 +1,7 @@
 "use server"
 
+import { requireEmployeeAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -56,10 +58,12 @@ async function run(employeeId: string, input: WorkBookReviewInput, save: boolean
 }
 
 export async function previewWorkBookReviewAction(employeeId: string, input: WorkBookReviewInput) {
+  await requireEmployeeAccess("EMPLOYEES_EDIT", employeeId)
   return run(employeeId, input, false)
 }
 
 export async function saveWorkBookReviewAction(employeeId: string, input: WorkBookReviewInput) {
+  await requireEmployeeAccess("EMPLOYEES_EDIT", employeeId)
   const result = await run(employeeId, input, true)
   if (result.success) {
     try {

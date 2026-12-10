@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -24,6 +26,7 @@ function revalidateWorkSchedules() {
 }
 
 export async function createWorkScheduleAction(input: unknown): Promise<MasterDataActionResult<WorkSchedule>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = workScheduleInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -42,6 +45,7 @@ export async function updateWorkScheduleAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<WorkSchedule>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = workScheduleInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -58,6 +62,7 @@ export async function updateWorkScheduleAction(
 }
 
 export async function archiveWorkScheduleAction(id: string): Promise<MasterDataActionResult<WorkSchedule>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let schedule: WorkSchedule
@@ -71,6 +76,7 @@ export async function archiveWorkScheduleAction(id: string): Promise<MasterDataA
 }
 
 export async function restoreWorkScheduleAction(id: string): Promise<MasterDataActionResult<WorkSchedule>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let schedule: WorkSchedule

@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -24,6 +26,7 @@ function revalidateLeaveTypes() {
 }
 
 export async function createLeaveTypeAction(input: unknown): Promise<MasterDataActionResult<LeaveType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = leaveTypeInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -48,6 +51,7 @@ export async function updateLeaveTypeAction(
   id: string,
   input: unknown
 ): Promise<MasterDataActionResult<LeaveType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = leaveTypeInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -70,6 +74,7 @@ export async function updateLeaveTypeAction(
 }
 
 export async function archiveLeaveTypeAction(id: string): Promise<MasterDataActionResult<LeaveType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let leaveType: LeaveType
@@ -89,6 +94,7 @@ export async function archiveLeaveTypeAction(id: string): Promise<MasterDataActi
 }
 
 export async function restoreLeaveTypeAction(id: string): Promise<MasterDataActionResult<LeaveType>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let leaveType: LeaveType

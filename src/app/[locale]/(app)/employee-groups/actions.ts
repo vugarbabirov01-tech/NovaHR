@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -31,6 +33,7 @@ function revalidateGroups() {
 
 /** Creates a group, or updates the one named by `id`. */
 export async function saveEmployeeGroupAction(input: unknown, id?: string): Promise<EmployeeGroupActionResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = employeeGroupInputSchema.safeParse(input)
   if (!parsed.success || (id !== undefined && !idSchema.safeParse(id).success)) {
     return { success: false, error: "invalid" }
@@ -49,6 +52,7 @@ export async function saveEmployeeGroupAction(input: unknown, id?: string): Prom
 }
 
 export async function setEmployeeGroupActiveAction(id: string, active: boolean): Promise<EmployeeGroupActionResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   if (!idSchema.safeParse(id).success) return { success: false, error: "not-found" }
   try {
     await setEmployeeGroupActive(id, active)
@@ -61,6 +65,7 @@ export async function setEmployeeGroupActiveAction(id: string, active: boolean):
 
 /** Blocked while any employee, in any status, still belongs to the group. */
 export async function deleteEmployeeGroupAction(id: string): Promise<EmployeeGroupActionResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   if (!idSchema.safeParse(id).success) return { success: false, error: "not-found" }
   try {
     if (!(await findEmployeeGroupById(id))) return { success: false, error: "not-found" }

@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -27,6 +29,7 @@ function revalidateBranches() {
 }
 
 export async function createBranchAction(input: unknown): Promise<MasterDataActionResult<Branch>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = branchInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -42,6 +45,7 @@ export async function createBranchAction(input: unknown): Promise<MasterDataActi
 }
 
 export async function updateBranchAction(id: string, input: unknown): Promise<MasterDataActionResult<Branch>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = branchInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -58,6 +62,7 @@ export async function updateBranchAction(id: string, input: unknown): Promise<Ma
 }
 
 export async function archiveBranchAction(id: string): Promise<MasterDataActionResult<Branch>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let branch: Branch
@@ -71,6 +76,7 @@ export async function archiveBranchAction(id: string): Promise<MasterDataActionR
 }
 
 export async function restoreBranchAction(id: string): Promise<MasterDataActionResult<Branch>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let branch: Branch
@@ -98,6 +104,7 @@ export interface DeleteBranchResult {
  * surfaced as the generic "unknown" error below if it ever fires.
  */
 export async function deleteBranchAction(id: string): Promise<DeleteBranchResult> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "not-found" }
 

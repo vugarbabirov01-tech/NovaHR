@@ -1,3 +1,5 @@
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Banknote, PlusCircle, Users, Wallet } from "lucide-react"
@@ -64,6 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PayrollPage({ params, searchParams }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/payroll"])
 
   const query = await searchParams
   const { year, month } = parsePeriod(query)

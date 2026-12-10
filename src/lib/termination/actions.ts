@@ -1,5 +1,7 @@
 "use server"
 
+import { requireEmployeeAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import { findEmployeeById, updateEmployee } from "@/repositories/employee-repository"
@@ -33,10 +35,12 @@ function computeChecklistCompletionPercent(checklist: OffboardingChecklistState)
  * the relevant provider, the only entry points anything outside those
  * integration modules ever calls. */
 export async function getAssignedAssetsAction(employeeId: string): Promise<AssetAssignment[]> {
+  await requireEmployeeAccess("EMPLOYEES_VIEW", employeeId)
   return assetProvider.getAssignedAssets(employeeId)
 }
 
 export async function getLeaveBalanceAction(employeeId: string): Promise<LeaveBalanceSummary | null> {
+  await requireEmployeeAccess("EMPLOYEES_VIEW", employeeId)
   return leaveProvider.getLeaveBalance(employeeId)
 }
 
@@ -44,6 +48,7 @@ export async function getFinalSettlementSummaryAction(
   employeeId: string,
   context: { unusedLeaveDays: number; outstandingAssetCount: number }
 ): Promise<PayrollSettlementItem[]> {
+  await requireEmployeeAccess("EMPLOYEES_VIEW", employeeId)
   return payrollProvider.getFinalSettlementSummary(employeeId, context)
 }
 
@@ -74,6 +79,7 @@ export async function terminateEmployeeAction(
   employeeId: string,
   payload: TerminateEmployeePayload
 ): Promise<TerminateEmployeeResult> {
+  await requireEmployeeAccess("EMPLOYEES_EDIT", employeeId)
   const profile = await findEmployeeById(employeeId)
   if (!profile) {
     return { success: false, error: "not-found" }

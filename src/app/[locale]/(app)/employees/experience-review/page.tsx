@@ -1,3 +1,4 @@
+import { requirePageAccess } from "@/lib/auth/access"
 import type { Metadata } from "next"
 import { ArrowLeft } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -41,6 +42,7 @@ function leaveEffect(profile: EmployeeProfile) {
 export default async function ExperienceReviewPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  await requirePageAccess(locale, { permission: "EMPLOYEES_EDIT", wholeOrganization: true })
   const t = await getTranslations("Employees.experienceReview")
   const tExperience = await getTranslations("Employees.profile.experience")
   const tLabour = await getTranslations("Employees.profile.labourLaw")

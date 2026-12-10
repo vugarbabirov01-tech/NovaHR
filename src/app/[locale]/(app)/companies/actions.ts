@@ -1,5 +1,7 @@
 "use server"
 
+import { requireAccess } from "@/lib/auth/access"
+
 import { revalidatePath } from "next/cache"
 
 import {
@@ -25,6 +27,7 @@ function revalidateCompanies() {
 }
 
 export async function createCompanyAction(input: unknown): Promise<MasterDataActionResult<Company>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsed = companyInputSchema.safeParse(input)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input." }
@@ -40,6 +43,7 @@ export async function createCompanyAction(input: unknown): Promise<MasterDataAct
 }
 
 export async function updateCompanyAction(id: string, input: unknown): Promise<MasterDataActionResult<Company>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   const parsed = companyInputSchema.safeParse(input)
   if (!parsedId.success || !parsed.success) {
@@ -56,6 +60,7 @@ export async function updateCompanyAction(id: string, input: unknown): Promise<M
 }
 
 export async function archiveCompanyAction(id: string): Promise<MasterDataActionResult<Company>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let company: Company
@@ -69,6 +74,7 @@ export async function archiveCompanyAction(id: string): Promise<MasterDataAction
 }
 
 export async function restoreCompanyAction(id: string): Promise<MasterDataActionResult<Company>> {
+  await requireAccess({ permission: "ORGANIZATION_EDIT", wholeOrganization: true })
   const parsedId = idSchema.safeParse(id)
   if (!parsedId.success) return { success: false, error: "Invalid id." }
   let company: Company

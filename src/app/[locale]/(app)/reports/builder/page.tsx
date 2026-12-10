@@ -1,3 +1,5 @@
+import { requirePageAccess } from "@/lib/auth/access"
+import { ROUTE_RULES } from "@/lib/auth/access-scope"
 import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
@@ -21,6 +23,7 @@ export default async function NewReportPage({ params, searchParams }: Props) {
   const { locale } = await params
   const { template: templateId } = await searchParams
   setRequestLocale(locale)
+  await requirePageAccess(locale, ROUTE_RULES["/reports"])
 
   // An unknown template id just opens an empty builder — never an error page.
   const template = templateId ? findReportTemplate(templateId) : undefined
