@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/common/empty-state"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { buildDurationFormatter } from "@/lib/reports/analytics-format"
+import { cn } from "@/lib/utils"
 import { formatReportDate } from "@/lib/reports/format-date"
 import { getEnumMessagePath, getReportFieldDefinition } from "@/lib/reports/field-registry"
 import type { ReportColumn, ReportRow } from "@/types/reports"
@@ -58,6 +59,13 @@ export function ReportPreviewTable({
 
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize))
 
+  // Numbers, dates and durations stay on one line; names and positions may
+  // wrap, so that the columns fit the page instead of running off it.
+  function keepsOnOneLine(column: ReportColumn) {
+    const definition = getReportFieldDefinition(column)
+    return definition?.type === "number" || definition?.type === "date"
+  }
+
   function renderCell(row: ReportRow, column: ReportColumn) {
     const value = row[column]
     if (value === null || value === undefined || value === "") return <span className="text-muted-foreground">—</span>
@@ -96,7 +104,7 @@ export function ReportPreviewTable({
             <TableHeader className="bg-muted/50">
               <TableRow className="hover:bg-transparent">
                 {columns.map((column) => (
-                  <TableHead key={column} className="h-10 px-4 text-xs font-medium whitespace-nowrap text-muted-foreground uppercase tracking-wide">
+                  <TableHead key={column} className="h-10 px-3 py-2 text-xs font-medium whitespace-normal text-muted-foreground uppercase tracking-wide">
                     {tFields(column)}
                   </TableHead>
                 ))}
@@ -106,7 +114,7 @@ export function ReportPreviewTable({
               {rows.map((row, index) => (
                 <TableRow key={index}>
                   {columns.map((column) => (
-                    <TableCell key={column} className="px-4 py-3 whitespace-nowrap">
+                    <TableCell key={column} className={cn("px-3 py-3", keepsOnOneLine(column) ? "whitespace-nowrap" : "whitespace-normal")}>
                       {renderCell(row, column)}
                     </TableCell>
                   ))}

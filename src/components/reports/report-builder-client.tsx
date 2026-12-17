@@ -147,7 +147,9 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
   // by executeReport regardless of columns/kpis/chartConfig, so the
   // preview always runs — a user who only applies a filter can always
   // see the matching count, with nothing else selected.
-  async function runPreview() {
+  // `pageNumber` is passed in when the page changes and runs in the same tick,
+  // before the new `page` state is visible here.
+  async function runPreview(pageNumber: number = page) {
     const requestId = ++latestRequestId.current
     setIsLoadingPreview(true)
     const result = await previewReportAction({
@@ -156,7 +158,7 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
       filters,
       sortBy,
       sortDirection,
-      page,
+      page: pageNumber,
       pageSize: PAGE_SIZE,
       kpis,
       chartConfig,
@@ -194,6 +196,13 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
     runPreview()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewMode])
+
+  // Simple mode has no effect watching `page` (it only refreshes on request),
+  // so turning a page has to fetch the rows itself.
+  function handleSimplePageChange(next: number) {
+    setPage(next)
+    runPreview(next)
+  }
 
   function handleSortChange(nextSortBy: string | null, nextDirection: "asc" | "desc") {
     setSortBy(nextSortBy)
@@ -339,13 +348,13 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
           sortBy={sortBy}
           sortDirection={sortDirection}
           onSortChange={handleSortChange}
-          onShowReport={runPreview}
+          onShowReport={() => runPreview()}
           isLoading={isLoadingPreview}
           previewRows={previewRows}
           totalCount={totalCount}
           page={page}
           pageSize={PAGE_SIZE}
-          onPageChange={setPage}
+          onPageChange={handleSimplePageChange}
           kpiResults={kpiResults}
           chartResult={chartResult}
         />
@@ -355,7 +364,7 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
         // medium screens use an adaptive 320-340px control column, large
         // screens fix it at 380px since it now also holds KPI/chart
         // parameters.
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(320px,340px)_1fr] lg:grid-cols-[380px_1fr]">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(320px,340px)_minmax(0,1fr)] lg:grid-cols-[380px_minmax(0,1fr)]">
           <div className="flex flex-col gap-6">
             <ReportDataSourceSelect value={dataSource} onChange={requestDataSourceChange} />
             {showNameMatchingNotice ? (
@@ -379,7 +388,7 @@ export function ReportBuilderClient({ locale, initialReport, prefill }: ReportBu
             <ReportChartConfigPanel dataSource={dataSource} chartConfig={chartConfig} onChange={setChartConfig} />
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex min-w-0 flex-col gap-6">
             <ReportKpiCards kpis={kpis} results={kpiResults} isLoading={isLoadingPreview} />
             <ReportChartDisplay chartConfig={chartConfig} result={chartResult} isLoading={isLoadingPreview} />
             <div className="flex flex-col gap-2">
