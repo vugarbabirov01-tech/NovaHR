@@ -1,9 +1,10 @@
 import { calculateAgeFromDateOfBirth, calculateServiceDuration, getFullLegalName } from "@/lib/employees"
 import { companyStart } from "@/lib/experience/work-experience"
+import { asksForTerminated, isTerminated, terminationDetails } from "@/lib/reports/terminated"
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { findAllEmployeeGroups } from "@/repositories/employee-group-repository"
 import type { EmployeeProfile } from "@/types/employee-profile"
-import type { ReportRow } from "@/types/reports"
+import type { ReportFilter, ReportRow } from "@/types/reports"
 
 /**
  * Flattens one EmployeeProfile into the flat row shape the field registry
@@ -26,6 +27,8 @@ function flattenEmployee(profile: EmployeeProfile, groupNames: ReadonlyMap<strin
   // Company information: from the actual start where one is recorded, else the hire date.
   const start = companyStart(profile.employment)
   const actualTenure = start ? calculateServiceDuration(start.date) : null
+
+  const termination = terminationDetails(profile)
 
   return {
     fullName: getFullLegalName(profile.personal),
@@ -51,6 +54,8 @@ function flattenEmployee(profile: EmployeeProfile, groupNames: ReadonlyMap<strin
     employmentType: profile.employment.employmentType ?? "",
     contractType: profile.employment.contractType ?? "",
     employmentStatus: profile.employmentStatus ?? "",
+    terminationDate: termination.date,
+    terminationReason: termination.reason,
     company: profile.employment.company ?? "",
     branch: profile.employment.branch ?? "",
     department: profile.employment.department ?? "",
@@ -66,8 +71,11 @@ function flattenEmployee(profile: EmployeeProfile, groupNames: ReadonlyMap<strin
 }
 
 /** Always reads the live, real Employee table — never cached, never mocked. */
-export async function fetchEmployeeReportRows(): Promise<ReportRow[]> {
+export async function fetchEmployeeReportRows(filters: ReportFilter[] = []): Promise<ReportRow[]> {
   const [profiles, groups] = await Promise.all([findAllEmployees(), findAllEmployeeGroups()])
   const groupNames = new Map(groups.map((group) => [group.id, group.name]))
-  return profiles.map((profile) => flattenEmployee(profile, groupNames))
+  const includeTerminated = asksForTerminated(filters)
+  return profiles
+    .filter((profile) => includeTerminated || !isTerminated(profile))
+    .map((profile) => flattenEmployee(profile, groupNames))
 }

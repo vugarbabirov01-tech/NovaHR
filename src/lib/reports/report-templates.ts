@@ -44,6 +44,20 @@ export const REPORT_TEMPLATES: ReportTemplate[] = [
     chartConfig: null,
   },
   {
+    id: "terminations",
+    category: "employees",
+    dataSource: "EMPLOYEES",
+    columns: ["fullName", "position", "workLocation", "hireDate", "terminationDate", "terminationReason"],
+    filters: [{ field: "employmentStatus", operator: "equals", value: "terminated" }],
+    sortBy: "terminationDate",
+    sortDirection: "desc",
+    kpis: [],
+    chartConfig: {
+      aggregation: "count",
+      groupBy: { field: "terminationDate", bucket: "month", chartType: "bar" },
+    },
+  },
+  {
     id: "headcountByDepartment",
     category: "employees",
     dataSource: "EMPLOYEES",

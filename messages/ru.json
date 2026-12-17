@@ -2148,6 +2148,10 @@
       "positionsOverview": {
         "name": "Обзор должностей",
         "description": "Должности, их отдел и число сотрудников."
+      },
+      "terminations": {
+        "name": "Уволенные",
+        "description": "Кто, когда и почему уволился; график по месяцам."
       }
     },
     "overview": {
@@ -2357,7 +2361,9 @@
       "payrollEmployeeDepartment": "Отдел",
       "payrollEmployeeCompany": "Компания",
       "actualStartDate": "Дата фактического начала",
-      "actualTenureMonths": "Фактический стаж в компании"
+      "actualTenureMonths": "Фактический стаж в компании",
+      "terminationDate": "Дата увольнения",
+      "terminationReason": "Причина увольнения"
     },
     "operators": {
       "thisMonth": "Этот месяц",

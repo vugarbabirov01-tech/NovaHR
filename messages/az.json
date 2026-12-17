@@ -2148,6 +2148,10 @@
       "positionsOverview": {
         "name": "Vəzifələrə baxış",
         "description": "Vəzifələr, aid olduğu şöbə və işçi sayı."
+      },
+      "terminations": {
+        "name": "İşdən çıxanlar",
+        "description": "Kimlərin, nə vaxt və niyə işdən çıxdığı; aylar üzrə qrafik."
       }
     },
     "overview": {
@@ -2357,7 +2361,9 @@
       "payrollEmployeeDepartment": "Şöbə",
       "payrollEmployeeCompany": "Şirkət",
       "actualStartDate": "Faktiki işə başlama tarixi",
-      "actualTenureMonths": "Şirkətdə faktiki staj"
+      "actualTenureMonths": "Şirkətdə faktiki staj",
+      "terminationDate": "İşdən çıxma tarixi",
+      "terminationReason": "İşdən çıxma səbəbi"
     },
     "operators": {
       "thisMonth": "Bu ay",

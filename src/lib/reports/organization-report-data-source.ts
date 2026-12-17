@@ -4,6 +4,7 @@ import { findAllDepartments } from "@/repositories/department-repository"
 import { findAllPositions } from "@/repositories/position-repository"
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { countBy } from "@/lib/employees"
+import { isTerminated } from "@/lib/reports/terminated"
 import type { ReportRow } from "@/types/reports"
 
 /**
@@ -26,7 +27,8 @@ import type { ReportRow } from "@/types/reports"
  */
 
 export async function fetchCompanyReportRows(): Promise<ReportRow[]> {
-  const [companies, employees] = await Promise.all([findAllCompanies(), findAllEmployees()])
+  const [companies, everyone] = await Promise.all([findAllCompanies(), findAllEmployees()])
+  const employees = everyone.filter((employee) => !isTerminated(employee))
   const countByName = countBy(employees, (employee) => employee.employment.company)
   return companies.map((company) => ({
     companyName: company.name,
@@ -36,11 +38,12 @@ export async function fetchCompanyReportRows(): Promise<ReportRow[]> {
 }
 
 export async function fetchBranchReportRows(): Promise<ReportRow[]> {
-  const [branches, companies, employees] = await Promise.all([
+  const [branches, companies, everyone] = await Promise.all([
     findAllBranches(),
     findAllCompanies(),
     findAllEmployees(),
   ])
+  const employees = everyone.filter((employee) => !isTerminated(employee))
   const companyNameById = new Map(companies.map((company) => [company.id, company.name]))
   const countByBranchId: Record<string, number> = {}
   for (const employee of employees) {
@@ -57,7 +60,8 @@ export async function fetchBranchReportRows(): Promise<ReportRow[]> {
 }
 
 export async function fetchDepartmentReportRows(): Promise<ReportRow[]> {
-  const [departments, employees] = await Promise.all([findAllDepartments(), findAllEmployees()])
+  const [departments, everyone] = await Promise.all([findAllDepartments(), findAllEmployees()])
+  const employees = everyone.filter((employee) => !isTerminated(employee))
   const countByName = countBy(employees, (employee) => employee.employment.department)
   return departments.map((department) => ({
     departmentName: department.name,
@@ -67,11 +71,12 @@ export async function fetchDepartmentReportRows(): Promise<ReportRow[]> {
 }
 
 export async function fetchPositionReportRows(): Promise<ReportRow[]> {
-  const [positions, departments, employees] = await Promise.all([
+  const [positions, departments, everyone] = await Promise.all([
     findAllPositions(),
     findAllDepartments(),
     findAllEmployees(),
   ])
+  const employees = everyone.filter((employee) => !isTerminated(employee))
   const departmentNameById = new Map(departments.map((department) => [department.id, department.name]))
   const countByTitle = countBy(employees, (employee) => employee.employment.position)
   return positions.map((position) => ({

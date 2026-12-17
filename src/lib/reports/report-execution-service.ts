@@ -51,7 +51,7 @@ export interface ExecuteReportInput {
  * on `dataSource` anywhere below.
  */
 export async function executeReport(input: ExecuteReportInput): Promise<ReportPreviewResult> {
-  const allRows = await fetchRowsForDataSource(input.dataSource)
+  const allRows = await fetchRowsForDataSource(input.dataSource, input.filters)
   const filtered = applyFilters(allRows, input.filters)
   const sortedAll = sortRows(filtered, input.sortBy, input.sortDirection)
   const sorted =

@@ -2148,6 +2148,10 @@
       "positionsOverview": {
         "name": "Positions overview",
         "description": "Positions, their department and employee count."
+      },
+      "terminations": {
+        "name": "Terminations",
+        "description": "Who left, when and why, with a monthly chart."
       }
     },
     "overview": {
@@ -2357,7 +2361,9 @@
       "payrollEmployeeDepartment": "Department",
       "payrollEmployeeCompany": "Company",
       "actualStartDate": "Actual start date",
-      "actualTenureMonths": "Actual tenure at the company"
+      "actualTenureMonths": "Actual tenure at the company",
+      "terminationDate": "Termination date",
+      "terminationReason": "Termination reason"
     },
     "operators": {
       "thisMonth": "This month",

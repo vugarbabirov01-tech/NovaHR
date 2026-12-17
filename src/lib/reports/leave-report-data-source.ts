@@ -1,6 +1,7 @@
 import { findAllLeaveRequestsForReporting } from "@/repositories/leave-request-repository"
 import { findAllEmployees } from "@/repositories/employee-repository"
 import { getFullName } from "@/lib/employees"
+import { isTerminated } from "@/lib/reports/terminated"
 import type { ReportRow } from "@/types/reports"
 
 /**
@@ -29,6 +30,7 @@ function toIsoDate(value: Date): string {
 export async function fetchLeaveRequestReportRows(): Promise<ReportRow[]> {
   const [requests, employees] = await Promise.all([findAllLeaveRequestsForReporting(), findAllEmployees()])
 
+  const terminatedIds = new Set(employees.filter(isTerminated).map((employee) => employee.id))
   const employeeContextById = new Map(
     employees.map((employee) => [
       employee.id,
@@ -41,7 +43,7 @@ export async function fetchLeaveRequestReportRows(): Promise<ReportRow[]> {
   )
 
   return requests
-    .filter((request) => VISIBLE_LEAVE_TYPE_CODES.has(request.leaveType.code))
+    .filter((request) => VISIBLE_LEAVE_TYPE_CODES.has(request.leaveType.code) && !terminatedIds.has(request.employeeId))
     .map((request) => {
       const context = employeeContextById.get(request.employeeId)
       return {
