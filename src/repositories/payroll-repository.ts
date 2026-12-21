@@ -48,14 +48,20 @@ export function findPayrollRecordById(
   return client.payrollEmployeeRecord.findUnique({ where: { id } })
 }
 
-export function findAdjustmentsByRecordIds(
+/** SQLite takes at most 999 bound parameters per query, and a period can
+ * hold more records than that, so the ids are sent in chunks. */
+const MAX_IDS_PER_QUERY = 900
+
+export async function findAdjustmentsByRecordIds(
   recordIds: string[],
   client: PrismaClientOrTransaction = prisma
 ) {
-  return client.payrollAdjustment.findMany({
-    where: { recordId: { in: recordIds } },
-    orderBy: { createdAt: "asc" },
-  })
+  const chunks: string[][] = []
+  for (let i = 0; i < recordIds.length; i += MAX_IDS_PER_QUERY) chunks.push(recordIds.slice(i, i + MAX_IDS_PER_QUERY))
+  // One chunk at a time: the client may be an interactive transaction.
+  const results = []
+  for (const ids of chunks) results.push(...(await client.payrollAdjustment.findMany({ where: { recordId: { in: ids } } })))
+  return results.sort((x, y) => x.createdAt.getTime() - y.createdAt.getTime())
 }
 
 export function findPayrollPeriodEvents(payrollPeriodId: string, client: PrismaClientOrTransaction = prisma) {

@@ -249,7 +249,7 @@
     "title": "Ближайшие юбилеи стажа",
     "description": "Следующие 60 дней",
     "years": "{years} лет",
-    "daysLeft": "{days, plural, =0 {Сегодня} one {Остался # день} few {Осталось # дня} many {Осталось # дней} other {Осталось # дня}}",
+    "daysLeft": "{days, plural, =0 {Сегодня} one {Остался {days} день} few {Осталось {days} дня} many {Осталось {days} дней} other {Осталось {days} дня}}",
     "emptyTitle": "Нет ближайших юбилеев",
     "emptyDescription": "Здесь появятся сотрудники, у которых в ближайшие 60 дней исполнится 5, 10, 15 или 20 лет стажа."
   },
@@ -302,7 +302,7 @@
       "newVacancy": "Новая вакансия",
       "searchPlaceholder": "Поиск по коду, должности, отделу или филиалу",
       "allStatuses": "Все статусы",
-      "resultsCount": "{count, plural, =0 {Вакансий нет} one {# вакансия} few {# вакансии} other {# вакансий}}",
+      "resultsCount": "{count, plural, =0 {Вакансий нет} one {{count} вакансия} few {{count} вакансии} other {{count} вакансий}}",
       "emptyTitle": "Вакансии не найдены",
       "emptyDescription": "Нажмите «Новая вакансия», чтобы создать первую.",
       "columns": {
@@ -430,7 +430,7 @@
       "back": "Назад к вакансии"
     },
     "vacant": {
-      "title": "{count, plural, one {# вакантное место} few {# вакантных места} other {# вакантных мест}}",
+      "title": "{count, plural, one {{count} вакантное место} few {{count} вакантных места} other {{count} вакантных мест}}",
       "description": "Места ушедших сотрудников. Если вакансия не открылась автоматически, создайте её здесь.",
       "formerHolder": "бывший сотрудник: {name}",
       "leftOn": "ушёл: {date}",
@@ -480,7 +480,7 @@
     },
     "candidates": {
       "searchPlaceholder": "Поиск по имени, телефону, e-mail или FİN",
-      "resultsCount": "{count, plural, =0 {Кандидатов нет} one {# кандидат} few {# кандидата} other {# кандидатов}}",
+      "resultsCount": "{count, plural, =0 {Кандидатов нет} one {{count} кандидат} few {{count} кандидата} other {{count} кандидатов}}",
       "emptyTitle": "Кандидаты не найдены",
       "emptyDescription": "Кандидаты добавляются со страницы вакансии.",
       "columns": {
@@ -599,10 +599,10 @@
     "columnGross": "Брутто (ƏMAS)",
     "columnNet": "Нетто-зарплата",
     "columnPayable": "К выплате",
-    "footerTotal": "Итого ({count, plural, one {# сотрудник} few {# сотрудника} other {# сотрудников}})",
+    "footerTotal": "Итого ({count, plural, one {{count} сотрудник} few {{count} сотрудника} other {{count} сотрудников}})",
     "kpiGrossTotal": "Фонд брутто",
     "kpiGrossTooltip": "Сумма брутто-зарплат из ƏMAS. Только для отображения, в расчётах не участвует.",
-    "kpiGrossTooltipMissing": "Сумма брутто-зарплат из ƏMAS. {count, plural, one {У # сотрудника брутто не указано} few {У # сотрудников брутто не указано} other {У # сотрудников брутто не указано}}. Только для отображения.",
+    "kpiGrossTooltipMissing": "Сумма брутто-зарплат из ƏMAS. {count, plural, one {У {count} сотрудника брутто не указано} few {У {count} сотрудников брутто не указано} other {У {count} сотрудников брутто не указано}}. Только для отображения.",
     "kpiNetTotal": "Фонд нетто (к выплате)",
     "kpiNetTooltip": "Нетто-зарплата плюс надбавки минус удержания: итоговая сумма к выплате за период.",
     "kpiAdjustments": "Надбавки / удержания (AZN)",
@@ -628,7 +628,7 @@
     "allWorkLocations": "Все места работы",
     "allPositions": "Все должности",
     "allStatuses": "Все статусы",
-    "resultsCount": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {# сотрудников}}",
+    "resultsCount": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {{count} сотрудников}}",
     "pageIndicator": "Страница {current} из {total}",
     "emptyTitle": "Сотрудники за этот период не найдены",
     "emptyDescription": "Попробуйте изменить поиск или фильтры.",
@@ -959,7 +959,7 @@
       "addEmployee": "Добавить сотрудника",
       "cardView": "Вид карточек",
       "listView": "Вид списка",
-      "resultsCount": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {# сотрудников}}",
+      "resultsCount": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {{count} сотрудников}}",
       "emptyTitle": "Сотрудники не найдены",
       "emptyDescription": "Попробуйте изменить поиск или фильтры.",
       "bulkDeleteConfirmTitle": "Удалить сотрудников",
@@ -971,7 +971,7 @@
       "sectionTitle": "HR-оповещения",
       "sectionDescription": "Сотрудники, требующие внимания, определяются автоматически.",
       "clear": "Сбросить",
-      "employeeCount": "{count, plural, =0 {0 сотрудников} =1 {1 сотрудник} other {# сотрудников}}",
+      "employeeCount": "{count, plural, =0 {0 сотрудников} =1 {1 сотрудник} other {{count} сотрудников}}",
       "viewAction": "Смотреть",
       "summaryLabel": "Показано:",
       "summaryClear": "Сбросить фильтр",
@@ -1078,7 +1078,7 @@
       "groupByManager": "Руководитель",
       "expandGroup": "Развернуть группу",
       "collapseGroup": "Свернуть группу",
-      "groupMembers": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {# сотрудников}}",
+      "groupMembers": "{count, plural, =0 {Нет сотрудников} =1 {1 сотрудник} other {{count} сотрудников}}",
       "columnActualTenure": "Фактический стаж"
     },
     "profile": {
@@ -1105,7 +1105,7 @@
         "timeline": "История занятости",
         "quickStats": "Краткая статистика",
         "tenure": "Стаж в компании",
-        "tenureYears": "{years, plural, =0 {Менее года} =1 {1 год} other {# лет}}",
+        "tenureYears": "{years, plural, =0 {Менее года} =1 {1 год} other {{years} лет}}",
         "directReports": "Подчинённые",
         "completedTrainings": "Пройденные тренинги",
         "openTasks": "Открытые задачи",
@@ -1874,9 +1874,9 @@
       "resultToastTitle": "Импорт завершён",
       "resultToastDescription": "Зарплата {count} сотрудников успешно обновлена.",
       "result": {
-        "updated": "{count, plural, =0 {Ни одна зарплата не была обновлена.} =1 {Зарплата 1 сотрудника успешно обновлена.} other {Зарплата # сотрудников успешно обновлена.}}",
-        "notFound": "{count, plural, =1 {1 сотрудник не найден.} other {# сотрудников не найдено.}}",
-        "errors": "{count, plural, =1 {В 1 строке есть ошибка.} other {В # строках есть ошибки.}}",
+        "updated": "{count, plural, =0 {Ни одна зарплата не была обновлена.} =1 {Зарплата 1 сотрудника успешно обновлена.} other {Зарплата {count} сотрудников успешно обновлена.}}",
+        "notFound": "{count, plural, =1 {1 сотрудник не найден.} other {{count} сотрудников не найдено.}}",
+        "errors": "{count, plural, =1 {В 1 строке есть ошибка.} other {В {count} строках есть ошибки.}}",
         "downloadErrors": "Экспортировать ошибочные строки",
         "importAnother": "Импортировать другой файл"
       }
@@ -2010,10 +2010,10 @@
     "exportPng": "Экспорт PNG",
     "exportPdf": "Экспорт PDF",
     "noCompany": "Компания не указана",
-    "companyHeadcount": "{count, plural, one {# сотрудник} few {# сотрудника} other {# сотрудников}}",
-    "directReports": "{count, plural, =1 {1 подчинённый} other {# подчинённых}}",
-    "totalReports": "{count, plural, =1 {1 всего подчинённый} other {# всего подчинённых}}",
-    "viewInFocus": "{count, plural, =1 {Показать 1 в фокусе} other {Показать # в фокусе}}",
+    "companyHeadcount": "{count, plural, one {{count} сотрудник} few {{count} сотрудника} other {{count} сотрудников}}",
+    "directReports": "{count, plural, =1 {1 подчинённый} other {{count} подчинённых}}",
+    "totalReports": "{count, plural, =1 {1 всего подчинённый} other {{count} всего подчинённых}}",
+    "viewInFocus": "{count, plural, =1 {Показать 1 в фокусе} other {Показать {count} в фокусе}}",
     "focusOn": "Фокус на структуре {name}",
     "overview": "Общий вид",
     "backToPreviousLevel": "Вернуться на уровень выше",
@@ -2031,7 +2031,7 @@
       "remaining": "Активных сотрудников без руководителя",
       "completed": "Назначение руководителей завершено",
       "selectAll": "Выбрать всех",
-      "selectedCount": "{count, plural, =1 {Выбран 1 сотрудник} other {Выбрано # сотрудников}}",
+      "selectedCount": "{count, plural, =1 {Выбран 1 сотрудник} other {Выбрано {count} сотрудников}}",
       "selectedPanelTitle": "Выбранные сотрудники",
       "removeFromSelection": "Убрать {name} из выбора",
       "clearSelection": "Очистить весь выбор",
@@ -2042,8 +2042,8 @@
     },
     "bulkAssign": {
       "title": "Назначить руководителя выбранным",
-      "description": "Это затронет: {count, plural, =1 {1 сотрудника} other {# сотрудников}}. Всем будет назначен один и тот же руководитель.",
-      "confirm": "{count, plural, =1 {Назначить 1 сотруднику} other {Назначить # сотрудникам}}"
+      "description": "Это затронет: {count, plural, =1 {1 сотрудника} other {{count} сотрудников}}. Всем будет назначен один и тот же руководитель.",
+      "confirm": "{count, plural, =1 {Назначить 1 сотруднику} other {Назначить {count} сотрудникам}}"
     },
     "changeManager": {
       "menuLabel": "Изменить руководителя",
@@ -2315,7 +2315,7 @@
       "tenureYears": "Стаж (лет)",
       "tenureYearsDecimal": "Стаж (десятичные годы)",
       "tenureDurationMonths": "Стаж",
-      "tenureDurationFormat": "{years, plural, one {# год} few {# года} many {# лет} other {# года}} {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}",
+      "tenureDurationFormat": "{years, plural, one {{years} год} few {{years} года} many {{years} лет} other {{years} года}} {months, plural, one {{months} месяц} few {{months} месяца} many {{months} месяцев} other {{months} месяца}}",
       "unitSuffix": {
         "age": "лет"
       },

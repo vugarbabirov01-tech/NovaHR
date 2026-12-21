@@ -249,7 +249,7 @@
     "title": "Yaxınlaşan Staj Yubileyləri",
     "description": "Növbəti 60 gün",
     "years": "{years} il",
-    "daysLeft": "{days, plural, =0 {Bu gün} other {# gün qalıb}}",
+    "daysLeft": "{days, plural, =0 {Bu gün} other {{days} gün qalıb}}",
     "emptyTitle": "Yaxınlaşan yubiley yoxdur",
     "emptyDescription": "Növbəti 60 gündə 5, 10, 15 və ya 20 ili tamam olan əməkdaşlar burada görünəcək."
   },
@@ -302,7 +302,7 @@
       "newVacancy": "Yeni vakansiya",
       "searchPlaceholder": "Kod, vəzifə, şöbə və ya filial üzrə axtar",
       "allStatuses": "Bütün statuslar",
-      "resultsCount": "{count, plural, =0 {Vakansiya yoxdur} =1 {1 vakansiya} other {# vakansiya}}",
+      "resultsCount": "{count, plural, =0 {Vakansiya yoxdur} =1 {1 vakansiya} other {{count} vakansiya}}",
       "emptyTitle": "Vakansiya tapılmadı",
       "emptyDescription": "İlk vakansiyanı yaratmaq üçün \"Yeni vakansiya\" düyməsini basın.",
       "columns": {
@@ -430,7 +430,7 @@
       "back": "Vakansiyaya qayıt"
     },
     "vacant": {
-      "title": "{count, plural, =1 {1 vakant yer} other {# vakant yer}}",
+      "title": "{count, plural, =1 {1 vakant yer} other {{count} vakant yer}}",
       "description": "İşdən çıxmış əməkdaşların yerləri. Avtomatik açılmayıbsa, buradan vakansiya yarada bilərsiniz.",
       "formerHolder": "əvvəlki işçi: {name}",
       "leftOn": "çıxıb: {date}",
@@ -480,7 +480,7 @@
     },
     "candidates": {
       "searchPlaceholder": "Ad, telefon, e-poçt və ya FİN üzrə axtar",
-      "resultsCount": "{count, plural, =0 {Namizəd yoxdur} =1 {1 namizəd} other {# namizəd}}",
+      "resultsCount": "{count, plural, =0 {Namizəd yoxdur} =1 {1 namizəd} other {{count} namizəd}}",
       "emptyTitle": "Namizəd tapılmadı",
       "emptyDescription": "Namizədlər vakansiya səhifəsindən əlavə olunur.",
       "columns": {
@@ -599,10 +599,10 @@
     "columnGross": "Gross (ƏMAS)",
     "columnNet": "Net maaş",
     "columnPayable": "Ödəniləcək",
-    "footerTotal": "Yekun ({count, plural, =1 {1 əməkdaş} other {# əməkdaş}})",
+    "footerTotal": "Yekun ({count, plural, =1 {1 əməkdaş} other {{count} əməkdaş}})",
     "kpiGrossTotal": "Gross fondu",
     "kpiGrossTooltip": "ƏMAS-dakı gross əmək haqqılarının cəmi. Yalnız göstəriş üçündür, hesablamaya qoşulmur.",
-    "kpiGrossTooltipMissing": "ƏMAS-dakı gross əmək haqqılarının cəmi. {count, plural, =1 {1 əməkdaş} other {# əməkdaş}} üçün gross məlumatı yoxdur. Yalnız göstəriş üçündür.",
+    "kpiGrossTooltipMissing": "ƏMAS-dakı gross əmək haqqılarının cəmi. {count, plural, =1 {1 əməkdaş} other {{count} əməkdaş}} üçün gross məlumatı yoxdur. Yalnız göstəriş üçündür.",
     "kpiNetTotal": "Net fondu (ödəniləcək)",
     "kpiNetTooltip": "Net maaş, üstəgəl əlavələr, çıxılsın tutulmalar. Bu dövr üçün ödəniləcək yekun məbləğ.",
     "kpiAdjustments": "Əlavələr / tutulmalar (AZN)",
@@ -628,7 +628,7 @@
     "allWorkLocations": "Bütün İş Yerləri",
     "allPositions": "Bütün Vəzifələr",
     "allStatuses": "Bütün Statuslar",
-    "resultsCount": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {# əməkdaş}}",
+    "resultsCount": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {{count} əməkdaş}}",
     "pageIndicator": "Səhifə {current} / {total}",
     "emptyTitle": "Bu dövr üçün əməkdaş tapılmadı",
     "emptyDescription": "Axtarış və ya filterləri dəyişməyi sınayın.",
@@ -959,7 +959,7 @@
       "addEmployee": "Əməkdaş Əlavə Et",
       "cardView": "Kart Görünüşü",
       "listView": "Siyahı Görünüşü",
-      "resultsCount": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {# əməkdaş}}",
+      "resultsCount": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {{count} əməkdaş}}",
       "emptyTitle": "Əməkdaş tapılmadı",
       "emptyDescription": "Axtarış və ya filtrləri dəyişməyi cəhd edin.",
       "bulkDeleteConfirmTitle": "Əməkdaşları silmək",
@@ -971,7 +971,7 @@
       "sectionTitle": "HR Xəbərdarlıqları",
       "sectionDescription": "Diqqət tələb edən əməkdaşlar avtomatik müəyyən edilir.",
       "clear": "Təmizlə",
-      "employeeCount": "{count, plural, =0 {0 əməkdaş} =1 {1 əməkdaş} other {# əməkdaş}}",
+      "employeeCount": "{count, plural, =0 {0 əməkdaş} =1 {1 əməkdaş} other {{count} əməkdaş}}",
       "viewAction": "Bax",
       "summaryLabel": "Göstərilir:",
       "summaryClear": "Filtri təmizlə",
@@ -1078,7 +1078,7 @@
       "groupByManager": "Rəhbər",
       "expandGroup": "Qrupu Aç",
       "collapseGroup": "Qrupu Yığ",
-      "groupMembers": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {# əməkdaş}}",
+      "groupMembers": "{count, plural, =0 {Əməkdaş yoxdur} =1 {1 əməkdaş} other {{count} əməkdaş}}",
       "columnActualTenure": "Faktiki staj"
     },
     "profile": {
@@ -1105,7 +1105,7 @@
         "timeline": "Məşğulluq Tarixçəsi",
         "quickStats": "Sürətli Statistika",
         "tenure": "Şirkətdəki staj",
-        "tenureYears": "{years, plural, =0 {1 ildən az} =1 {1 il} other {# il}}",
+        "tenureYears": "{years, plural, =0 {1 ildən az} =1 {1 il} other {{years} il}}",
         "directReports": "Tabeliyində olanlar",
         "completedTrainings": "Tamamlanmış Təlimlər",
         "openTasks": "Açıq Tapşırıqlar",
@@ -1874,9 +1874,9 @@
       "resultToastTitle": "İdxal tamamlandı",
       "resultToastDescription": "{count} əməkdaşın əmək haqqı uğurla yeniləndi.",
       "result": {
-        "updated": "{count, plural, =0 {Heç bir əməkdaşın əmək haqqı yenilənmədi.} =1 {1 əməkdaşın əmək haqqı uğurla yeniləndi.} other {# əməkdaşın əmək haqqı uğurla yeniləndi.}}",
-        "notFound": "{count, plural, =1 {1 əməkdaş tapılmadı.} other {# əməkdaş tapılmadı.}}",
-        "errors": "{count, plural, =1 {1 sətirdə xəta var.} other {# sətirdə xəta var.}}",
+        "updated": "{count, plural, =0 {Heç bir əməkdaşın əmək haqqı yenilənmədi.} =1 {1 əməkdaşın əmək haqqı uğurla yeniləndi.} other {{count} əməkdaşın əmək haqqı uğurla yeniləndi.}}",
+        "notFound": "{count, plural, =1 {1 əməkdaş tapılmadı.} other {{count} əməkdaş tapılmadı.}}",
+        "errors": "{count, plural, =1 {1 sətirdə xəta var.} other {{count} sətirdə xəta var.}}",
         "downloadErrors": "Xətalı Sətirləri İxrac Et",
         "importAnother": "Başqa Fayl İdxal Et"
       }
@@ -2010,10 +2010,10 @@
     "exportPng": "PNG ixrac et",
     "exportPdf": "PDF ixrac et",
     "noCompany": "Şirkət göstərilməyib",
-    "companyHeadcount": "{count, plural, =1 {1 əməkdaş} other {# əməkdaş}}",
-    "directReports": "{count, plural, =1 {1 birbaşa tabeli} other {# birbaşa tabeli}}",
-    "totalReports": "{count, plural, =1 {1 ümumi tabeli} other {# ümumi tabeli}}",
-    "viewInFocus": "{count, plural, =1 {1 nəfəri fokus rejimində gör} other {# nəfəri fokus rejimində gör}}",
+    "companyHeadcount": "{count, plural, =1 {1 əməkdaş} other {{count} əməkdaş}}",
+    "directReports": "{count, plural, =1 {1 birbaşa tabeli} other {{count} birbaşa tabeli}}",
+    "totalReports": "{count, plural, =1 {1 ümumi tabeli} other {{count} ümumi tabeli}}",
+    "viewInFocus": "{count, plural, =1 {1 nəfəri fokus rejimində gör} other {{count} nəfəri fokus rejimində gör}}",
     "focusOn": "{name} strukturuna fokuslan",
     "overview": "Ümumi baxış",
     "backToPreviousLevel": "Əvvəlki səviyyəyə qayıt",
@@ -2031,7 +2031,7 @@
       "remaining": "Rəhbəri təyin edilməyən aktiv əməkdaşların sayı",
       "completed": "Rəhbər təyinatı tamamlandı",
       "selectAll": "Hamısını seç",
-      "selectedCount": "{count, plural, =1 {1 əməkdaş seçildi} other {# əməkdaş seçildi}}",
+      "selectedCount": "{count, plural, =1 {1 əməkdaş seçildi} other {{count} əməkdaş seçildi}}",
       "selectedPanelTitle": "Seçilmiş Əməkdaşlar",
       "removeFromSelection": "{name} seçimdən çıxar",
       "clearSelection": "Bütün seçimləri təmizlə",
@@ -2042,8 +2042,8 @@
     },
     "bulkAssign": {
       "title": "Seçilənlərə rəhbər təyin et",
-      "description": "{count, plural, =1 {1 əməkdaş} other {# əməkdaş}} təsirlənəcək. Hamısına eyni rəhbər təyin olunacaq.",
-      "confirm": "{count, plural, =1 {1 əməkdaşa təyin et} other {# əməkdaşa təyin et}}"
+      "description": "{count, plural, =1 {1 əməkdaş} other {{count} əməkdaş}} təsirlənəcək. Hamısına eyni rəhbər təyin olunacaq.",
+      "confirm": "{count, plural, =1 {1 əməkdaşa təyin et} other {{count} əməkdaşa təyin et}}"
     },
     "changeManager": {
       "menuLabel": "Rəhbəri dəyiş",

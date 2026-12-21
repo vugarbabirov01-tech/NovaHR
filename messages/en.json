@@ -249,7 +249,7 @@
     "title": "Upcoming Work Anniversaries",
     "description": "Next 60 days",
     "years": "{years} years",
-    "daysLeft": "{days, plural, =0 {Today} one {# day left} other {# days left}}",
+    "daysLeft": "{days, plural, =0 {Today} one {{days} day left} other {{days} days left}}",
     "emptyTitle": "No upcoming anniversaries",
     "emptyDescription": "Employees reaching 5, 10, 15 or 20 years in the next 60 days will show up here."
   },
@@ -302,7 +302,7 @@
       "newVacancy": "New vacancy",
       "searchPlaceholder": "Search by code, position, department or branch",
       "allStatuses": "All statuses",
-      "resultsCount": "{count, plural, =0 {No vacancies} =1 {1 vacancy} other {# vacancies}}",
+      "resultsCount": "{count, plural, =0 {No vacancies} =1 {1 vacancy} other {{count} vacancies}}",
       "emptyTitle": "No vacancies found",
       "emptyDescription": "Press \"New vacancy\" to create the first one.",
       "columns": {
@@ -430,7 +430,7 @@
       "back": "Back to vacancy"
     },
     "vacant": {
-      "title": "{count, plural, =1 {1 vacant position} other {# vacant positions}}",
+      "title": "{count, plural, =1 {1 vacant position} other {{count} vacant positions}}",
       "description": "Positions left by employees who have departed. If a vacancy was not opened automatically, create it here.",
       "formerHolder": "former employee: {name}",
       "leftOn": "left: {date}",
@@ -480,7 +480,7 @@
     },
     "candidates": {
       "searchPlaceholder": "Search by name, phone, e-mail or FİN",
-      "resultsCount": "{count, plural, =0 {No candidates} =1 {1 candidate} other {# candidates}}",
+      "resultsCount": "{count, plural, =0 {No candidates} =1 {1 candidate} other {{count} candidates}}",
       "emptyTitle": "No candidates found",
       "emptyDescription": "Candidates are added from a vacancy page.",
       "columns": {
@@ -599,10 +599,10 @@
     "columnGross": "Gross (ƏMAS)",
     "columnNet": "Net salary",
     "columnPayable": "Payable",
-    "footerTotal": "Total ({count, plural, =1 {1 employee} other {# employees}})",
+    "footerTotal": "Total ({count, plural, =1 {1 employee} other {{count} employees}})",
     "kpiGrossTotal": "Gross total",
     "kpiGrossTooltip": "Sum of gross salaries from ƏMAS. Display only, not used in calculations.",
-    "kpiGrossTooltipMissing": "Sum of gross salaries from ƏMAS. {count, plural, =1 {1 employee has} other {# employees have}} no gross on record. Display only.",
+    "kpiGrossTooltipMissing": "Sum of gross salaries from ƏMAS. {count, plural, =1 {1 employee has} other {{count} employees have}} no gross on record. Display only.",
     "kpiNetTotal": "Net total (payable)",
     "kpiNetTooltip": "Net salary plus additions minus deductions: the final amount payable for this period.",
     "kpiAdjustments": "Additions / deductions (AZN)",
@@ -628,7 +628,7 @@
     "allWorkLocations": "All Work Locations",
     "allPositions": "All Positions",
     "allStatuses": "All Statuses",
-    "resultsCount": "{count, plural, =0 {No employees} =1 {1 employee} other {# employees}}",
+    "resultsCount": "{count, plural, =0 {No employees} =1 {1 employee} other {{count} employees}}",
     "pageIndicator": "Page {current} of {total}",
     "emptyTitle": "No employees found for this period",
     "emptyDescription": "Try adjusting your search or filters.",
@@ -959,7 +959,7 @@
       "addEmployee": "Add Employee",
       "cardView": "Card View",
       "listView": "List View",
-      "resultsCount": "{count, plural, =0 {No employees} =1 {1 employee} other {# employees}}",
+      "resultsCount": "{count, plural, =0 {No employees} =1 {1 employee} other {{count} employees}}",
       "emptyTitle": "No employees found",
       "emptyDescription": "Try adjusting your search or filters.",
       "bulkDeleteConfirmTitle": "Delete employees",
@@ -971,7 +971,7 @@
       "sectionTitle": "HR Alerts",
       "sectionDescription": "Employees who need attention are identified automatically.",
       "clear": "Clear",
-      "employeeCount": "{count, plural, =0 {0 employees} =1 {1 employee} other {# employees}}",
+      "employeeCount": "{count, plural, =0 {0 employees} =1 {1 employee} other {{count} employees}}",
       "viewAction": "View",
       "summaryLabel": "Showing:",
       "summaryClear": "Clear filter",
@@ -1078,7 +1078,7 @@
       "groupByManager": "Manager",
       "expandGroup": "Expand group",
       "collapseGroup": "Collapse group",
-      "groupMembers": "{count, plural, =0 {No employees} =1 {1 employee} other {# employees}}",
+      "groupMembers": "{count, plural, =0 {No employees} =1 {1 employee} other {{count} employees}}",
       "columnActualTenure": "Actual tenure"
     },
     "profile": {
@@ -1105,7 +1105,7 @@
         "timeline": "Employment Timeline",
         "quickStats": "Quick Statistics",
         "tenure": "Tenure at company",
-        "tenureYears": "{years, plural, =0 {Less than a year} =1 {1 year} other {# years}}",
+        "tenureYears": "{years, plural, =0 {Less than a year} =1 {1 year} other {{years} years}}",
         "directReports": "Direct Reports",
         "completedTrainings": "Completed Trainings",
         "openTasks": "Open Tasks",
@@ -1874,9 +1874,9 @@
       "resultToastTitle": "Import complete",
       "resultToastDescription": "{count} employees' salaries were updated successfully.",
       "result": {
-        "updated": "{count, plural, =0 {No employee salaries were updated.} =1 {1 employee's salary was updated successfully.} other {# employees' salaries were updated successfully.}}",
-        "notFound": "{count, plural, =1 {1 employee wasn't found.} other {# employees weren't found.}}",
-        "errors": "{count, plural, =1 {1 row had an error.} other {# rows had errors.}}",
+        "updated": "{count, plural, =0 {No employee salaries were updated.} =1 {1 employee's salary was updated successfully.} other {{count} employees' salaries were updated successfully.}}",
+        "notFound": "{count, plural, =1 {1 employee wasn't found.} other {{count} employees weren't found.}}",
+        "errors": "{count, plural, =1 {1 row had an error.} other {{count} rows had errors.}}",
         "downloadErrors": "Export Failed Rows",
         "importAnother": "Import Another File"
       }
@@ -2010,10 +2010,10 @@
     "exportPng": "Export PNG",
     "exportPdf": "Export PDF",
     "noCompany": "No company set",
-    "companyHeadcount": "{count, plural, =1 {1 employee} other {# employees}}",
-    "directReports": "{count, plural, =1 {1 direct report} other {# direct reports}}",
-    "totalReports": "{count, plural, =1 {1 total report} other {# total reports}}",
-    "viewInFocus": "{count, plural, =1 {View 1 in focus} other {View # in focus}}",
+    "companyHeadcount": "{count, plural, =1 {1 employee} other {{count} employees}}",
+    "directReports": "{count, plural, =1 {1 direct report} other {{count} direct reports}}",
+    "totalReports": "{count, plural, =1 {1 total report} other {{count} total reports}}",
+    "viewInFocus": "{count, plural, =1 {View 1 in focus} other {View {count} in focus}}",
     "focusOn": "Focus on {name}'s structure",
     "overview": "Overview",
     "backToPreviousLevel": "Back to previous level",
@@ -2031,7 +2031,7 @@
       "remaining": "Active employees still needing a manager",
       "completed": "Manager assignment complete",
       "selectAll": "Select all",
-      "selectedCount": "{count, plural, =1 {1 employee selected} other {# employees selected}}",
+      "selectedCount": "{count, plural, =1 {1 employee selected} other {{count} employees selected}}",
       "selectedPanelTitle": "Selected Employees",
       "removeFromSelection": "Remove {name} from selection",
       "clearSelection": "Clear all selections",
@@ -2042,8 +2042,8 @@
     },
     "bulkAssign": {
       "title": "Assign manager to selected",
-      "description": "{count, plural, =1 {1 employee} other {# employees}} will be affected. They will all get the same manager.",
-      "confirm": "{count, plural, =1 {Assign to 1 employee} other {Assign to # employees}}"
+      "description": "{count, plural, =1 {1 employee} other {{count} employees}} will be affected. They will all get the same manager.",
+      "confirm": "{count, plural, =1 {Assign to 1 employee} other {Assign to {count} employees}}"
     },
     "changeManager": {
       "menuLabel": "Change Manager",
@@ -2315,7 +2315,7 @@
       "tenureYears": "Tenure (years)",
       "tenureYearsDecimal": "Tenure (decimal years)",
       "tenureDurationMonths": "Tenure",
-      "tenureDurationFormat": "{years, plural, =1 {1 year} other {# years}} {months, plural, =1 {1 month} other {# months}}",
+      "tenureDurationFormat": "{years, plural, =1 {1 year} other {{years} years}} {months, plural, =1 {1 month} other {{months} months}}",
       "unitSuffix": {
         "age": "years old"
       },
