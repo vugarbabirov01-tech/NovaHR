@@ -19,6 +19,7 @@ import {
   BarChart3,
   Settings,
   Boxes,
+  Calculator,
 } from "lucide-react"
 
 import type { NavItem } from "@/types/navigation"
@@ -46,6 +47,7 @@ export const mainNav: NavItem[] = [
   { titleKey: "leave", href: "/leave", icon: CalendarClock },
   { titleKey: "attendance", href: "/attendance", icon: Fingerprint },
   { titleKey: "payroll", href: "/payroll", icon: Wallet },
+  { titleKey: "salaryCalculator", href: "/salary-calculator", icon: Calculator },
   { titleKey: "performance", href: "/performance", icon: TrendingUp },
   { titleKey: "assets", href: "/assets", icon: Laptop },
   { titleKey: "reports", href: "/reports", icon: BarChart3 },

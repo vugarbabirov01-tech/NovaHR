@@ -166,7 +166,61 @@ model Employee {
   /// `users` table, so this line has zero migration footprint here.
   user User?
 
+  /// Salary calculator back-relation only (no column on this table).
+  salaryCalculatorInput SalaryCalculatorEmployeeInput?
+
   @@map("employees")
+}
+
+/// Salary calculator (2026-12-21) — recommendations only. Payroll never reads
+/// these tables and the calculator never writes a salary anywhere.
+///
+/// One row, id "default": the whole SalaryCalculatorConfig
+/// (src/lib/salary-calculator/config.ts) as JSON. No row means the built-in
+/// defaults, which reproduce the company's Excel calculator.
+model SalaryCalculatorSettings {
+  id        String   @id
+  config    Json
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("salary_calculator_settings")
+}
+
+/// What the calculator needs about one employee that Nova does not hold
+/// elsewhere (licence class, distinction mark) plus individual overrides.
+model SalaryCalculatorEmployeeInput {
+  employeeId  String   @id
+  employee    Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  licence     String?
+  distinction String?
+  /// CalculatorOverrides (src/lib/salary-calculator/calculate.ts), or null.
+  overrides   Json?
+  note        String?
+  updatedBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("salary_calculator_employee_inputs")
+}
+
+/// Who changed which calculator setting or employee input, and how.
+model SalaryCalculatorAuditEntry {
+  id         String   @id @default(cuid())
+  /// "settings" or "employee".
+  kind       String
+  employeeId String?
+  before     Json?
+  after      Json?
+  note       String?
+  userId     String?
+  userName   String?
+  createdAt  DateTime @default(now())
+
+  @@index([kind, createdAt])
+  @@index([employeeId])
+  @@map("salary_calculator_audit_entries")
 }
 
 model EmploymentType {

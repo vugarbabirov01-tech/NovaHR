@@ -111,6 +111,7 @@ export const ROUTE_RULES: Record<string, AccessRule> = {
   "/leave": { permission: "LEAVE_VIEW" },
   "/attendance": { permission: "ATTENDANCE_VIEW" },
   "/payroll": { permission: "PAYROLL_VIEW_PERIODS", wholeOrganization: true },
+  "/salary-calculator": { permission: "PAYROLL_VIEW_AMOUNTS", wholeOrganization: true },
   "/performance": { permission: "EMPLOYEES_VIEW", wholeOrganization: true },
   "/assets": { permission: "EMPLOYEES_VIEW", wholeOrganization: true },
   "/reports": { permission: "REPORTS_VIEW", wholeOrganization: true },
