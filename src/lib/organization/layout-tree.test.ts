@@ -14,6 +14,7 @@ import {
   type OrgChartLayoutNode,
 } from "@/lib/organization/layout-tree"
 import type { OrganizationChartVisibilityResult } from "@/lib/organization/filter-tree"
+import { busEdgePoints, type BusEdgeGeometry } from "@/lib/organization/bus-edge-path"
 import type { OrganizationTreeNode } from "@/types/organization"
 
 const visibility: OrganizationChartVisibilityResult = {
@@ -116,6 +117,31 @@ describe("layoutOrganizationChart (top-down, hybrid)", () => {
     expect(edges).toHaveLength(count)
     expect(edges.every((edge) => edge.source === "boss" && edge.sourceHandle == null)).toBe(true)
     assertNoOverlaps(nodes)
+  })
+
+  it("never runs a grid report's line behind another card", () => {
+    // A team of 27 with some managers among them (taller cards), like a real project lead.
+    const root = node("boss", [node("m0", leaves("a", 2)), ...leaves("r", 12), node("m1", leaves("b", 3)), ...leaves("s", 13)])
+    const { nodes, edges } = layoutOrganizationChart([root], new Set(["boss"]), visibility)
+    const cards = nodes.map((n) => ({ id: n.id, x: n.position.x, y: n.position.y, w: ORG_CHART_NODE_WIDTH, h: height(n) }))
+    const card = (id: string) => cards.find((c) => c.id === id)!
+
+    expect(edges.every((edge) => edge.type === "orgChartBus")).toBe(true)
+    for (const edge of edges) {
+      const source = card(edge.source)
+      const target = card(edge.target)
+      const points = busEdgePoints(source.x + source.w / 2, source.y + source.h, target.x + target.w / 2, target.y, edge.data as unknown as BusEdgeGeometry)
+      for (let i = 1; i < points.length; i++) {
+        const [x1, y1] = points[i - 1]
+        const [x2, y2] = points[i]
+        for (const other of cards) {
+          if (other.id === edge.source || other.id === edge.target) continue
+          const crossesX = Math.max(x1, x2) > other.x && Math.min(x1, x2) < other.x + other.w
+          const crossesY = Math.max(y1, y2) > other.y && Math.min(y1, y2) < other.y + other.h
+          expect(crossesX && crossesY, `${edge.id} crosses ${other.id}`).toBe(false)
+        }
+      }
+    }
   })
 
   it("keeps a big team compact: 25 reports are neither one tall column nor one wide row", () => {

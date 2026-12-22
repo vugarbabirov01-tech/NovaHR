@@ -1,5 +1,6 @@
 import type { Edge, Node } from "@xyflow/react"
 
+import type { BusEdgeGeometry } from "@/lib/organization/bus-edge-path"
 import type { OrganizationChartVisibilityResult } from "@/lib/organization/filter-tree"
 import type { OrganizationTreeNode } from "@/types/organization"
 
@@ -177,7 +178,7 @@ export function layoutOrganizationChart(
   const nodes: OrgChartLayoutNode[] = []
   const edges: Edge[] = []
 
-  function place(block: Block, x: number, y: number, parent: Item | null, inGrid: boolean) {
+  function place(block: Block, x: number, y: number, parent: Item | null, gridEdge: BusEdgeGeometry | null) {
     const { item } = block
     const isVirtual = item.kind === "virtual"
     const cardX = x + (block.width - ORG_CHART_NODE_WIDTH) / 2
@@ -207,15 +208,12 @@ export function layoutOrganizationChart(
     }
 
     if (parent && parent.kind !== "virtual") {
-      const edge: Edge & { pathOptions?: { stepPosition: number } } = {
-        id: `${parent.id}->${item.id}`,
-        source: parent.id,
-        target: item.id,
-        type: "smoothstep",
-      }
-      // Reports in a grid all branch off one bus line just below the manager, then drop straight down.
-      if (inGrid) edge.pathOptions = { stepPosition: 0 }
-      edges.push(edge)
+      edges.push(
+        gridEdge
+          ? // Reports in a grid: down a gap between columns, then along a line above the report's own row.
+            { id: `${parent.id}->${item.id}`, source: parent.id, target: item.id, type: "orgChartBus", data: { ...gridEdge } }
+          : { id: `${parent.id}->${item.id}`, source: parent.id, target: item.id, type: "smoothstep" }
+      )
     }
 
     if (block.mode === "none") return
@@ -225,11 +223,24 @@ export function layoutOrganizationChart(
       const gridWidth =
         block.colWidths.reduce((sum, w) => sum + w, 0) + ORG_CHART_SIBLING_GAP * (block.colWidths.length - 1)
       const gridX = x + (block.width - gridWidth) / 2
+      // The trunk runs down the gap between two columns that is closest to the
+      // manager's centre, so it never passes behind a card.
+      const managerCenterX = cardX + ORG_CHART_NODE_WIDTH / 2
+      let trunkX = managerCenterX
+      let gapX = gridX
+      for (let c = 0; c < block.colWidths.length - 1; c++) {
+        gapX += block.colWidths[c]
+        const center = gapX + ORG_CHART_SIBLING_GAP / 2
+        if (c === 0 || Math.abs(center - managerCenterX) < Math.abs(trunkX - managerCenterX)) trunkX = center
+        gapX += ORG_CHART_SIBLING_GAP
+      }
+      const jogY = childY - ORG_CHART_LEVEL_GAP / 2
       let rowY = childY
       block.gridRows.forEach((row, r) => {
+        const busY = r === 0 ? jogY : rowY - ORG_CHART_GRID_ROW_GAP / 2
         let colX = gridX
         row.forEach((kid, c) => {
-          place(kid, colX + (block.colWidths![c] - kid.width) / 2, rowY, item, true)
+          place(kid, colX + (block.colWidths![c] - kid.width) / 2, rowY, item, { jogY, trunkX, busY })
           colX += block.colWidths![c] + ORG_CHART_SIBLING_GAP
         })
         rowY += block.rowHeights![r] + ORG_CHART_GRID_ROW_GAP
@@ -241,11 +252,11 @@ export function layoutOrganizationChart(
       block.kids.reduce((sum, kid) => sum + kid.width, 0) + ORG_CHART_SIBLING_GAP * (block.kids.length - 1)
     let cursorX = x + (block.width - rowWidth) / 2
     for (const kid of block.kids) {
-      place(kid, cursorX, childY, item, false)
+      place(kid, cursorX, childY, item, null)
       cursorX += kid.width + ORG_CHART_SIBLING_GAP
     }
   }
 
-  place(measure(top), 0, 0, null, false)
+  place(measure(top), 0, 0, null, null)
   return { nodes, edges }
 }

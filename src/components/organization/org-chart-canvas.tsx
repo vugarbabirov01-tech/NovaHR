@@ -11,6 +11,7 @@ import {
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
+  type EdgeTypes,
   type NodeTypes,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
@@ -21,6 +22,7 @@ import { ArrowLeft, ChevronRight, Download, FileImage, Maximize, Minimize, Netwo
 
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/common/empty-state"
+import { OrgChartBusEdge } from "@/components/organization/org-chart-bus-edge"
 import { OrgChartCompanyNode } from "@/components/organization/org-chart-company-node"
 import { OrgChartFlowNode, type OrgChartFlowNodeType } from "@/components/organization/org-chart-flow-node"
 import { buildAncestorPathsById, findNodeById, flattenOrganizationTree } from "@/lib/organization/build-tree"
@@ -34,6 +36,7 @@ import type { EmployeeListItem } from "@/types/employee-profile"
 // A stable reference, defined once at module scope — React Flow re-renders
 // (and warns) if `nodeTypes` is a fresh object every render.
 const nodeTypes: NodeTypes = { orgChartNode: OrgChartFlowNode, orgChartCompany: OrgChartCompanyNode }
+const edgeTypes: EdgeTypes = { orgChartBus: OrgChartBusEdge }
 
 // Elements html-to-image should never bake into an export — the zoom
 // controls and this panel's own export/fullscreen buttons aren't part of
@@ -313,6 +316,7 @@ function OrgChartCanvasInner({ roots, employees, query, filters, exportFileName,
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
           minZoom={0.3}
           maxZoom={1.5}
           nodesDraggable={false}
