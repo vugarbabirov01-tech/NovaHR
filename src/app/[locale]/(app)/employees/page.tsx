@@ -82,7 +82,6 @@ export default async function EmployeesPage({ params }: Props) {
           capabilities={{
             create: has("EMPLOYEES_CREATE"),
             import: has("EMPLOYEES_CREATE"),
-            importSalaries: has("PAYROLL_EDIT"),
             experienceReview: has("EMPLOYEES_EDIT"),
             export: has("REPORTS_EXPORT"),
           }}

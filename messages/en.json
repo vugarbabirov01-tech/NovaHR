@@ -957,6 +957,7 @@
       "print": "Print",
       "importEmployees": "Import Employees",
       "importSalaries": "Import Salaries",
+      "actionsMenu": "Actions",
       "addEmployee": "Add Employee",
       "cardView": "Card View",
       "listView": "List View",

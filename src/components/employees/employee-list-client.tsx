@@ -5,7 +5,7 @@ import dynamic from "next/dynamic"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import {
-  Banknote,
+  ChevronDown,
   ClipboardCheck,
   Download,
   FileText,
@@ -23,6 +23,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -107,7 +108,7 @@ interface EmployeeListClientProps {
   penaltyByEmployeeId: Record<string, ActivePenalty>
   /** What the signed-in user may do; the server refuses the same actions
    * regardless — this only keeps buttons they cannot use off the screen. */
-  capabilities: { create: boolean; import: boolean; importSalaries: boolean; experienceReview: boolean; export: boolean }
+  capabilities: { create: boolean; import: boolean; experienceReview: boolean; export: boolean }
 }
 
 export function EmployeeListClient({
@@ -298,11 +299,11 @@ export function EmployeeListClient({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <SearchInput
             placeholder={t("searchPlaceholder")}
-            containerClassName="w-full sm:max-w-xs"
+            containerClassName="w-full sm:w-72"
             value={filters.search}
             onChange={(event) => setFilters({ ...filters, search: event.target.value })}
           />
@@ -359,60 +360,62 @@ export function EmployeeListClient({
             filters={filters}
             onChange={setFilters}
           />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">
             {t("resultsCount", { count: filtered.length })}
           </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <ViewToggle value={view} onChange={handleViewChange} />
-          <div className="mx-1 hidden h-6 w-px bg-border sm:block" />
-          {capabilities.import ? (
-            <Link href="/employees/import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-              <Upload className="size-3.5" strokeWidth={1.75} />
-              {t("importEmployees")}
-            </Link>
-          ) : null}
-          {capabilities.importSalaries ? (
-            <Link href="/employees/salary-import" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-              <Banknote className="size-3.5" strokeWidth={1.75} />
-              {t("importSalaries")}
-            </Link>
-          ) : null}
-          {capabilities.experienceReview ? (
-            <Link href="/employees/experience-review" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-              <ClipboardCheck className="size-3.5" strokeWidth={1.75} />
-              {t("experienceReview")}
-            </Link>
-          ) : null}
-          {capabilities.export ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
-              <Download className="size-3.5" strokeWidth={1.75} />
-              {t("export")}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setIsExportDialogOpen(true)}>
-                <Download className="size-4" strokeWidth={1.75} />
-                {t("exportExcel")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => window.print()}>
-                <FileText className="size-4" strokeWidth={1.75} />
-                {t("exportPdf")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => window.print()}>
-                <Printer className="size-4" strokeWidth={1.75} />
-                {t("print")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          ) : null}
-          {capabilities.create ? (
-            <Link href="/employees/new" className={cn(buttonVariants({ size: "sm" }))}>
-              <Plus className="size-3.5" strokeWidth={1.75} />
-              {t("addEmployee")}
-            </Link>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            <ViewToggle value={view} onChange={handleViewChange} />
+            {capabilities.import || capabilities.experienceReview || capabilities.export ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+                  {t("actionsMenu")}
+                  <ChevronDown className="size-3.5" strokeWidth={1.75} />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-56">
+                  {capabilities.import ? (
+                    <DropdownMenuItem render={<Link href="/employees/import" />}>
+                      <Upload className="size-4" strokeWidth={1.75} />
+                      {t("importEmployees")}
+                    </DropdownMenuItem>
+                  ) : null}
+                  {capabilities.experienceReview ? (
+                    <DropdownMenuItem render={<Link href="/employees/experience-review" />}>
+                      <ClipboardCheck className="size-4" strokeWidth={1.75} />
+                      {t("experienceReview")}
+                    </DropdownMenuItem>
+                  ) : null}
+                  {capabilities.export && (capabilities.import || capabilities.experienceReview) ? (
+                    <DropdownMenuSeparator />
+                  ) : null}
+                  {capabilities.export ? (
+                    <>
+                      <DropdownMenuItem onClick={() => setIsExportDialogOpen(true)}>
+                        <Download className="size-4" strokeWidth={1.75} />
+                        {t("exportExcel")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => window.print()}>
+                        <FileText className="size-4" strokeWidth={1.75} />
+                        {t("exportPdf")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => window.print()}>
+                        <Printer className="size-4" strokeWidth={1.75} />
+                        {t("print")}
+                      </DropdownMenuItem>
+                    </>
+                  ) : null}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : null}
+            {capabilities.create ? (
+              <Link href="/employees/new" className={cn(buttonVariants({ size: "sm" }))}>
+                <Plus className="size-3.5" strokeWidth={1.75} />
+                {t("addEmployee")}
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
 

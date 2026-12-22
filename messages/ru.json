@@ -957,6 +957,7 @@
       "print": "Печать",
       "importEmployees": "Импорт сотрудников",
       "importSalaries": "Импорт зарплат",
+      "actionsMenu": "Действия",
       "addEmployee": "Добавить сотрудника",
       "cardView": "Вид карточек",
       "listView": "Вид списка",
