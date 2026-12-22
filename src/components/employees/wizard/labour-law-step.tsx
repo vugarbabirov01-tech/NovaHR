@@ -95,12 +95,14 @@ export function LabourLawStep({ data, onChange }: StepProps) {
       <FormSection title={t("sectionFamily")}>
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <ToggleField
-              id="isPregnant"
-              label={t("isPregnant")}
-              checked={data.isPregnant}
-              onCheckedChange={(v) => onChange({ isPregnant: v })}
-            />
+            {data.gender === "female" ? (
+              <ToggleField
+                id="isPregnant"
+                label={t("isPregnant")}
+                checked={data.isPregnant}
+                onCheckedChange={(v) => onChange({ isPregnant: v })}
+              />
+            ) : null}
             <ToggleField
               id="isSingleParent"
               label={t("isSingleParent")}

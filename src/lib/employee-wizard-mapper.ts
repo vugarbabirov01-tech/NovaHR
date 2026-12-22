@@ -177,7 +177,9 @@ export function wizardDataToProfile(data: EmployeeWizardData, masterData: Wizard
       emergencyContactRelation: data.emergencyContactRelation,
     },
     labourLaw: {
-      isPregnant: data.isPregnant,
+      // Only a female employee can carry the pregnancy flag (the toggle is
+      // hidden otherwise), so a flag left on before gender changed is dropped.
+      isPregnant: data.gender === "female" ? data.isPregnant : false,
       isSingleParent: data.isSingleParent,
       isAdoptiveParent: data.isAdoptiveParent,
       children: data.children,

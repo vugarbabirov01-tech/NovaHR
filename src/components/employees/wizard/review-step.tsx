@@ -139,7 +139,9 @@ export function ReviewStep({ data, masterData, mode = "create" }: StepProps) {
               label={tLabourLaw("isMinor")}
               value={<BooleanIndicator value={isMinorFromDateOfBirth(data.dateOfBirth)} />}
             />
-            <InfoField label={tLabourLaw("isPregnant")} value={<BooleanIndicator value={data.isPregnant} />} />
+            {data.gender === "female" ? (
+              <InfoField label={tLabourLaw("isPregnant")} value={<BooleanIndicator value={data.isPregnant} />} />
+            ) : null}
             <InfoField label={tLabourLaw("children")} value={data.children.length} />
             <InfoField label={tLabourLaw("hazardousWork")} value={<BooleanIndicator value={data.hazardousWork} />} />
             <InfoField label={tLabourLaw("nightShiftWork")} value={<BooleanIndicator value={data.nightShiftWork} />} />

@@ -49,7 +49,9 @@ export function LabourLawTab({ profile, leaveEntitlement }: LabourLawTabProps) {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <InfoGrid>
-            <InfoField label={t("isPregnant")} value={<BooleanIndicator value={labourLaw.isPregnant} />} />
+            {personal.gender === "female" ? (
+              <InfoField label={t("isPregnant")} value={<BooleanIndicator value={labourLaw.isPregnant} />} />
+            ) : null}
             <InfoField label={t("isSingleParent")} value={<BooleanIndicator value={labourLaw.isSingleParent} />} />
             <InfoField label={t("isAdoptiveParent")} value={<BooleanIndicator value={labourLaw.isAdoptiveParent} />} />
           </InfoGrid>
