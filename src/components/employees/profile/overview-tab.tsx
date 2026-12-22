@@ -24,6 +24,7 @@ import type { OrganizationTreeNode } from "@/types/organization"
 interface OverviewTabProps {
   profile: EmployeeProfile
   managerChain: OrganizationTreeNode[]
+  totalReports?: number
 }
 
 const historyIcons: Record<EmploymentHistoryEventType, typeof Briefcase> = {
@@ -37,13 +38,13 @@ const historyIcons: Record<EmploymentHistoryEventType, typeof Briefcase> = {
   rehire: Briefcase,
 }
 
-export function OverviewTab({ profile, managerChain }: OverviewTabProps) {
+export function OverviewTab({ profile, managerChain, totalReports }: OverviewTabProps) {
   const t = useTranslations("Employees.profile.overview")
   const tPersonal = useTranslations("Employees.profile.personal")
   const tEmployment = useTranslations("Employees.profile.employment")
   const tHistoryTypes = useTranslations("Employees.profile.employment.historyTypes")
 
-  const stats = [
+  const stats: { label: string; value: string | number; hint?: string; icon: typeof Briefcase }[] = [
     // Derived from the hire date: quickStats.tenureYears is a stored snapshot
     // that real (ƏMAS-synced / HR-created) profiles never update.
     {
@@ -51,7 +52,17 @@ export function OverviewTab({ profile, managerChain }: OverviewTabProps) {
       value: t("tenureYears", { years: calculateServiceDuration(profile.employment.hireDate).years }),
       icon: CalendarCheck2,
     },
-    { label: t("directReports"), value: profile.quickStats.directReports, icon: Users },
+    {
+      label: t("directReports"),
+      value: profile.quickStats.directReports,
+      // The whole chain below (e.g. a brigadier's workers too) — shown only
+      // when it adds something beyond the direct reports.
+      hint:
+        totalReports !== undefined && totalReports > profile.quickStats.directReports
+          ? t("totalReports", { count: totalReports })
+          : undefined,
+      icon: Users,
+    },
     { label: t("completedTrainings"), value: profile.quickStats.completedTrainings, icon: Award },
     { label: t("openTasks"), value: profile.quickStats.openTasks, icon: ClipboardList },
   ]
@@ -75,6 +86,7 @@ export function OverviewTab({ profile, managerChain }: OverviewTabProps) {
                 <p className="font-heading text-xl font-semibold text-foreground tabular-nums">
                   {stat.value}
                 </p>
+                {stat.hint ? <p className="text-xs text-muted-foreground tabular-nums">{stat.hint}</p> : null}
               </div>
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent">
                 <stat.icon className="size-4 text-accent-foreground" strokeWidth={1.75} />

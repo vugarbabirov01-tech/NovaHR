@@ -1109,6 +1109,7 @@
         "tenure": "Стаж в компании",
         "tenureYears": "{years, plural, =0 {Менее года} =1 {1 год} other {{years} лет}}",
         "directReports": "Подчинённые",
+        "totalReports": "всего {count}",
         "completedTrainings": "Пройденные тренинги",
         "openTasks": "Открытые задачи",
         "contact": "Контакты",

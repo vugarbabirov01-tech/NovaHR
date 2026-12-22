@@ -28,6 +28,8 @@ interface EmployeeProfileTabsProps {
    * once, server-side, in page.tsx and only ever consumed by OverviewTab's
    * Organizational Hierarchy card. */
   managerChain: OrganizationTreeNode[]
+  /** Everyone below this employee in the reporting tree, not only direct reports. */
+  totalReports?: number
   /** employment.branchId resolved against the live Branch catalog (falls
    * back to the raw employment.workLocation text) — computed server-side
    * in page.tsx since that's where the Branch list is fetched, and handed
@@ -62,7 +64,7 @@ function isTabKey(value: string | null): value is TabKey {
   return tabKeys.includes(value as TabKey)
 }
 
-export function EmployeeProfileTabs({ profile, managerChain, resolvedWorkLocation, groupName, leaveEntitlement, disciplinaryActions }: EmployeeProfileTabsProps) {
+export function EmployeeProfileTabs({ profile, managerChain, totalReports, resolvedWorkLocation, groupName, leaveEntitlement, disciplinaryActions }: EmployeeProfileTabsProps) {
   const t = useTranslations("Employees.profile.tabs")
   const searchParams = useSearchParams()
   const requestedTab = searchParams.get("tab")
@@ -91,7 +93,7 @@ export function EmployeeProfileTabs({ profile, managerChain, resolvedWorkLocatio
       </div>
 
       <TabsContent value="overview">
-        <OverviewTab profile={profile} managerChain={managerChain} />
+        <OverviewTab profile={profile} managerChain={managerChain} totalReports={totalReports} />
       </TabsContent>
       <TabsContent value="employment">
         <EmploymentTab profile={profile} resolvedWorkLocation={resolvedWorkLocation} groupName={groupName} />

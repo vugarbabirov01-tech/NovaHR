@@ -1109,6 +1109,7 @@
         "tenure": "Şirkətdəki staj",
         "tenureYears": "{years, plural, =0 {1 ildən az} =1 {1 il} other {{years} il}}",
         "directReports": "Tabeliyində olanlar",
+        "totalReports": "{count} ümumi tabeli",
         "completedTrainings": "Tamamlanmış Təlimlər",
         "openTasks": "Açıq Tapşırıqlar",
         "contact": "Əlaqə",

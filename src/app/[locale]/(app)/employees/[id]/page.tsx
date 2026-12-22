@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { ProfileView } from "@/components/employees/profile/profile-view"
 import { findAllEmployees } from "@/repositories/employee-repository"
+import { buildOrganizationTree, flattenOrganizationTree } from "@/lib/organization/build-tree"
 import { findEmployeeInScope, loadEmployeeForPage, profileForViewer } from "@/lib/auth/access"
 import { findAllBranches } from "@/repositories/branch-repository"
 import { findEmployeeGroupById } from "@/repositories/employee-group-repository"
@@ -56,6 +57,16 @@ export default async function EmployeeProfilePage({ params, searchParams }: Prop
   const branchesById = toBranchesById(branches)
   const allEmployees = allEmployeeProfiles.map((profile) => toListItem(profile, branchesById))
   const managerChain = buildManagerChain(id, allEmployees)
+  // quickStats.directReports is stored as 0 on every record and never kept
+  // up to date, so the Overview tab's "Direct reports" is counted here from
+  // the real managerId links instead (former employees left out), through
+  // the same tree builder the Organization Chart uses, so "total" (everyone
+  // further down the chain) matches it as well.
+  const reportingNode = flattenOrganizationTree(
+    buildOrganizationTree(allEmployees.filter((candidate) => candidate.employmentStatus !== "terminated"))
+  ).find((node) => node.employee.id === employee.id)
+  const directReports = reportingNode?.children.length ?? 0
+  const totalReports = reportingNode?.descendantCount ?? 0
   // The Employment tab's "İş Yeri" — resolved the same way the list/card
   // view is, so a Branch rename shows up here too without rewriting this
   // employee's own record.
@@ -72,7 +83,8 @@ export default async function EmployeeProfilePage({ params, searchParams }: Prop
 
   return (
     <ProfileView
-      profile={employee}
+      profile={{ ...employee, quickStats: { ...employee.quickStats, directReports } }}
+      totalReports={totalReports}
       workStatus={workStatus}
       backHref={backHref}
       penalty={activePenalty(disciplinaryActions, new Date().toISOString().slice(0, 10))}

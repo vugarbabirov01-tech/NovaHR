@@ -1109,6 +1109,7 @@
         "tenure": "Tenure at company",
         "tenureYears": "{years, plural, =0 {Less than a year} =1 {1 year} other {{years} years}}",
         "directReports": "Direct Reports",
+        "totalReports": "{count} in total",
         "completedTrainings": "Completed Trainings",
         "openTasks": "Open Tasks",
         "contact": "Contact",
